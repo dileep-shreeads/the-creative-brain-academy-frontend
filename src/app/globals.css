@@ -1,19 +1,19 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-ivory: #FAF8F4;
-  --color-cream: #F3EFE6;
-  --color-sand: #E6DFD1;
-  --color-navy: #0F223D;
-  --color-navy-deep: #081526;
-  --color-navy-soft: #1B355A;
-  --color-gold: #C88A2B;
-  --color-gold-light: #E2A94B;
-  --color-gold-pale: #FBF2E1;
-  --color-teal: #1E6B5C;
-  --color-teal-pale: #E8F3F0;
-  --color-ink: #172030;
-  --color-muted: #526071;
+  --color-ivory: #FFFFFF;
+  --color-cream: #F6F4EF;
+  --color-sand: #DDD7CA;
+  --color-navy: #10243E;
+  --color-navy-deep: #0E1F35;
+  --color-navy-soft: #1B3658;
+  --color-gold: #B6842A;
+  --color-gold-light: #D4A44C;
+  --color-gold-pale: #F7F1E3;
+  --color-teal: #1F5F52;
+  --color-teal-pale: #EAF2EF;
+  --color-ink: #222C3A;
+  --color-muted: #5A6778;
 
   --font-sans: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-fraunces), "Fraunces", ui-serif, Georgia, serif;
@@ -21,51 +21,59 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
   background-color: var(--color-ivory);
   color: var(--color-ink);
   font-family: var(--font-sans);
-  overflow-x: hidden;
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
 }
 
-/* Editorial architectural grid backdrop */
-.bg-editorial-grid {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-  background-size: 48px 48px;
+::selection {
+  background-color: rgba(182, 132, 42, 0.22);
+  color: var(--color-navy-deep);
 }
 
-.bg-paper-grid {
-  background-image:
-    linear-gradient(to right, rgba(15, 34, 61, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 34, 61, 0.04) 1px, transparent 1px);
-  background-size: 56px 56px;
-}
-
-/* Subtle horizontal marquee */
+/* Calm marquee for photo and faculty strips */
 @keyframes marqueeScroll {
   0% {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
   }
   100% {
-    transform: translateX(-50%);
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: marqueeScroll 55s linear infinite;
+  animation: marqueeScroll 75s linear infinite;
+  will-change: transform;
 }
 
 .animate-marquee:hover {
   animation-play-state: paused;
 }
 
-/* Hide scrollbars cleanly where needed */
+/* Clean subtle scrollbar */
+.slim-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.slim-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.slim-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(16, 36, 62, 0.22);
+  border-radius: 9999px;
+}
+.slim-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(16, 36, 62, 0.4);
+}
+
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -74,8 +82,17 @@ body {
   scrollbar-width: none;
 }
 
-/* Smooth focus rings */
+/* Accessible focus ring */
 :focus-visible {
   outline: 2px solid var(--color-gold);
   outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee {
+    animation: none !important;
+  }
 }

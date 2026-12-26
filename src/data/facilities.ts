@@ -131,10 +131,10 @@ export const FACILITIES: FacilityItem[] = [
         body: "Spread over an area of 7 acres, the playground is fully equipped to conduct various outdoor sports activities like Basket Ball, Volleyball, Skating Rink, Cricket, Hand Ball, Throw Ball, Tennis, Swimming etc. Emphasis on regular exercise and physical fitness is built into the programme and all games are supervised by masters. P.T. or yoga under qualified instructors is compulsory in the early morning. Cricket, Hockey and Football are played in their respective seasons and are compulsory in the early morning. In addition, the school offers a choice of tennis, basketball, volleyball, swimming, badminton and taekwondo as well.",
       },
     ],
-    heroImage: "/images/notices/55220508__at_10.07.22_AM.jpeg",
+    heroImage: "/images/gallery/25432821_07__1_.jpg",
     images: [
-      "/images/notices/55220508__at_10.07.22_AM.jpeg",
       "/images/gallery/25432821_07__1_.jpg",
+      "/images/notices/55220508__at_10.07.22_AM.jpeg",
       "/images/gallery/66360190_-20230712-WA0002.jpg",
       "/images/gallery/15977727_10.53.06_AM__1_.jpeg",
       "/images/gallery/99231511_11.31.27_PM__5_.jpeg",

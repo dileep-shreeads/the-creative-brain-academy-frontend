@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from "react";
 import Link from "next/link";
-import { ArrowUpRight, MapPin, Quote } from "lucide-react";
+import { ArrowRight, MapPin } from "lucide-react";
 import { ALUMNI, ALUMNI_CATEGORIES, type AlumniCategory } from "@/data/alumni";
 import { SmartAvatar } from "@/components/SmartAvatar";
 
@@ -18,36 +18,31 @@ export function AlumniShowcase() {
   }, [activeCategory]);
 
   return (
-    <section className="py-20 sm:py-24 bg-navy-deep text-white relative overflow-hidden">
-      <div className="absolute inset-0 bg-editorial-grid opacity-60 pointer-events-none" />
-      <div className="absolute top-0 left-1/4 w-[500px] h-[500px] rounded-full bg-gold/10 blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] rounded-full bg-teal/15 blur-3xl pointer-events-none" />
-
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+    <section className="py-16 sm:py-24 bg-navy-deep text-white">
+      <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
           <div className="max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-light mb-3">
-              Proud Legacy · {ALUMNI.length} Featured Achievers
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gold-light mb-2">
+              Alumni · {ALUMNI.length} Featured Achievers
             </p>
-            <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-white tracking-tight">
+            <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-white tracking-tight">
               Our Alumni
             </h2>
-            <p className="mt-3 text-white/70 text-base leading-relaxed">
-              From AIIMS, IITs, IIMs, SRCC, Delhi University, and NLU to leading global organizations like PwC, KPMG, TCS, Infosys, and Accenture.
+            <p className="mt-2.5 text-white/75 text-sm sm:text-base leading-relaxed">
+              Graduates studying and working at AIIMS, IITs, IIMs, SRCC, Delhi University, NLU, PwC, KPMG, TCS, Infosys, and Accenture.
             </p>
           </div>
           <Link
             href="/about/alumni"
-            className="inline-flex items-center gap-2 self-start lg:self-auto rounded-full bg-gold text-navy-deep px-6 py-3 text-sm font-bold hover:bg-gold-light transition-colors shrink-0"
+            className="inline-flex items-center gap-2 self-start lg:self-auto rounded-md bg-gold text-navy-deep px-5 py-2.5 text-sm font-semibold hover:bg-gold-light transition-colors shrink-0"
           >
-            <span>Explore All {ALUMNI.length} Alumni</span>
-            <ArrowUpRight className="w-4 h-4" />
+            <span>Explore all {ALUMNI.length} alumni</span>
+            <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
 
-        {/* Category Filter Pills */}
-        <div className="flex flex-wrap gap-2 mb-10">
+        {/* Clean Filter Bar */}
+        <div className="flex flex-wrap gap-2 mb-9 pb-5 border-b border-white/12">
           {ALUMNI_CATEGORIES.map((cat) => {
             const active = activeCategory === cat;
             return (
@@ -55,10 +50,10 @@ export function AlumniShowcase() {
                 key={cat}
                 type="button"
                 onClick={() => setActiveCategory(cat)}
-                className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all ${
+                className={`px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-medium transition-colors ${
                   active
-                    ? "bg-white text-navy-deep shadow-md"
-                    : "bg-white/10 text-white/80 hover:bg-white/20 border border-white/10"
+                    ? "bg-white text-navy-deep font-semibold"
+                    : "border border-white/15 text-white/80 hover:border-white/40 hover:text-white"
                 }`}
               >
                 {cat}
@@ -67,48 +62,45 @@ export function AlumniShowcase() {
           })}
         </div>
 
-        {/* Alumni Cards Grid */}
+        {/* Clean Alumni Grid (Full Names Visible) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {visibleAlumni.map((member) => (
             <article
               key={`${member.name}-${member.institution}`}
-              className="group rounded-2xl bg-white/[0.06] hover:bg-white/[0.11] border border-white/12 p-5 flex flex-col justify-between transition-all duration-300"
+              className="rounded-lg bg-navy border border-white/12 p-5 flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-center gap-3.5 mb-4">
-                  <div className="w-14 h-14 rounded-full overflow-hidden border-2 border-gold/60 bg-navy shrink-0">
+                <div className="flex items-start gap-3.5 mb-4">
+                  <div className="w-12 h-12 rounded-full overflow-hidden border border-gold-light/50 bg-navy-deep shrink-0">
                     <SmartAvatar
                       src={member.image}
                       name={member.name}
-                      fallbackClassName="w-full h-full text-base font-serif font-semibold"
+                      fallbackClassName="w-full h-full text-sm font-serif font-semibold"
                     />
                   </div>
                   <div className="min-w-0">
-                    <h3 className="font-serif text-lg font-semibold text-white truncate">
+                    <h3 className="font-serif text-base font-semibold text-white leading-snug">
                       {member.name}
                     </h3>
                     {member.location && (
-                      <p className="inline-flex items-center gap-1 text-xs text-white/60 mt-0.5">
+                      <p className="inline-flex items-center gap-1 text-xs text-white/60 mt-1">
                         <MapPin className="w-3 h-3 text-gold-light shrink-0" />
-                        <span className="truncate">{member.location}</span>
+                        <span>{member.location}</span>
                       </p>
                     )}
                   </div>
                 </div>
 
-                <div className="rounded-xl bg-navy/70 border border-white/10 px-3 py-2 mb-3.5">
-                  <p className="text-xs font-semibold text-gold-light leading-snug line-clamp-2">
-                    {member.institution}
-                  </p>
-                </div>
+                <p className="text-xs font-semibold text-gold-light leading-snug pb-3 mb-3 border-b border-white/10">
+                  {member.institution}
+                </p>
 
                 {member.quote ? (
-                  <p className="text-xs sm:text-sm text-white/75 leading-relaxed line-clamp-4">
-                    <Quote className="w-3.5 h-3.5 inline mr-1 text-gold-light/70 -mt-1" />
-                    {member.quote}
+                  <p className="text-xs sm:text-[13px] text-white/75 leading-relaxed line-clamp-4">
+                    &ldquo;{member.quote}&rdquo;
                   </p>
                 ) : (
-                  <p className="text-xs italic text-white/45">Proud CBA Alumnus</p>
+                  <p className="text-xs italic text-white/45">CBA Alumnus</p>
                 )}
               </div>
             </article>

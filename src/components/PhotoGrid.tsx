@@ -8,12 +8,14 @@ interface PhotoGridProps {
   images: { src: string; caption?: string }[];
   columns?: 2 | 3 | 4;
   aspectClass?: string;
+  imageFit?: "cover" | "contain";
 }
 
 export function PhotoGrid({
   images,
   columns = 3,
   aspectClass = "aspect-[4/3]",
+  imageFit = "cover",
 }: PhotoGridProps) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
@@ -26,31 +28,37 @@ export function PhotoGrid({
 
   return (
     <>
-      <div className={`grid ${gridCols} gap-4 sm:gap-5`}>
+      <div className={`grid ${gridCols} gap-5`}>
         {images.map((img, idx) => (
           <button
             key={`${img.src}-${idx}`}
             type="button"
             onClick={() => setActiveIndex(idx)}
-            className="group relative rounded-2xl overflow-hidden bg-cream border border-sand hover:border-gold transition-all shadow-sm text-left"
+            className="group relative rounded-lg overflow-hidden bg-white border border-sand hover:border-navy/40 transition-colors text-left flex flex-col"
           >
-            <div className={`${aspectClass} w-full overflow-hidden`}>
+            <div
+              className={`${aspectClass} w-full overflow-hidden relative ${
+                imageFit === "contain" ? "bg-white p-2.5" : "bg-cream"
+              }`}
+            >
               <img
                 src={img.src}
                 alt={img.caption || `Gallery photo ${idx + 1}`}
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                className={`w-full h-full transition-transform duration-500 ${
+                  imageFit === "contain"
+                    ? "object-contain group-hover:scale-[1.02]"
+                    : "object-cover group-hover:scale-105"
+                }`}
                 loading="lazy"
                 referrerPolicy="no-referrer"
               />
-            </div>
-            <div className="absolute inset-0 bg-navy-deep/0 group-hover:bg-navy-deep/35 transition-colors flex items-center justify-center">
-              <span className="w-11 h-11 rounded-full bg-white/90 text-navy flex items-center justify-center opacity-0 group-hover:opacity-100 scale-90 group-hover:scale-100 transition-all shadow-lg">
-                <Expand className="w-4 h-4" />
+              <span className="absolute top-3 right-3 w-8 h-8 rounded-md bg-white/95 text-navy flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-sm">
+                <Expand className="w-3.5 h-3.5" />
               </span>
             </div>
             {img.caption && (
-              <div className="p-3 bg-white border-t border-sand/60">
-                <p className="text-xs sm:text-sm font-semibold text-navy truncate">
+              <div className="px-3.5 py-2.5 bg-white border-t border-sand/70 w-full">
+                <p className="text-xs sm:text-sm font-medium text-navy truncate">
                   {img.caption}
                 </p>
               </div>

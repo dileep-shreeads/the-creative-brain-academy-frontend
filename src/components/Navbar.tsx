@@ -10,8 +10,7 @@ import {
   Phone,
   Mail,
   ArrowUpRight,
-  Sparkles,
-  FileText,
+  MessageCircle,
 } from "lucide-react";
 import { NAV_ITEMS, SITE_INFO } from "@/data/site";
 
@@ -20,7 +19,7 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
-  const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
+  const [mobileExpanded, setMobileExpanded] = useState<string | null>("About Us");
   const [prevPathname, setPrevPathname] = useState(pathname);
   const navRef = useRef<HTMLElement | null>(null);
 
@@ -31,7 +30,7 @@ export function Navbar() {
   }
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
+    const onScroll = () => setScrolled(window.scrollY > 12);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -58,11 +57,7 @@ export function Navbar() {
   }, []);
 
   useEffect(() => {
-    if (mobileOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
+    document.body.style.overflow = mobileOpen ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
@@ -84,326 +79,408 @@ export function Navbar() {
   };
 
   return (
-    <header ref={navRef} className="sticky top-0 z-50 w-full">
-      {/* Top Utility Bar (36px) */}
-      <div className="bg-navy-deep text-white/90 text-xs border-b border-white/10">
-        <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-4 min-w-0">
-            <span className="inline-flex items-center gap-1.5 text-gold-light font-medium whitespace-nowrap truncate">
-              <Sparkles className="w-3.5 h-3.5 shrink-0" />
-              <span className="sm:hidden">ISO 9001:2015 · Est. {SITE_INFO.founded}</span>
-              <span className="hidden sm:inline">
-                ISO 9001:2015 Certified · Est. {SITE_INFO.founded} · Rajsamand
+    <>
+      <header ref={navRef} className="sticky top-0 z-40 w-full">
+        {/* Top Institutional Bar */}
+        <div className="bg-navy-deep text-white/85 text-xs border-b border-white/10">
+          <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-4">
+            <div className="flex items-center gap-5 min-w-0">
+              <span className="whitespace-nowrap truncate font-medium text-white/90">
+                <span className="sm:hidden">Est. {SITE_INFO.founded} · CBSE #{SITE_INFO.cbseAffiliation}</span>
+                <span className="hidden sm:inline">
+                  ISO 9001:2015 Certified · CBSE Affiliation No. {SITE_INFO.cbseAffiliation} · Est. {SITE_INFO.founded}
+                </span>
               </span>
-            </span>
-            <a
-              href={`tel:+91${SITE_INFO.primaryPhone}`}
-              className="hidden md:inline-flex items-center gap-1.5 whitespace-nowrap hover:text-gold-light transition-colors"
-            >
-              <Phone className="w-3 h-3 shrink-0" />
-              <span>+91 {SITE_INFO.primaryPhone}</span>
-            </a>
-            <a
-              href={`mailto:${SITE_INFO.email}`}
-              className="hidden xl:inline-flex items-center gap-1.5 whitespace-nowrap hover:text-gold-light transition-colors"
-            >
-              <Mail className="w-3 h-3 shrink-0" />
-              <span>{SITE_INFO.email}</span>
-            </a>
-          </div>
-          <div className="flex items-center gap-4 shrink-0">
-            <Link
-              href="/academics/fee-structure"
-              className="hidden sm:inline-flex items-center gap-1 whitespace-nowrap hover:text-gold-light transition-colors"
-            >
-              <FileText className="w-3 h-3 shrink-0" />
-              <span>Fee Structure</span>
-            </Link>
-            <Link
-              href="/mandatory-disclosure"
-              className="hidden lg:inline-flex whitespace-nowrap hover:text-gold-light transition-colors"
-            >
-              CBSE Disclosure
-            </Link>
-            <Link
-              href="/admissions"
-              className="inline-flex items-center gap-1 font-semibold text-gold-light hover:text-white whitespace-nowrap transition-colors"
-            >
-              <span>Admission Open</span>
-              <ArrowUpRight className="w-3 h-3 shrink-0" />
-            </Link>
+              <a
+                href={`tel:+91${SITE_INFO.primaryPhone}`}
+                className="hidden md:inline-flex items-center gap-1.5 whitespace-nowrap text-white/80 hover:text-white transition-colors"
+              >
+                <Phone className="w-3 h-3 shrink-0" />
+                <span>+91 {SITE_INFO.primaryPhone}</span>
+              </a>
+              <a
+                href={`mailto:${SITE_INFO.email}`}
+                className="hidden xl:inline-flex items-center gap-1.5 whitespace-nowrap text-white/80 hover:text-white transition-colors"
+              >
+                <Mail className="w-3 h-3 shrink-0" />
+                <span>{SITE_INFO.email}</span>
+              </a>
+            </div>
+            <div className="flex items-center gap-5 shrink-0">
+              <Link
+                href="/academics/fee-structure"
+                className="hidden sm:inline-block whitespace-nowrap text-white/80 hover:text-white transition-colors"
+              >
+                Fee Structure
+              </Link>
+              <Link
+                href="/academics/calendar"
+                className="hidden lg:inline-block whitespace-nowrap text-white/80 hover:text-white transition-colors"
+              >
+                Calendar
+              </Link>
+              <Link
+                href="/mandatory-disclosure"
+                className="hidden lg:inline-block whitespace-nowrap text-white/80 hover:text-white transition-colors"
+              >
+                CBSE Disclosure
+              </Link>
+              <Link
+                href="/admissions"
+                className="whitespace-nowrap font-semibold text-gold-light hover:text-white transition-colors"
+              >
+                Admissions Open
+              </Link>
+            </div>
           </div>
         </div>
-      </div>
 
-      {/* Main Navigation Bar (76px) */}
-      <div
-        className={`w-full transition-all duration-300 border-b ${
-          scrolled
-            ? "bg-white/95 backdrop-blur-md shadow-sm border-sand"
-            : "bg-ivory/95 backdrop-blur-sm border-sand/70"
-        }`}
-      >
-        <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8 h-[76px] flex items-center justify-between gap-4">
-          {/* Brand Logo */}
-          <Link href="/" className="flex items-center gap-3 shrink-0 group min-w-0">
-            <div className="w-11 h-11 rounded-xl bg-white border border-sand p-1 shadow-sm flex items-center justify-center shrink-0 group-hover:border-gold transition-colors">
-              <img
-                src={SITE_INFO.logo}
-                alt={`${SITE_INFO.name} logo`}
-                className="w-full h-full object-contain"
-              />
-            </div>
-            <div className="leading-tight min-w-0">
-              <span className="block font-serif text-[15px] sm:text-[17px] lg:text-[18px] font-semibold text-navy tracking-tight whitespace-nowrap truncate">
-                {SITE_INFO.name}
-              </span>
-              <span className="block text-[10px] sm:text-[10.5px] uppercase tracking-[0.14em] text-muted font-medium whitespace-nowrap truncate">
-                Sen. Sec. School · Rajsamand
-              </span>
-            </div>
-          </Link>
+        {/* Main Header Bar */}
+        <div
+          className={`w-full bg-white border-b transition-shadow duration-200 ${
+            scrolled ? "border-sand shadow-sm" : "border-sand/90"
+          }`}
+        >
+          <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8 h-[72px] sm:h-[76px] flex items-center justify-between gap-4">
+            {/* School Crest & Name */}
+            <Link href="/" className="flex items-center gap-3 shrink-0 min-w-0">
+              <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-md border border-sand bg-cream p-1 flex items-center justify-center shrink-0">
+                <img
+                  src={SITE_INFO.logo}
+                  alt={`${SITE_INFO.name} crest`}
+                  className="w-full h-full object-contain"
+                />
+              </div>
+              <div className="leading-tight min-w-0">
+                <span className="block font-serif text-[15px] sm:text-[17px] xl:text-[18px] font-semibold text-navy tracking-tight whitespace-nowrap truncate">
+                  {SITE_INFO.name}
+                </span>
+                <span className="block text-[10px] sm:text-[11px] text-muted font-medium whitespace-nowrap truncate">
+                  Senior Secondary School, Rajsamand
+                </span>
+              </div>
+            </Link>
 
-          {/* Desktop Navigation */}
-          <nav
-            className="hidden xl:flex items-center gap-0.5 shrink-0"
-            aria-label="Main navigation"
-          >
-            {NAV_ITEMS.map((item) => {
-              const active = isActive(item.href, item.children);
-              if (!item.children) {
-                return (
-                  <Link
-                    key={item.label}
-                    href={item.href || "/"}
-                    className={`px-2.5 py-2 rounded-lg text-[13.5px] font-medium whitespace-nowrap transition-colors ${
-                      active
-                        ? "text-navy bg-cream font-semibold"
-                        : "text-ink/80 hover:text-navy hover:bg-cream/70"
-                    }`}
-                  >
-                    {item.label}
-                  </Link>
-                );
-              }
-
-              const isOpen = openDropdown === item.label;
-              const isFacilities = item.label === "Facilities";
-              const alignRight = item.label === "Gallery";
-
-              return (
-                <div
-                  key={item.label}
-                  className="relative"
-                  onMouseEnter={() => setOpenDropdown(item.label)}
-                  onMouseLeave={() => setOpenDropdown(null)}
-                >
-                  <button
-                    type="button"
-                    onClick={() => setOpenDropdown(isOpen ? null : item.label)}
-                    className={`inline-flex items-center gap-1 px-2.5 py-2 rounded-lg text-[13.5px] font-medium whitespace-nowrap transition-colors ${
-                      active || isOpen
-                        ? "text-navy bg-cream font-semibold"
-                        : "text-ink/80 hover:text-navy hover:bg-cream/70"
-                    }`}
-                    aria-expanded={isOpen}
-                    aria-haspopup="menu"
-                  >
-                    <span>{item.label}</span>
-                    <ChevronDown
-                      className={`w-3.5 h-3.5 shrink-0 transition-transform duration-200 ${
-                        isOpen ? "rotate-180 text-gold" : "text-muted"
-                      }`}
-                    />
-                  </button>
-
-                  {isOpen && (
-                    <div
-                      role="menu"
-                      className={`absolute top-full pt-2 z-50 ${
-                        isFacilities
-                          ? "w-[540px] left-1/2 -translate-x-1/2"
-                          : alignRight
-                          ? "w-64 right-0"
-                          : "w-72 left-0"
+            {/* Desktop Menu */}
+            <nav
+              className="hidden xl:flex items-center gap-1 shrink-0"
+              aria-label="Main navigation"
+            >
+              {NAV_ITEMS.map((item) => {
+                const active = isActive(item.href, item.children);
+                if (!item.children) {
+                  return (
+                    <Link
+                      key={item.label}
+                      href={item.href || "/"}
+                      className={`px-3 py-2 text-[13.5px] font-medium whitespace-nowrap border-b-2 transition-colors ${
+                        active
+                          ? "text-navy border-gold font-semibold"
+                          : "text-ink/85 border-transparent hover:text-navy hover:border-sand"
                       }`}
                     >
-                      <div className="rounded-2xl bg-white border border-sand shadow-xl shadow-navy/10 p-2.5 max-h-[75vh] overflow-y-auto">
-                        <div
-                          className={
-                            isFacilities
-                              ? "grid grid-cols-2 gap-1"
-                              : "flex flex-col gap-0.5"
-                          }
-                        >
-                          {item.children.map((sub) =>
-                            sub.external ? (
-                              <a
-                                key={sub.label}
-                                href={sub.href}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                role="menuitem"
-                                className="flex flex-col rounded-xl px-3.5 py-2.5 hover:bg-cream transition-colors group"
-                              >
-                                <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy group-hover:text-gold transition-colors">
-                                  {sub.label}
-                                  <ArrowUpRight className="w-3.5 h-3.5 opacity-60 shrink-0" />
-                                </span>
-                                {sub.description && (
-                                  <span className="text-xs text-muted mt-0.5">
-                                    {sub.description}
-                                  </span>
-                                )}
-                              </a>
-                            ) : (
+                      {item.label}
+                    </Link>
+                  );
+                }
+
+                const isOpen = openDropdown === item.label;
+                const isFacilities = item.label === "Facilities";
+                const alignRight = item.label === "Gallery";
+
+                return (
+                  <div
+                    key={item.label}
+                    className="relative"
+                    onMouseEnter={() => setOpenDropdown(item.label)}
+                    onMouseLeave={() => setOpenDropdown(null)}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setOpenDropdown(isOpen ? null : item.label)}
+                      className={`inline-flex items-center gap-1 px-3 py-2 text-[13.5px] font-medium whitespace-nowrap border-b-2 transition-colors ${
+                        active || isOpen
+                          ? "text-navy border-gold font-semibold"
+                          : "text-ink/85 border-transparent hover:text-navy hover:border-sand"
+                      }`}
+                      aria-expanded={isOpen}
+                      aria-haspopup="menu"
+                    >
+                      <span>{item.label}</span>
+                      <ChevronDown
+                        className={`w-3.5 h-3.5 shrink-0 transition-transform duration-150 ${
+                          isOpen ? "rotate-180 text-gold" : "text-muted"
+                        }`}
+                      />
+                    </button>
+
+                    {isOpen && (
+                      <div
+                        role="menu"
+                        className={`absolute top-full pt-1.5 z-50 ${
+                          isFacilities
+                            ? "w-[540px] left-1/2 -translate-x-1/2"
+                            : alignRight
+                            ? "w-60 right-0"
+                            : "w-68 left-0"
+                        }`}
+                      >
+                        <div className="rounded-lg bg-white border border-sand shadow-lg shadow-navy/10 p-2 max-h-[75vh] overflow-y-auto slim-scrollbar">
+                          {isFacilities && (
+                            <div className="px-3 py-2 mb-1 border-b border-sand/80 flex items-center justify-between">
+                              <span className="text-xs font-semibold text-muted">
+                                Campus Facilities
+                              </span>
                               <Link
-                                key={sub.label}
-                                href={sub.href}
-                                role="menuitem"
+                                href="/facilities"
                                 onClick={() => setOpenDropdown(null)}
-                                className={`flex flex-col rounded-xl px-3.5 py-2.5 transition-colors group ${
-                                  pathname === sub.href
-                                    ? "bg-gold-pale/80"
-                                    : "hover:bg-cream"
-                                }`}
+                                className="inline-flex items-center gap-1 text-xs font-semibold text-navy hover:text-gold transition-colors"
                               >
-                                <span className="text-sm font-semibold text-navy group-hover:text-gold transition-colors">
-                                  {sub.label}
-                                </span>
-                                {sub.description && (
-                                  <span className="text-xs text-muted mt-0.5">
-                                    {sub.description}
-                                  </span>
-                                )}
+                                View all <ArrowUpRight className="w-3.5 h-3.5" />
                               </Link>
-                            )
+                            </div>
                           )}
+                          <div
+                            className={
+                              isFacilities ? "grid grid-cols-2 gap-0.5" : "flex flex-col"
+                            }
+                          >
+                            {item.children.map((sub) =>
+                              sub.external ? (
+                                <a
+                                  key={sub.label}
+                                  href={sub.href}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  role="menuitem"
+                                  className="flex flex-col rounded-md px-3 py-2 hover:bg-cream transition-colors"
+                                >
+                                  <span className="inline-flex items-center gap-1 text-[13.5px] font-medium text-navy">
+                                    {sub.label}
+                                    <ArrowUpRight className="w-3 h-3 opacity-60 shrink-0" />
+                                  </span>
+                                  {sub.description && (
+                                    <span className="text-xs text-muted mt-0.5 leading-snug">
+                                      {sub.description}
+                                    </span>
+                                  )}
+                                </a>
+                              ) : (
+                                <Link
+                                  key={sub.label}
+                                  href={sub.href}
+                                  role="menuitem"
+                                  onClick={() => setOpenDropdown(null)}
+                                  className={`flex flex-col rounded-md px-3 py-2 transition-colors ${
+                                    pathname === sub.href
+                                      ? "bg-cream text-navy"
+                                      : "hover:bg-cream"
+                                  }`}
+                                >
+                                  <span className="text-[13.5px] font-medium text-navy">
+                                    {sub.label}
+                                  </span>
+                                  {sub.description && (
+                                    <span className="text-xs text-muted mt-0.5 leading-snug">
+                                      {sub.description}
+                                    </span>
+                                  )}
+                                </Link>
+                              )
+                            )}
+                          </div>
                         </div>
                       </div>
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </nav>
+                    )}
+                  </div>
+                );
+              })}
+            </nav>
 
-          {/* Right CTA + Mobile Toggle */}
-          <div className="flex items-center gap-2.5 shrink-0">
-            <Link
-              href="/admissions"
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-navy text-white px-4 py-2.5 text-[13px] font-semibold whitespace-nowrap hover:bg-gold hover:text-navy-deep transition-all duration-200 shadow-sm"
-            >
-              <span>Apply Now</span>
-              <ArrowUpRight className="w-4 h-4 shrink-0" />
-            </Link>
-            <button
-              type="button"
-              onClick={() => setMobileOpen(!mobileOpen)}
-              className="xl:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border border-sand bg-white text-navy hover:border-gold transition-colors shrink-0"
-              aria-label="Toggle navigation menu"
-              aria-expanded={mobileOpen}
-            >
-              {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
+            {/* Right Actions */}
+            <div className="flex items-center gap-2 shrink-0">
+              <a
+                href={`tel:+91${SITE_INFO.primaryPhone}`}
+                aria-label="Call school office"
+                className="hidden sm:inline-flex xl:hidden items-center justify-center w-10 h-10 rounded-md border border-sand bg-white text-navy hover:border-gold transition-colors"
+              >
+                <Phone className="w-4 h-4" />
+              </a>
+              <Link
+                href="/admissions"
+                className="hidden sm:inline-flex items-center gap-1.5 rounded-md bg-navy text-white px-5 py-2.5 text-[13px] font-semibold whitespace-nowrap hover:bg-navy-soft transition-colors"
+              >
+                <span>Apply Now</span>
+              </Link>
+              <button
+                type="button"
+                onClick={() => setMobileOpen(true)}
+                className="xl:hidden inline-flex items-center justify-center w-10 h-10 rounded-md border border-sand bg-white text-navy hover:border-gold transition-colors shrink-0"
+                aria-label="Open navigation menu"
+                aria-expanded={mobileOpen}
+                aria-controls="mobile-nav-drawer"
+              >
+                <Menu className="w-5 h-5" />
+              </button>
+            </div>
           </div>
         </div>
-      </div>
+      </header>
 
-      {/* Mobile Slide-Down Drawer */}
+      {/* Mobile Slide-Over Drawer */}
       {mobileOpen && (
-        <div className="xl:hidden fixed inset-x-0 top-[114px] bottom-0 z-40 bg-ivory overflow-y-auto border-t border-sand">
-          <div className="px-4 py-5 space-y-2 max-w-2xl mx-auto pb-16">
-            {NAV_ITEMS.map((item) => {
-              if (!item.children) {
-                return (
-                  <Link
-                    key={item.label}
-                    href={item.href || "/"}
-                    onClick={() => setMobileOpen(false)}
-                    className={`block px-4 py-3 rounded-xl text-[15px] font-semibold transition-colors ${
-                      pathname === item.href
-                        ? "bg-navy text-white"
-                        : "bg-white border border-sand/80 text-navy hover:bg-cream"
-                    }`}
-                  >
-                    {item.label}
-                  </Link>
-                );
-              }
-              const expanded = mobileExpanded === item.label;
-              return (
-                <div
-                  key={item.label}
-                  className="rounded-xl bg-white border border-sand/80 overflow-hidden"
-                >
-                  <button
-                    type="button"
-                    onClick={() => setMobileExpanded(expanded ? null : item.label)}
-                    className="w-full flex items-center justify-between px-4 py-3 text-[15px] font-semibold text-navy"
-                  >
-                    <span>{item.label}</span>
-                    <ChevronDown
-                      className={`w-4 h-4 text-gold transition-transform ${
-                        expanded ? "rotate-180" : ""
-                      }`}
-                    />
-                  </button>
-                  {expanded && (
-                    <div className="px-2 pb-3 space-y-1 border-t border-sand/60 pt-2">
-                      {item.children.map((sub) =>
-                        sub.external ? (
-                          <a
-                            key={sub.label}
-                            href={sub.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium text-ink hover:bg-cream"
-                          >
-                            <span>{sub.label}</span>
-                            <ArrowUpRight className="w-3.5 h-3.5 text-muted" />
-                          </a>
-                        ) : (
-                          <Link
-                            key={sub.label}
-                            href={sub.href}
-                            onClick={() => setMobileOpen(false)}
-                            className={`block px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
-                              pathname === sub.href
-                                ? "bg-gold-pale text-navy font-semibold"
-                                : "text-ink hover:bg-cream"
-                            }`}
-                          >
-                            {sub.label}
-                          </Link>
-                        )
-                      )}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
+        <div
+          id="mobile-nav-drawer"
+          className="xl:hidden fixed inset-0 z-50 flex justify-end"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile navigation"
+        >
+          <div
+            className="absolute inset-0 bg-navy-deep/60"
+            onClick={() => setMobileOpen(false)}
+          />
 
-            <div className="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="relative z-10 w-full max-w-md h-full bg-white shadow-2xl flex flex-col">
+            <div className="flex items-center justify-between px-5 h-[72px] border-b border-sand shrink-0">
+              <Link
+                href="/"
+                onClick={() => setMobileOpen(false)}
+                className="flex items-center gap-2.5 min-w-0"
+              >
+                <div className="w-9 h-9 rounded-md border border-sand bg-cream p-1 shrink-0">
+                  <img
+                    src={SITE_INFO.logo}
+                    alt={SITE_INFO.name}
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+                <div className="leading-tight min-w-0">
+                  <span className="block font-serif text-sm font-semibold text-navy truncate">
+                    {SITE_INFO.name}
+                  </span>
+                  <span className="block text-[10px] text-muted font-medium">
+                    Est. {SITE_INFO.founded} · Rajsamand
+                  </span>
+                </div>
+              </Link>
+              <button
+                type="button"
+                onClick={() => setMobileOpen(false)}
+                aria-label="Close navigation menu"
+                className="w-9 h-9 rounded-md border border-sand text-navy hover:bg-cream flex items-center justify-center shrink-0"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="flex-1 overflow-y-auto px-4 py-4 divide-y divide-sand/70 slim-scrollbar">
+              {NAV_ITEMS.map((item) => {
+                if (!item.children) {
+                  return (
+                    <Link
+                      key={item.label}
+                      href={item.href || "/"}
+                      onClick={() => setMobileOpen(false)}
+                      className={`block py-3.5 px-2 text-[15px] font-semibold transition-colors ${
+                        pathname === item.href ? "text-gold" : "text-navy hover:text-gold"
+                      }`}
+                    >
+                      {item.label}
+                    </Link>
+                  );
+                }
+                const expanded = mobileExpanded === item.label;
+                return (
+                  <div key={item.label} className="py-1">
+                    <button
+                      type="button"
+                      onClick={() => setMobileExpanded(expanded ? null : item.label)}
+                      className="w-full flex items-center justify-between py-2.5 px-2 text-[15px] font-semibold text-navy"
+                      aria-expanded={expanded}
+                    >
+                      <span>{item.label}</span>
+                      <ChevronDown
+                        className={`w-4 h-4 text-muted transition-transform duration-150 ${
+                          expanded ? "rotate-180 text-gold" : ""
+                        }`}
+                      />
+                    </button>
+                    {expanded && (
+                      <div className="pb-2 pl-4 space-y-0.5">
+                        {item.label === "Facilities" && (
+                          <Link
+                            href="/facilities"
+                            onClick={() => setMobileOpen(false)}
+                            className="block py-2 px-2 text-xs font-semibold text-gold"
+                          >
+                            View all facilities →
+                          </Link>
+                        )}
+                        {item.children.map((sub) =>
+                          sub.external ? (
+                            <a
+                              key={sub.label}
+                              href={sub.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="flex items-center justify-between py-2 px-2 text-sm text-ink hover:text-navy"
+                            >
+                              <span>{sub.label}</span>
+                              <ArrowUpRight className="w-3.5 h-3.5 text-muted" />
+                            </a>
+                          ) : (
+                            <Link
+                              key={sub.label}
+                              href={sub.href}
+                              onClick={() => setMobileOpen(false)}
+                              className={`block py-2 px-2 rounded-md text-sm transition-colors ${
+                                pathname === sub.href
+                                  ? "bg-cream text-navy font-semibold"
+                                  : "text-muted hover:text-navy"
+                              }`}
+                            >
+                              {sub.label}
+                            </Link>
+                          )
+                        )}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="p-4 bg-cream border-t border-sand space-y-2.5 shrink-0">
               <Link
                 href="/admissions"
                 onClick={() => setMobileOpen(false)}
-                className="flex items-center justify-center gap-2 rounded-full bg-gold text-navy-deep px-5 py-3 text-sm font-bold"
+                className="w-full flex items-center justify-center rounded-md bg-navy text-white px-5 py-3 text-sm font-semibold hover:bg-navy-soft transition-colors"
               >
-                <span>Admission Open</span>
-                <ArrowUpRight className="w-4 h-4" />
+                Admissions Open — Apply Now
               </Link>
-              <a
-                href={`tel:+91${SITE_INFO.primaryPhone}`}
-                className="flex items-center justify-center gap-2 rounded-full bg-navy text-white px-5 py-3 text-sm font-semibold"
-              >
-                <Phone className="w-4 h-4" />
-                <span>Call {SITE_INFO.primaryPhone}</span>
-              </a>
+              <div className="grid grid-cols-2 gap-2.5">
+                <a
+                  href={`tel:+91${SITE_INFO.primaryPhone}`}
+                  className="flex items-center justify-center gap-1.5 rounded-md border border-sand bg-white text-navy px-3 py-2.5 text-xs font-semibold"
+                >
+                  <Phone className="w-3.5 h-3.5" />
+                  <span>Call Office</span>
+                </a>
+                <a
+                  href={SITE_INFO.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-1.5 rounded-md bg-teal text-white px-3 py-2.5 text-xs font-semibold"
+                >
+                  <MessageCircle className="w-3.5 h-3.5" />
+                  <span>WhatsApp</span>
+                </a>
+              </div>
             </div>
           </div>
         </div>
       )}
-    </header>
+    </>
   );
 }

@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from "react";
 import { useSearchParams } from "next/navigation";
-import { Expand, Trophy } from "lucide-react";
+import { Expand, RotateCcw } from "lucide-react";
 import { RESULTS, RESULT_CLASSES, type ResultClass } from "@/data/results";
 import { Lightbox } from "./Lightbox";
 
@@ -48,57 +48,69 @@ export function ResultsClient() {
 
   return (
     <div className="space-y-8">
-      {/* Class Filter Bar */}
-      <div className="rounded-3xl bg-white border border-sand p-5 sm:p-6 shadow-sm space-y-4">
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={() => {
-              setSelectedClass("all");
-              setSelectedYear("all");
-            }}
-            className={`px-4 py-2 rounded-full text-sm font-semibold transition-all ${
-              selectedClass === "all"
-                ? "bg-navy text-white shadow-sm"
-                : "bg-cream text-navy hover:bg-gold-pale"
-            }`}
-          >
-            All Classes ({RESULTS.length})
-          </button>
-          {RESULT_CLASSES.map((rc) => {
-            const count = RESULTS.filter((r) => r.classLevel === rc.key).length;
-            return (
-              <button
-                key={rc.key}
-                type="button"
-                onClick={() => {
-                  setSelectedClass(rc.key);
-                  setSelectedYear("all");
-                }}
-                className={`px-4 py-2 rounded-full text-sm font-semibold transition-all ${
-                  selectedClass === rc.key
-                    ? "bg-navy text-white shadow-sm"
-                    : "bg-cream text-navy hover:bg-gold-pale"
-                }`}
-              >
-                {rc.shortLabel} ({count})
-              </button>
-            );
-          })}
+      <div className="space-y-4 pb-5 border-b border-sand">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setSelectedClass("all");
+                setSelectedYear("all");
+              }}
+              className={`px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-medium transition-colors ${
+                selectedClass === "all"
+                  ? "bg-navy text-white font-semibold"
+                  : "bg-cream border border-sand text-navy hover:border-navy/40"
+              }`}
+            >
+              All Classes ({RESULTS.length})
+            </button>
+            {RESULT_CLASSES.map((rc) => {
+              const count = RESULTS.filter((r) => r.classLevel === rc.key).length;
+              return (
+                <button
+                  key={rc.key}
+                  type="button"
+                  onClick={() => {
+                    setSelectedClass(rc.key);
+                    setSelectedYear("all");
+                  }}
+                  className={`px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-medium transition-colors ${
+                    selectedClass === rc.key
+                      ? "bg-navy text-white font-semibold"
+                      : "bg-cream border border-sand text-navy hover:border-navy/40"
+                  }`}
+                >
+                  {rc.shortLabel} ({count})
+                </button>
+              );
+            })}
+          </div>
+
+          {(selectedClass !== "all" || selectedYear !== "all") && (
+            <button
+              type="button"
+              onClick={() => {
+                setSelectedClass("all");
+                setSelectedYear("all");
+              }}
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted hover:text-navy transition-colors"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              <span>Reset</span>
+            </button>
+          )}
         </div>
 
-        {/* Year Filter Pills */}
-        <div className="flex flex-wrap items-center gap-1.5 pt-3 border-t border-sand/70">
-          <span className="text-xs font-bold uppercase tracking-wider text-muted mr-2">
-            Session:
-          </span>
+        <div className="flex flex-wrap items-center gap-1.5">
+          <span className="text-xs font-semibold text-muted mr-2">Session:</span>
           <button
             type="button"
             onClick={() => setSelectedYear("all")}
-            className={`px-3 py-1 rounded-full text-xs font-semibold transition-colors ${
+            className={`px-3 py-1 rounded-md text-xs font-medium transition-colors ${
               selectedYear === "all"
-                ? "bg-gold text-navy-deep"
-                : "bg-ivory border border-sand text-navy hover:border-gold"
+                ? "bg-gold text-navy-deep font-semibold"
+                : "border border-sand text-navy hover:border-navy/40"
             }`}
           >
             All Years
@@ -108,10 +120,10 @@ export function ResultsClient() {
               key={yr}
               type="button"
               onClick={() => setSelectedYear(yr)}
-              className={`px-3 py-1 rounded-full text-xs font-semibold transition-colors ${
+              className={`px-3 py-1 rounded-md text-xs font-medium transition-colors ${
                 selectedYear === yr
-                  ? "bg-gold text-navy-deep"
-                  : "bg-ivory border border-sand text-navy hover:border-gold"
+                  ? "bg-gold text-navy-deep font-semibold"
+                  : "border border-sand text-navy hover:border-navy/40"
               }`}
             >
               {yr}
@@ -120,50 +132,40 @@ export function ResultsClient() {
         </div>
       </div>
 
-      {/* Results Count */}
-      <div className="flex items-center gap-2 text-sm text-muted">
-        <Trophy className="w-4 h-4 text-gold" />
-        <span>
-          Showing <span className="font-bold text-navy">{filtered.length}</span> result sheets. Click any sheet to zoom in.
-        </span>
-      </div>
+      <p className="text-sm text-muted">
+        Showing <span className="font-semibold text-navy">{filtered.length}</span> official result sheets. Click any sheet to enlarge.
+      </p>
 
-      {/* Results Grid */}
       {filtered.length === 0 ? (
-        <div className="rounded-3xl bg-white border border-sand p-12 text-center text-muted">
+        <div className="rounded-lg bg-cream border border-sand p-12 text-center text-muted">
           No result sheets found for this filter combination.
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {filtered.map((item, idx) => (
             <button
               key={`${item.classLevel}-${item.image}-${idx}`}
               type="button"
               onClick={() => setLightboxIdx(idx)}
-              className="group rounded-2xl overflow-hidden bg-white border border-sand hover:border-gold shadow-sm hover:shadow-xl hover:shadow-navy/8 transition-all text-left flex flex-col"
+              className="group rounded-lg overflow-hidden bg-white border border-sand hover:border-navy/40 transition-colors text-left flex flex-col"
             >
-              <div className="relative aspect-[3/4] w-full bg-cream overflow-hidden">
+              <div className="relative aspect-square w-full bg-white p-3 overflow-hidden">
                 <img
                   src={item.image}
                   alt={`Class ${item.classLevel} Result ${item.year}`}
-                  className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500"
+                  className="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-300"
                   loading="lazy"
                   referrerPolicy="no-referrer"
                 />
-                <div className="absolute inset-0 bg-navy-deep/0 group-hover:bg-navy-deep/30 transition-colors flex items-center justify-center">
-                  <span className="w-12 h-12 rounded-full bg-white/95 text-navy flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-lg">
-                    <Expand className="w-5 h-5" />
-                  </span>
-                </div>
-                <span className="absolute top-3 left-3 rounded-full bg-navy-deep/85 text-gold-light px-3 py-1 text-xs font-bold">
-                  Class {item.classLevel}
-                </span>
-                <span className="absolute top-3 right-3 rounded-full bg-white/90 text-navy px-2.5 py-1 text-[11px] font-bold">
-                  {item.year}
+                <span className="absolute top-3 right-3 w-8 h-8 rounded-md bg-white/95 border border-sand text-navy flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                  <Expand className="w-3.5 h-3.5" />
                 </span>
               </div>
-              <div className="p-4 border-t border-sand/60">
-                <p className="text-sm font-semibold text-navy truncate">{item.title}</p>
+              <div className="px-4 py-3 bg-cream/60 border-t border-sand/70 flex items-center justify-between gap-3 w-full">
+                <p className="text-sm font-medium text-navy truncate">{item.title}</p>
+                <span className="text-xs font-semibold text-muted shrink-0">
+                  {item.classLevel} · {item.year}
+                </span>
               </div>
             </button>
           ))}

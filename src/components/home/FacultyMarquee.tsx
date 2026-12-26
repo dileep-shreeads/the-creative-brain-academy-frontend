@@ -1,26 +1,27 @@
 import Link from "next/link";
-import { ArrowUpRight, GraduationCap } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { TEACHERS } from "@/data/liveContent";
+import { SmartAvatar } from "@/components/SmartAvatar";
 
 export function FacultyMarquee() {
   return (
-    <section className="py-20 sm:py-24 bg-ivory border-t border-sand overflow-hidden">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mb-10">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+    <section className="py-16 sm:py-24 bg-white overflow-hidden">
+      <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8 mb-10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold mb-2">
-              Our Mentors · {TEACHERS.length} Educators
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gold mb-2">
+              Teaching Staff · {TEACHERS.length} Educators
             </p>
-            <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-navy tracking-tight">
-              Our Dedicated and Devoted Faculties
+            <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-navy tracking-tight">
+              Our Faculty
             </h2>
           </div>
           <Link
             href="/about/faculty"
-            className="inline-flex items-center gap-2 rounded-full bg-navy text-white hover:bg-gold hover:text-navy-deep px-5 py-2.5 text-sm font-bold transition-colors shrink-0 self-start md:self-auto"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy hover:text-gold transition-colors shrink-0"
           >
-            <span>View Full Faculty</span>
-            <ArrowUpRight className="w-4 h-4" />
+            <span>View full faculty directory</span>
+            <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
       </div>
@@ -30,29 +31,27 @@ export function FacultyMarquee() {
           {[...TEACHERS, ...TEACHERS].map((teacher, idx) => (
             <article
               key={`${teacher.name}-${idx}`}
-              className="w-64 shrink-0 rounded-3xl bg-white border border-sand p-5 text-center shadow-sm hover:border-gold transition-colors"
+              className="w-56 sm:w-60 shrink-0 rounded-lg bg-white border border-sand p-5 text-center"
             >
-              <div className="w-28 h-28 mx-auto rounded-full overflow-hidden bg-cream border-2 border-gold/40 mb-4 flex items-center justify-center">
-                <img
+              <div className="w-24 h-24 mx-auto rounded-full overflow-hidden bg-cream border border-sand mb-3.5 flex items-center justify-center">
+                <SmartAvatar
                   src={teacher.image}
-                  alt={teacher.name}
+                  name={teacher.name}
                   className="w-full h-full object-cover object-top"
-                  loading="lazy"
-                  referrerPolicy="no-referrer"
+                  fallbackClassName="w-full h-full text-lg font-serif font-semibold"
                 />
               </div>
-              <h3 className="font-serif text-base font-semibold text-navy leading-snug">
+              <h3 className="font-serif text-[15px] font-semibold text-navy leading-snug">
                 {teacher.name}
               </h3>
               {teacher.subjects && (
-                <p className="text-xs font-semibold text-gold mt-1.5 line-clamp-2">
+                <p className="text-xs text-gold font-medium mt-1 line-clamp-2">
                   {teacher.subjects}
                 </p>
               )}
               {teacher.qualification && (
-                <p className="inline-flex items-center justify-center gap-1 text-[11px] text-teal font-medium mt-2">
-                  <GraduationCap className="w-3.5 h-3.5 shrink-0" />
-                  <span className="line-clamp-1">{teacher.qualification}</span>
+                <p className="text-[11px] text-muted mt-1.5 line-clamp-2">
+                  {teacher.qualification}
                 </p>
               )}
             </article>

@@ -17,11 +17,11 @@ export default function ResultsPage() {
         breadcrumbs={[{ label: "Result" }]}
       />
 
-      <section className="py-16 sm:py-20 bg-ivory">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="py-14 sm:py-20 bg-white">
+        <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
           <Suspense
             fallback={
-              <div className="rounded-3xl bg-white border border-sand p-12 text-center text-muted">
+              <div className="rounded-lg bg-cream border border-sand p-12 text-center text-muted">
                 Loading board results...
               </div>
             }

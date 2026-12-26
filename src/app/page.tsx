@@ -1,24 +1,28 @@
 import { HeroSection } from "@/components/home/HeroSection";
-import { AlumniShowcase } from "@/components/home/AlumniShowcase";
-import { LeadershipDesk } from "@/components/home/LeadershipDesk";
+import { TrustRibbon } from "@/components/home/TrustRibbon";
 import { HighlightsBento } from "@/components/home/HighlightsBento";
+import { LeadershipDesk } from "@/components/home/LeadershipDesk";
+import { AcademicsBand } from "@/components/home/AcademicsBand";
 import { EventsNewsSection } from "@/components/home/EventsNewsSection";
-import { MediaShowcase } from "@/components/home/MediaShowcase";
-import { FacultyMarquee } from "@/components/home/FacultyMarquee";
 import { FacilitiesExplorer } from "@/components/home/FacilitiesExplorer";
+import { MediaShowcase } from "@/components/home/MediaShowcase";
+import { AlumniShowcase } from "@/components/home/AlumniShowcase";
+import { FacultyMarquee } from "@/components/home/FacultyMarquee";
 import { EnquirySection } from "@/components/home/EnquirySection";
 
 export default function HomePage() {
   return (
     <>
       <HeroSection />
-      <AlumniShowcase />
-      <LeadershipDesk />
+      <TrustRibbon />
       <HighlightsBento />
+      <LeadershipDesk />
+      <AcademicsBand />
       <EventsNewsSection />
-      <MediaShowcase />
-      <FacultyMarquee />
       <FacilitiesExplorer />
+      <MediaShowcase />
+      <AlumniShowcase />
+      <FacultyMarquee />
       <EnquirySection />
     </>
   );

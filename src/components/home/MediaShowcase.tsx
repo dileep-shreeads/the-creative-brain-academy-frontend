@@ -2,40 +2,42 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Play, ArrowUpRight, Images } from "lucide-react";
+import { Play, ArrowRight } from "lucide-react";
 import { PHOTO_ALBUMS, VIDEOS } from "@/data/media";
 
 export function MediaShowcase() {
   const [playingId, setPlayingId] = useState<string | null>(null);
   const featuredVideo = VIDEOS[0];
   const secondaryVideos = VIDEOS.slice(1);
-  const marqueeAlbums = PHOTO_ALBUMS.slice(0, 12);
+  const marqueeAlbums = PHOTO_ALBUMS.slice(0, 14);
 
   return (
-    <section id="campus-film" className="py-20 sm:py-24 bg-cream border-t border-sand overflow-hidden">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Video Section */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+    <section
+      id="campus-film"
+      className="py-16 sm:py-24 bg-cream border-t border-sand overflow-hidden"
+    >
+      <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold mb-3">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gold mb-2">
               Campus Films
             </p>
-            <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-navy tracking-tight">
-              Life at CBA in Motion
+            <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-navy tracking-tight">
+              Life at CBA
             </h2>
           </div>
           <Link
             href="/gallery/videos"
-            className="inline-flex items-center gap-1.5 text-sm font-bold text-navy hover:text-gold transition-colors"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy hover:text-gold transition-colors"
           >
-            <span>Open Video Gallery</span>
-            <ArrowUpRight className="w-4 h-4" />
+            <span>Open video gallery</span>
+            <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-20">
-          {/* Primary Campus Video */}
-          <div className="lg:col-span-8 rounded-3xl overflow-hidden bg-navy-deep shadow-lg border border-navy/10">
+        {/* Videos */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-16">
+          <div className="lg:col-span-8 rounded-lg overflow-hidden bg-navy-deep border border-sand">
             <div className="relative aspect-video w-full">
               {playingId === featuredVideo.id ? (
                 <iframe
@@ -54,12 +56,12 @@ export function MediaShowcase() {
                   <img
                     src={featuredVideo.thumbnail}
                     alt={featuredVideo.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
                     loading="lazy"
                   />
-                  <div className="absolute inset-0 bg-navy-deep/45 group-hover:bg-navy-deep/30 transition-colors flex flex-col items-center justify-center p-6">
-                    <span className="w-20 h-20 rounded-full bg-gold text-navy-deep flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform">
-                      <Play className="w-8 h-8 fill-current ml-1" />
+                  <div className="absolute inset-0 bg-navy-deep/45 group-hover:bg-navy-deep/35 transition-colors flex flex-col items-center justify-center p-6">
+                    <span className="w-16 h-16 rounded-full bg-white text-navy flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
+                      <Play className="w-6 h-6 fill-current ml-0.5" />
                     </span>
                     <p className="mt-4 text-white font-serif text-xl sm:text-2xl font-semibold text-center">
                       {featuredVideo.title}
@@ -70,12 +72,11 @@ export function MediaShowcase() {
             </div>
           </div>
 
-          {/* Secondary Videos */}
-          <div className="lg:col-span-4 flex flex-col gap-6">
+          <div className="lg:col-span-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-5">
             {secondaryVideos.map((vid) => (
               <div
                 key={vid.id}
-                className="flex-1 rounded-2xl overflow-hidden bg-navy-deep border border-navy/10 relative min-h-[190px]"
+                className="flex-1 rounded-lg overflow-hidden bg-navy-deep border border-sand relative min-h-[180px]"
               >
                 {playingId === vid.id ? (
                   <iframe
@@ -94,18 +95,18 @@ export function MediaShowcase() {
                     <img
                       src={vid.thumbnail}
                       alt={vid.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
                       loading="lazy"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/90 via-navy-deep/30 to-transparent p-4 flex flex-col justify-between items-start text-left">
-                      <span className="w-11 h-11 rounded-full bg-gold text-navy-deep flex items-center justify-center shadow-lg self-center my-auto group-hover:scale-110 transition-transform">
-                        <Play className="w-5 h-5 fill-current ml-0.5" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/85 via-navy-deep/30 to-transparent p-4 flex flex-col justify-between items-start text-left">
+                      <span className="w-11 h-11 rounded-full bg-white text-navy flex items-center justify-center shadow-md self-center my-auto">
+                        <Play className="w-4 h-4 fill-current ml-0.5" />
                       </span>
                       <div>
-                        <p className="text-[11px] uppercase tracking-[0.16em] text-gold-light font-semibold">
+                        <p className="text-[11px] uppercase tracking-wider text-gold-light font-semibold">
                           {vid.subtitle}
                         </p>
-                        <p className="font-serif text-lg font-semibold text-white">
+                        <p className="font-serif text-base font-semibold text-white">
                           {vid.title}
                         </p>
                       </div>
@@ -117,45 +118,44 @@ export function MediaShowcase() {
           </div>
         </div>
 
-        {/* Photo Gallery Marquee Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        {/* Photo Gallery Strip */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold mb-2">
-              Memories &amp; Celebrations
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gold mb-1.5">
+              Gallery
             </p>
-            <h3 className="font-serif text-2xl sm:text-4xl font-semibold text-navy">
-              Photo Gallery ({PHOTO_ALBUMS.length} Albums)
+            <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-navy">
+              Photo Albums ({PHOTO_ALBUMS.length})
             </h3>
           </div>
           <Link
             href="/gallery/photos"
-            className="inline-flex items-center gap-2 rounded-full bg-white border border-sand hover:border-gold px-5 py-2.5 text-sm font-semibold text-navy transition-colors"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy hover:text-gold transition-colors"
           >
-            <Images className="w-4 h-4 text-gold" />
-            <span>View All Albums</span>
+            <span>Browse all albums</span>
+            <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
       </div>
 
-      {/* Infinite Smooth Album Strip */}
       <div className="relative w-full overflow-hidden">
-        <div className="animate-marquee gap-5 px-2.5">
+        <div className="animate-marquee gap-4 px-2">
           {[...marqueeAlbums, ...marqueeAlbums].map((album, idx) => (
             <Link
               key={`${album.id}-${idx}`}
               href="/gallery/photos"
-              className="group w-72 shrink-0 rounded-2xl overflow-hidden bg-white border border-sand hover:border-gold transition-colors shadow-sm"
+              className="group w-64 shrink-0 rounded-lg overflow-hidden bg-white border border-sand hover:border-navy/40 transition-colors"
             >
-              <div className="h-48 overflow-hidden bg-cream">
+              <div className="aspect-[4/3] overflow-hidden bg-cream">
                 <img
                   src={album.cover}
                   alt={album.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
                   loading="lazy"
                 />
               </div>
-              <div className="p-3.5">
-                <p className="text-sm font-semibold text-navy truncate">
+              <div className="px-3.5 py-2.5">
+                <p className="text-xs sm:text-sm font-medium text-navy truncate">
                   {album.title}
                 </p>
               </div>

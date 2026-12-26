@@ -19,9 +19,11 @@ export const SITE_INFO = {
   logo: "/cba-logo.svg",
   heroVideo: "",
   campusPoster:
+    "/images/gallery/25432821_07__1_.jpg",
+  campusBanner:
     "/images/notices/55220508__at_10.07.22_AM.jpeg",
   campusAlt:
-    "/images/gallery/25432821_07__1_.jpg",
+    "/images/gallery/70735596_-19_at_07.44.21.jpeg",
   feeStructurePdf:
     "https://cbaschool.in/data-content/simptionerp.com/cbarajsamand/website_management/6854892_est_fees_updated.pdf",
   legacyFeeStructurePdf: "https://thecba.in/fees_structure.pdf",
@@ -130,8 +132,8 @@ export const ABOUT_CONTENT = {
     title: "About Us",
     text: "Our school focuses on individual learning abilities. Here every child is provided with opportunities to achieve academic success and to develop into confident and independent adults ready to face the challenge of this world. Our team of educators completely dedicated to the students helps them, guide them and support them. We provide an exceptionally caring and learning-focused environment for our students. Tiny tots of primary wing play the perfect host when they dress up as community helpers during the Mini Parent Teacher Meeting. Children pay a tribute to all the community helpers whose work makes our day-to-day lives easier.",
     images: [
-      "/images/notices/55220508__at_10.07.22_AM.jpeg",
       "/images/gallery/25432821_07__1_.jpg",
+      "/images/gallery/70735596_-19_at_07.44.21.jpeg",
     ],
   },
   history: {

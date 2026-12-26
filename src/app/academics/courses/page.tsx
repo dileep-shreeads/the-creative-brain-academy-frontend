@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BookOpen, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { ACADEMICS_CONTENT, SITE_INFO } from "@/data/site";
 
@@ -18,31 +18,22 @@ export default function AcademicCoursesPage() {
         breadcrumbs={[{ label: "Academic" }, { label: "Academic Courses" }]}
       />
 
-      <section className="py-16 sm:py-20 bg-ivory">
+      <section className="py-14 sm:py-20 bg-white">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-6">
           {ACADEMICS_CONTENT.courses.map((course) => (
             <div
               key={course.level}
-              className="rounded-3xl bg-white border border-sand p-8 sm:p-10 shadow-sm"
+              className="rounded-lg bg-white border border-sand p-6 sm:p-8"
             >
-              <div className="flex flex-wrap items-center justify-between gap-4 mb-5">
-                <div className="flex items-center gap-3.5">
-                  <div className="w-12 h-12 rounded-2xl bg-gold-pale text-gold flex items-center justify-center">
-                    <BookOpen className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <p className="text-xs font-bold uppercase tracking-[0.18em] text-gold">
-                      {course.label}
-                    </p>
-                    <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-navy">
-                      {course.level}
-                    </h2>
-                  </div>
-                </div>
-              </div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-gold">
+                {course.label}
+              </p>
+              <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-navy mt-1 mb-4">
+                {course.level}
+              </h2>
 
               {course.subjects && (
-                <p className="text-base sm:text-lg text-ink leading-relaxed mb-5">
+                <p className="text-base text-ink leading-relaxed mb-4">
                   {course.subjects}
                 </p>
               )}
@@ -52,7 +43,7 @@ export default function AcademicCoursesPage() {
                   {course.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="px-3.5 py-1.5 rounded-full bg-cream border border-sand text-xs sm:text-sm font-semibold text-navy"
+                      className="px-3 py-1.5 rounded-md bg-cream border border-sand/80 text-xs sm:text-sm font-medium text-navy"
                     >
                       {tag}
                     </span>
@@ -61,13 +52,13 @@ export default function AcademicCoursesPage() {
               )}
 
               {course.streams && (
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mt-4">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mt-3">
                   {course.streams.map((stream) => (
                     <div
                       key={stream.name}
-                      className="rounded-2xl bg-ivory border border-sand p-6"
+                      className="rounded-lg bg-cream border border-sand p-5"
                     >
-                      <h3 className="font-serif text-xl font-semibold text-navy mb-2">
+                      <h3 className="font-serif text-lg font-semibold text-navy mb-2">
                         {stream.name}
                       </h3>
                       <p className="text-sm text-muted leading-relaxed">
@@ -80,14 +71,13 @@ export default function AcademicCoursesPage() {
             </div>
           ))}
 
-          {/* Bottom CTA */}
-          <div className="rounded-3xl bg-navy text-white p-8 sm:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div className="rounded-lg bg-navy-deep text-white p-7 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
             <div>
               <h3 className="font-serif text-2xl font-semibold">
-                Interested in Fee Structure or Admissions?
+                Fee Structure &amp; Admissions
               </h3>
               <p className="text-sm text-white/75 mt-1">
-                Download the latest fee structure PDF or submit an online admission form.
+                Download the latest fee structure PDF or submit an online admission enquiry.
               </p>
             </div>
             <div className="flex flex-wrap gap-3 shrink-0">
@@ -95,17 +85,16 @@ export default function AcademicCoursesPage() {
                 href={SITE_INFO.feeStructurePdf}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/25 hover:bg-white/20 px-5 py-2.5 text-sm font-semibold transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-md border border-white/25 hover:bg-white/10 px-5 py-2.5 text-sm font-medium transition-colors"
               >
                 <span>Fee Structure PDF</span>
-                <ArrowUpRight className="w-4 h-4" />
               </a>
               <Link
                 href="/admissions"
-                className="inline-flex items-center gap-1.5 rounded-full bg-gold text-navy-deep hover:bg-gold-light px-5 py-2.5 text-sm font-bold transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-md bg-gold text-navy-deep hover:bg-gold-light px-5 py-2.5 text-sm font-semibold transition-colors"
               >
-                <span>Admission Open</span>
-                <ArrowUpRight className="w-4 h-4" />
+                <span>Apply Now</span>
+                <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
           </div>
