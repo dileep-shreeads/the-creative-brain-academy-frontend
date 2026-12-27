@@ -40,7 +40,7 @@ export function Footer() {
               Admissions Open for Session 2025–26
             </h2>
             <p className="text-white/70 text-sm sm:text-base mt-2 leading-relaxed">
-              Nursery to Class XII in Science, Commerce, and Arts. Visit our campus 10 minutes from Nathdwara and 15 minutes from Rajsamand.
+              Nursery to Class XII in Science, Commerce, and Humanities. Visit our campus 10 minutes from Nathdwara and 15 minutes from Rajsamand.
             </p>
           </div>
           <div className="flex flex-wrap gap-3 shrink-0">
@@ -120,13 +120,9 @@ export function Footer() {
             </h3>
             <ul className="space-y-2.5 text-sm text-white/70">
               <li><Link href="/about" className="hover:text-white transition-colors">About Us</Link></li>
-              <li><Link href="/about/history" className="hover:text-white transition-colors">Our History</Link></li>
-              <li><Link href="/about/vision-mission" className="hover:text-white transition-colors">Vision &amp; Mission</Link></li>
-              <li><Link href="/about/director-message" className="hover:text-white transition-colors">Director&apos;s Message</Link></li>
-              <li><Link href="/about/principal-message" className="hover:text-white transition-colors">Principal&apos;s Message</Link></li>
-              <li><Link href="/about/faculty" className="hover:text-white transition-colors">Faculty</Link></li>
-              <li><Link href="/about/alumni" className="hover:text-white transition-colors">Alumni</Link></li>
-              <li><Link href="/about/reviews" className="hover:text-white transition-colors">Parent Reviews</Link></li>
+              <li><Link href="/about/director-message" className="hover:text-white transition-colors">From the Desk of Director Sir</Link></li>
+              <li><Link href="/about/co-director-message" className="hover:text-white transition-colors">Co-Director&apos;s Message</Link></li>
+              <li><Link href="/about/principal-message" className="hover:text-white transition-colors">From the Pen of Principal Ma&apos;am</Link></li>
             </ul>
           </div>
 
@@ -135,12 +131,14 @@ export function Footer() {
               Academics &amp; Information
             </h3>
             <ul className="space-y-2.5 text-sm text-white/70">
-              <li><Link href="/academics/courses" className="hover:text-white transition-colors">Academic Courses</Link></li>
-              <li><Link href="/academics/curriculum" className="hover:text-white transition-colors">Curriculum</Link></li>
-              <li><Link href="/academics/calendar" className="hover:text-white transition-colors">School Calendar</Link></li>
-              <li><Link href="/academics/suggestions-to-parents" className="hover:text-white transition-colors">Suggestions to Parents</Link></li>
+              <li><Link href="/academics/courses" className="hover:text-white transition-colors">Academic Programmes</Link></li>
+              <li><Link href="/academics/curriculum" className="hover:text-white transition-colors">Our Curriculum</Link></li>
+              <li><Link href="/academics/achievements" className="hover:text-white transition-colors">Academic Achievements</Link></li>
+              <li><Link href="/academics/assessment-examination" className="hover:text-white transition-colors">Assessment &amp; Examination</Link></li>
+              <li><Link href="/academics/calendar" className="hover:text-white transition-colors">Academic Calendar</Link></li>
               <li><Link href="/facilities" className="hover:text-white transition-colors">Facilities</Link></li>
               <li><Link href="/results" className="hover:text-white transition-colors">Board Results</Link></li>
+              <li><Link href="/about/alumni" className="hover:text-white transition-colors">Alumni</Link></li>
               <li><Link href="/events-news" className="hover:text-white transition-colors">Events &amp; News</Link></li>
               <li><Link href="/mandatory-disclosure" className="hover:text-white transition-colors">Mandatory Disclosure</Link></li>
               <li><Link href="/gallery/photos" className="hover:text-white transition-colors">Photo Gallery</Link></li>

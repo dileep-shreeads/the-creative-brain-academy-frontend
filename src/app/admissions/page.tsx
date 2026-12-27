@@ -72,7 +72,7 @@ export default function AdmissionsPage() {
       <PageHero
         eyebrow="Admissions Open"
         title="Online Admission Enquiry"
-        description="Submit the admission form for Nursery through Class 12th (Science, Commerce & Arts). Our admissions office will contact you promptly."
+        description="Submit the admission form for Nursery through Class 12th (Science, Commerce & Humanities). Our admissions office will contact you promptly."
         breadcrumbs={[{ label: "Online Admission" }]}
       />
 
@@ -82,7 +82,7 @@ export default function AdmissionsPage() {
             <div className="lg:col-span-8">
               {submitted ? (
                 <div className="rounded-lg bg-cream border border-sand p-8 sm:p-10 text-center space-y-5">
-                  <CheckCircle2 className="w-12 h-12 text-teal mx-auto" />
+                  <CheckCircle2 className="w-12 h-12 text-gold mx-auto" />
                   <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-navy">
                     Admission Form Received
                   </h2>
@@ -112,7 +112,7 @@ export default function AdmissionsPage() {
                       href={SITE_INFO.whatsappUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-md bg-teal text-white px-5 py-2.5 text-sm font-semibold hover:bg-[#164a3f] transition-colors"
+                      className="inline-flex items-center gap-2 rounded-md bg-gold text-navy-deep px-5 py-2.5 text-sm font-semibold hover:bg-gold-light transition-colors"
                     >
                       <MessageCircle className="w-4 h-4" />
                       <span>WhatsApp Office</span>
@@ -326,7 +326,7 @@ export default function AdmissionsPage() {
                             "Science (Mathematics)",
                             "Commerce (Economics)",
                             "Commerce (Mathematics)",
-                            "Arts",
+                            "Humanities",
                           ].map((s) => (
                             <option key={s} value={s}>
                               {s}
@@ -447,7 +447,7 @@ export default function AdmissionsPage() {
                     href={SITE_INFO.whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full inline-flex items-center justify-center gap-2 rounded-md bg-teal text-white hover:bg-[#164a3f] px-4 py-2.5 text-sm font-semibold transition-colors"
+                    className="w-full inline-flex items-center justify-center gap-2 rounded-md bg-gold text-navy-deep hover:bg-gold-light px-4 py-2.5 text-sm font-semibold transition-colors"
                   >
                     <MessageCircle className="w-4 h-4" />
                     <span>Chat on WhatsApp</span>

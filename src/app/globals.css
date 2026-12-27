@@ -8,10 +8,9 @@
   --color-navy-deep: #0E1F35;
   --color-navy-soft: #1B3658;
   --color-gold: #B6842A;
-  --color-gold-light: #D4A44C;
+  --color-gold-dark: #94681E;
+  --color-gold-light: #D9AD58;
   --color-gold-pale: #F7F1E3;
-  --color-teal: #1F5F52;
-  --color-teal-pale: #EAF2EF;
   --color-ink: #222C3A;
   --color-muted: #5A6778;
 
@@ -58,6 +57,27 @@ body {
   animation-play-state: paused;
 }
 
+/* Calm vertical ticker for top-right latest updates */
+@keyframes marqueeVertical {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+.animate-marquee-vertical {
+  display: flex;
+  flex-direction: column;
+  animation: marqueeVertical 26s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-vertical:hover {
+  animation-play-state: paused;
+}
+
 /* Clean subtle scrollbar */
 .slim-scrollbar::-webkit-scrollbar {
   width: 6px;
@@ -92,7 +112,8 @@ body {
   html {
     scroll-behavior: auto;
   }
-  .animate-marquee {
+  .animate-marquee,
+  .animate-marquee-vertical {
     animation: none !important;
   }
 }

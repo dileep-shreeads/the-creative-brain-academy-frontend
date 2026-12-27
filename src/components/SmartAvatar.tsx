@@ -11,9 +11,9 @@ interface SmartAvatarProps {
 
 const PALETTES = [
   "from-navy to-navy-soft text-gold-light",
-  "from-teal to-[#134a40] text-white",
-  "from-[#8F5F1A] to-gold text-white",
-  "from-[#223A5E] to-[#112238] text-gold-light",
+  "from-navy-deep to-navy text-gold-light",
+  "from-gold-dark to-gold text-white",
+  "from-navy-soft to-navy-deep text-cream",
 ];
 
 function getInitials(name: string) {

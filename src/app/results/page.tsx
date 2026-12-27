@@ -13,7 +13,7 @@ export default function ResultsPage() {
       <PageHero
         eyebrow="Academic Track Record"
         title="Our Remarkable Results"
-        description="Explore verified board result sheets and analysis across Classes 5th, 8th, 10th, and 12th from 2012-13 to 2023-24."
+        description="Explore verified board result sheets and analysis for Classes 10th and 12th."
         breadcrumbs={[{ label: "Result" }]}
       />
 

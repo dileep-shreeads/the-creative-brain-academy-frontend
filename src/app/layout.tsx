@@ -4,6 +4,7 @@ import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { FloatingActions } from "@/components/FloatingActions";
+import { SchoolChatbot } from "@/components/SchoolChatbot";
 import { SITE_INFO } from "@/data/site";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -22,7 +23,7 @@ const fraunces = Fraunces({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#071324",
+  themeColor: "#0E1F35",
   width: "device-width",
   initialScale: 1,
 };
@@ -57,6 +58,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <Footer />
+        <SchoolChatbot />
         <FloatingActions />
       </body>
     </html>

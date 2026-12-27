@@ -53,8 +53,8 @@ export default function ReviewsPage() {
               </p>
 
               {submitted && (
-                <div className="mb-5 rounded-md bg-teal-pale border border-teal/20 p-4 flex items-start gap-2.5">
-                  <CheckCircle2 className="w-5 h-5 text-teal shrink-0 mt-0.5" />
+                <div className="mb-5 rounded-md bg-gold-pale border border-gold/30 p-4 flex items-start gap-2.5">
+                  <CheckCircle2 className="w-5 h-5 text-gold shrink-0 mt-0.5" />
                   <p className="text-xs sm:text-sm text-navy">
                     Thank you for your review! It has been added to the page preview below.
                   </p>

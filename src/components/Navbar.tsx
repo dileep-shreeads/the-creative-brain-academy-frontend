@@ -108,28 +108,16 @@ export function Navbar() {
             </div>
             <div className="flex items-center gap-5 shrink-0">
               <Link
-                href="/academics/fee-structure"
-                className="hidden sm:inline-block whitespace-nowrap text-white/80 hover:text-white transition-colors"
-              >
-                Fee Structure
-              </Link>
-              <Link
                 href="/academics/calendar"
-                className="hidden lg:inline-block whitespace-nowrap text-white/80 hover:text-white transition-colors"
+                className="hidden sm:inline-block whitespace-nowrap text-white/80 hover:text-white transition-colors"
               >
                 Calendar
               </Link>
               <Link
-                href="/mandatory-disclosure"
-                className="hidden lg:inline-block whitespace-nowrap text-white/80 hover:text-white transition-colors"
-              >
-                CBSE Disclosure
-              </Link>
-              <Link
-                href="/admissions"
+                href="/contact"
                 className="whitespace-nowrap font-semibold text-gold-light hover:text-white transition-colors"
               >
-                Admissions Open
+                Enquire Now
               </Link>
             </div>
           </div>
@@ -152,8 +140,11 @@ export function Navbar() {
                 />
               </div>
               <div className="leading-tight min-w-0">
-                <span className="block font-serif text-[15px] sm:text-[17px] xl:text-[18px] font-semibold text-navy tracking-tight whitespace-nowrap truncate">
-                  {SITE_INFO.name}
+                <span className="block font-serif text-[14.5px] sm:text-[16.5px] xl:text-[17.5px] font-semibold text-navy tracking-tight whitespace-nowrap truncate">
+                  {SITE_INFO.name}{" "}
+                  <span className="font-sans text-[11px] sm:text-xs font-semibold text-gold">
+                    (CBSE)
+                  </span>
                 </span>
                 <span className="block text-[10px] sm:text-[11px] text-muted font-medium whitespace-nowrap truncate">
                   Senior Secondary School, Rajsamand
@@ -163,7 +154,7 @@ export function Navbar() {
 
             {/* Desktop Menu */}
             <nav
-              className="hidden xl:flex items-center gap-1 shrink-0"
+              className="hidden xl:flex items-center gap-0.5 shrink-0"
               aria-label="Main navigation"
             >
               {NAV_ITEMS.map((item) => {
@@ -173,7 +164,7 @@ export function Navbar() {
                     <Link
                       key={item.label}
                       href={item.href || "/"}
-                      className={`px-3 py-2 text-[13.5px] font-medium whitespace-nowrap border-b-2 transition-colors ${
+                      className={`px-2 2xl:px-2.5 py-2 text-[13px] 2xl:text-[13.5px] font-medium whitespace-nowrap border-b-2 transition-colors ${
                         active
                           ? "text-navy border-gold font-semibold"
                           : "text-ink/85 border-transparent hover:text-navy hover:border-sand"
@@ -198,7 +189,7 @@ export function Navbar() {
                     <button
                       type="button"
                       onClick={() => setOpenDropdown(isOpen ? null : item.label)}
-                      className={`inline-flex items-center gap-1 px-3 py-2 text-[13.5px] font-medium whitespace-nowrap border-b-2 transition-colors ${
+                      className={`inline-flex items-center gap-1 px-2 2xl:px-2.5 py-2 text-[13px] 2xl:text-[13.5px] font-medium whitespace-nowrap border-b-2 transition-colors ${
                         active || isOpen
                           ? "text-navy border-gold font-semibold"
                           : "text-ink/85 border-transparent hover:text-navy hover:border-sand"
@@ -306,12 +297,61 @@ export function Navbar() {
               >
                 <Phone className="w-4 h-4" />
               </a>
-              <Link
-                href="/admissions"
-                className="hidden sm:inline-flex items-center gap-1.5 rounded-md bg-navy text-white px-5 py-2.5 text-[13px] font-semibold whitespace-nowrap hover:bg-navy-soft transition-colors"
+              <div
+                className="relative hidden sm:block"
+                onMouseEnter={() => setOpenDropdown("__enquire__")}
+                onMouseLeave={() => setOpenDropdown(null)}
               >
-                <span>Apply Now</span>
-              </Link>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setOpenDropdown(openDropdown === "__enquire__" ? null : "__enquire__")
+                  }
+                  aria-expanded={openDropdown === "__enquire__"}
+                  aria-haspopup="menu"
+                  className="inline-flex items-center gap-1.5 rounded-md bg-navy text-white px-4 py-2.5 text-[13px] font-semibold whitespace-nowrap hover:bg-navy-soft transition-colors"
+                >
+                  <span>Enquire Now</span>
+                  <ChevronDown
+                    className={`w-3.5 h-3.5 shrink-0 transition-transform duration-150 ${
+                      openDropdown === "__enquire__" ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
+
+                {openDropdown === "__enquire__" && (
+                  <div role="menu" className="absolute top-full right-0 pt-1.5 z-50 w-60">
+                    <div className="rounded-lg bg-white border border-sand shadow-lg shadow-navy/10 p-1.5 flex flex-col">
+                      <Link
+                        href="/contact"
+                        role="menuitem"
+                        onClick={() => setOpenDropdown(null)}
+                        className="rounded-md px-3 py-2.5 hover:bg-cream transition-colors"
+                      >
+                        <span className="block text-[13.5px] font-medium text-navy">
+                          For Job Opportunity
+                        </span>
+                        <span className="block text-xs text-muted mt-0.5">
+                          Teaching &amp; staff careers
+                        </span>
+                      </Link>
+                      <Link
+                        href="/admissions"
+                        role="menuitem"
+                        onClick={() => setOpenDropdown(null)}
+                        className="rounded-md px-3 py-2.5 hover:bg-cream transition-colors"
+                      >
+                        <span className="block text-[13.5px] font-medium text-navy">
+                          For Admission Enquiry
+                        </span>
+                        <span className="block text-xs text-muted mt-0.5">
+                          Nursery to Class XII
+                        </span>
+                      </Link>
+                    </div>
+                  </div>
+                )}
+              </div>
               <button
                 type="button"
                 onClick={() => setMobileOpen(true)}
@@ -357,7 +397,10 @@ export function Navbar() {
                 </div>
                 <div className="leading-tight min-w-0">
                   <span className="block font-serif text-sm font-semibold text-navy truncate">
-                    {SITE_INFO.name}
+                    {SITE_INFO.name}{" "}
+                    <span className="font-sans text-[10px] font-semibold text-gold">
+                      (CBSE)
+                    </span>
                   </span>
                   <span className="block text-[10px] text-muted font-medium">
                     Est. {SITE_INFO.founded} · Rajsamand
@@ -451,18 +494,28 @@ export function Navbar() {
               })}
             </div>
 
-            <div className="p-4 bg-cream border-t border-sand space-y-2.5 shrink-0">
+            <div className="p-4 bg-cream border-t border-sand space-y-2 shrink-0">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-muted px-0.5">
+                Enquire Now
+              </p>
               <Link
                 href="/admissions"
                 onClick={() => setMobileOpen(false)}
-                className="w-full flex items-center justify-center rounded-md bg-navy text-white px-5 py-3 text-sm font-semibold hover:bg-navy-soft transition-colors"
+                className="w-full flex items-center justify-center rounded-md bg-navy text-white px-5 py-2.5 text-sm font-semibold hover:bg-navy-soft transition-colors"
               >
-                Admissions Open — Apply Now
+                For Admission Enquiry
               </Link>
-              <div className="grid grid-cols-2 gap-2.5">
+              <Link
+                href="/contact"
+                onClick={() => setMobileOpen(false)}
+                className="w-full flex items-center justify-center rounded-md border border-sand bg-white text-navy px-5 py-2.5 text-sm font-semibold hover:border-navy/40 transition-colors"
+              >
+                For Job Opportunity
+              </Link>
+              <div className="grid grid-cols-2 gap-2 pt-1">
                 <a
                   href={`tel:+91${SITE_INFO.primaryPhone}`}
-                  className="flex items-center justify-center gap-1.5 rounded-md border border-sand bg-white text-navy px-3 py-2.5 text-xs font-semibold"
+                  className="flex items-center justify-center gap-1.5 rounded-md border border-sand bg-white text-navy px-3 py-2 text-xs font-semibold"
                 >
                   <Phone className="w-3.5 h-3.5" />
                   <span>Call Office</span>
@@ -471,7 +524,7 @@ export function Navbar() {
                   href={SITE_INFO.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-1.5 rounded-md bg-teal text-white px-3 py-2.5 text-xs font-semibold"
+                  className="flex items-center justify-center gap-1.5 rounded-md bg-gold text-navy-deep hover:bg-gold-light px-3 py-2 text-xs font-semibold transition-colors"
                 >
                   <MessageCircle className="w-3.5 h-3.5" />
                   <span>WhatsApp</span>

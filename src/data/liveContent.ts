@@ -182,7 +182,6 @@ export const EVENTS_AND_NEWS: string[] = [
   "CBA Star Shreya Lakhotia D/o Shri Deepak Lakhotia Ji - Smt. Smriti Lakhotia Ji for being selected in Nirma University, Ahemdabad",
   "सीबीए है तो संभव है! MEGABLASTER RECORD OF RAJSAMAND 54 students out of Total 112 students Scored 90% and above. District Topper:- Bhavya Kabra (98.50%) S/O Smt. Rekha Kabra- Shri Pankaj Kabra The entire credit goes to blessings of Lord Shrinath ji, guidance of dedicated school management, hardwork of subject expert teachers, austerity & zeal of students, support of parents and wishes of all the well wishers. We congratulate all the students and their parents wishing them a very bright future ahead. Team CBA The Creative Brain Academy (A Brand of Quality Education)",
   "सीबीए है तो संभव है! Blockbuster 12th Arts Result ◆◆◆◆◆◆◆◆◆◆ Congratulations 12th Board Arts Students for tremendous result 10 students scored more than 90% All students passed with 75% or more. ◆◆◆◆◆◆◆◆◆◆ Wish you all the best ahead. Team CBA The Creative Brain Academy (A Brand of Quality Education)",
-  "🎉🎉Congratulations🎉🎉 Class 8th Board: Blockbuster Results… \"Patience, persistence and perspiration make an unbeatable combination for success.\" Kudos to all students for their efforts and accomplishments.*With the blessings of *LORD SHRINATH Ji we have achieved another milestone. 🎉🎉🎉🎉🎉🎉🎉🎉 📊 Result analysis 📊 Total Students 117 A Grade - 80 Students B Grade -37 Students C & D Grade - 00 a lot of Congratulations to all students, parents, staff members and all well wishers. Team CBA The Creative Brain Academy (An ISO 9001-2015 Certified Digitally Advanced Senior Secondary School)",
   "Notification Registration for New Admissions for next session in CBA is started now. In fact we are having very limited seats vacant or to be vacant due to any transfer case. So kindly inform aspirants in your touch to contact timely. Thanks Team CBA The Creative Brain Academy (A Brand of Quality Education)",
   "#CBA : Congratulations 💐💐💐 CBA Alumnus Rahul Soni S/o Shri Jitendra Soni Ji - Smt. Parvati Devi Soni Ji for securing GOLD MEDAL in B.Tech. (Civil Engineering) From JECRC University, Jaipur. We congratulate you, your parents and your teachers for your success. Best Wishes 💐 Wishing you a bright future ahead.... Team CBA The Creative Brain Academy (A Brand of Quality Education)"
 ];
@@ -195,14 +194,6 @@ export const PARENT_REVIEWS: ParentReview[] = [
 ];
 
 export const SLIDER_NOTICES: SliderNotice[] = [
-  {
-    "image": "/images/notices/50240886_th_board_2024-25.jpg",
-    "title": "5th board result 2024-25"
-  },
-  {
-    "image": "/images/notices/52975869_d_result_2024-25.jpg",
-    "title": "8th board result 2024-25"
-  },
   {
     "image": "/images/notices/31946246_d_result_2024-25.jpg",
     "title": "10th board result 2024-25"
@@ -218,14 +209,6 @@ export const SLIDER_NOTICES: SliderNotice[] = [
   {
     "image": "/images/notices/63112149_th_result-23-24.jpeg",
     "title": "10th result 2023-24"
-  },
-  {
-    "image": "/images/notices/5821459_th_result_23-24.jpeg",
-    "title": "8th result 2023-24"
-  },
-  {
-    "image": "/images/notices/98198121_th_result_23-24.jpeg",
-    "title": "5th result 2023-24"
   },
   {
     "image": "/images/notices/92523061_02_121137__Copy_.jpg",

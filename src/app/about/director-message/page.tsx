@@ -4,7 +4,7 @@ import { SmartAvatar } from "@/components/SmartAvatar";
 import { LEADERSHIP } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Director's Message",
+  title: "From the Desk of Director Sir",
 };
 
 export default function DirectorMessagePage() {
@@ -14,9 +14,9 @@ export default function DirectorMessagePage() {
     <>
       <PageHero
         eyebrow="Leadership"
-        title="Director's Message"
+        title="From the Desk of Director Sir"
         description={`${name} (${role})`}
-        breadcrumbs={[{ label: "About Us", href: "/about" }, { label: "Director's Message" }]}
+        breadcrumbs={[{ label: "About Us", href: "/about" }, { label: "From the Desk of Director Sir" }]}
       />
 
       <section className="py-14 sm:py-20 bg-white">

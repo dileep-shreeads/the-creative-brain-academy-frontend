@@ -10,13 +10,9 @@ export const metadata: Metadata = {
 };
 
 const SUB_LINKS = [
-  { label: "Our History", href: "/about/history", desc: "Founded in 2007 — our philosophy & journey" },
-  { label: "Vision & Mission", href: "/about/vision-mission", desc: "Guiding principles & future-ready focus" },
-  { label: "Director's Message", href: "/about/director-message", desc: "Mr. Shiv Hari Sharma" },
-  { label: "Principal's Message", href: "/about/principal-message", desc: "Mrs. Sheetal Gurjar" },
-  { label: "Faculty", href: "/about/faculty", desc: "Dedicated & experienced educators" },
-  { label: "Alumni", href: "/about/alumni", desc: "61+ accomplished alumni across India & abroad" },
-  { label: "Reviews", href: "/about/reviews", desc: "Share your feedback with CBA" },
+  { label: "From the Desk of Director Sir", href: "/about/director-message", desc: "Mr. Shiv Hari Sharma" },
+  { label: "Co-Director's Message", href: "/about/co-director-message", desc: "From the core of Co-Director Sir" },
+  { label: "From the Pen of Principal Ma'am", href: "/about/principal-message", desc: "Mrs. Sheetal Gurjar" },
 ];
 
 export default function AboutPage() {

@@ -4,7 +4,7 @@ import { SmartAvatar } from "@/components/SmartAvatar";
 import { LEADERSHIP } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Principal's Message",
+  title: "From the Pen of Principal Ma'am",
 };
 
 export default function PrincipalMessagePage() {
@@ -14,9 +14,9 @@ export default function PrincipalMessagePage() {
     <>
       <PageHero
         eyebrow="Leadership"
-        title="Principal's Message"
+        title="From the Pen of Principal Ma'am"
         description={`${name} (${role})`}
-        breadcrumbs={[{ label: "About Us", href: "/about" }, { label: "Principal's Message" }]}
+        breadcrumbs={[{ label: "About Us", href: "/about" }, { label: "From the Pen of Principal Ma'am" }]}
       />
 
       <section className="py-14 sm:py-20 bg-white">

@@ -3,14 +3,14 @@
 import { useState, useMemo } from "react";
 import { useSearchParams } from "next/navigation";
 import { Expand, RotateCcw } from "lucide-react";
-import { RESULTS, RESULT_CLASSES, type ResultClass } from "@/data/results";
+import { RESULTS, RESULT_CLASSES, type ResultClass, type ResultRecord } from "@/data/results";
 import { Lightbox } from "./Lightbox";
 
 export function ResultsClient() {
   const searchParams = useSearchParams();
   const initialParam = searchParams.get("class") as ResultClass | null;
   const validInitial: ResultClass | "all" =
-    initialParam && ["5th", "8th", "10th", "12th"].includes(initialParam)
+    initialParam && ["10th", "12th"].includes(initialParam)
       ? initialParam
       : "all";
 
@@ -37,17 +37,46 @@ export function ResultsClient() {
     });
   }, [selectedClass, selectedYear]);
 
+  const orderedItems = useMemo(() => {
+    const items: { record: ResultRecord; flatIndex: number }[] = [];
+    const groups: ResultClass[] =
+      selectedClass === "all" ? ["10th", "12th"] : [selectedClass];
+    let idx = 0;
+    for (const cls of groups) {
+      for (const rec of filtered) {
+        if (rec.classLevel === cls) {
+          items.push({ record: rec, flatIndex: idx++ });
+        }
+      }
+    }
+    return items;
+  }, [filtered, selectedClass]);
+
   const lightboxImages = useMemo(
     () =>
-      filtered.map((r) => ({
+      orderedItems.map(({ record: r }) => ({
         src: r.image,
-        caption: `Class ${r.classLevel} · ${r.year} — ${r.title}`,
+        caption: `${r.classLevel} Board · ${r.year} — ${r.title}`,
       })),
-    [filtered]
+    [orderedItems]
   );
 
+  const groupsToRender: { key: ResultClass; heading: string }[] =
+    selectedClass === "all"
+      ? [
+          { key: "10th", heading: "10th Board" },
+          { key: "12th", heading: "12th Board" },
+        ]
+      : [
+          {
+            key: selectedClass,
+            heading: selectedClass === "10th" ? "10th Board" : "12th Board",
+          },
+        ];
+
   return (
-    <div className="space-y-8">
+    <div className="space-y-10">
+      {/* Filter Toolbar */}
       <div className="space-y-4 pb-5 border-b border-sand">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
@@ -63,7 +92,7 @@ export function ResultsClient() {
                   : "bg-cream border border-sand text-navy hover:border-navy/40"
               }`}
             >
-              All Classes ({RESULTS.length})
+              All ({RESULTS.length})
             </button>
             {RESULT_CLASSES.map((rc) => {
               const count = RESULTS.filter((r) => r.classLevel === rc.key).length;
@@ -132,43 +161,64 @@ export function ResultsClient() {
         </div>
       </div>
 
-      <p className="text-sm text-muted">
-        Showing <span className="font-semibold text-navy">{filtered.length}</span> official result sheets. Click any sheet to enlarge.
-      </p>
-
-      {filtered.length === 0 ? (
+      {/* Grouped Sections: 10th Board & 12th Board */}
+      {orderedItems.length === 0 ? (
         <div className="rounded-lg bg-cream border border-sand p-12 text-center text-muted">
           No result sheets found for this filter combination.
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {filtered.map((item, idx) => (
-            <button
-              key={`${item.classLevel}-${item.image}-${idx}`}
-              type="button"
-              onClick={() => setLightboxIdx(idx)}
-              className="group rounded-lg overflow-hidden bg-white border border-sand hover:border-navy/40 transition-colors text-left flex flex-col"
-            >
-              <div className="relative aspect-square w-full bg-white p-3 overflow-hidden">
-                <img
-                  src={item.image}
-                  alt={`Class ${item.classLevel} Result ${item.year}`}
-                  className="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-300"
-                  loading="lazy"
-                  referrerPolicy="no-referrer"
-                />
-                <span className="absolute top-3 right-3 w-8 h-8 rounded-md bg-white/95 border border-sand text-navy flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                  <Expand className="w-3.5 h-3.5" />
-                </span>
-              </div>
-              <div className="px-4 py-3 bg-cream/60 border-t border-sand/70 flex items-center justify-between gap-3 w-full">
-                <p className="text-sm font-medium text-navy truncate">{item.title}</p>
-                <span className="text-xs font-semibold text-muted shrink-0">
-                  {item.classLevel} · {item.year}
-                </span>
-              </div>
-            </button>
-          ))}
+        <div className="space-y-14">
+          {groupsToRender.map((group) => {
+            const groupItems = orderedItems.filter(
+              (entry) => entry.record.classLevel === group.key
+            );
+            if (groupItems.length === 0) return null;
+
+            return (
+              <section key={group.key} className="space-y-6">
+                <div className="flex items-baseline justify-between gap-4 pb-3 border-b border-sand">
+                  <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-navy">
+                    {group.heading}
+                  </h2>
+                  <span className="text-xs sm:text-sm font-medium text-muted">
+                    {groupItems.length} result{groupItems.length === 1 ? "" : "s"}
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                  {groupItems.map(({ record: item, flatIndex }) => (
+                    <button
+                      key={`${item.classLevel}-${item.image}-${flatIndex}`}
+                      type="button"
+                      onClick={() => setLightboxIdx(flatIndex)}
+                      className="group rounded-lg overflow-hidden bg-white border border-sand hover:border-navy/40 transition-colors text-left flex flex-col"
+                    >
+                      <div className="relative aspect-square w-full bg-white p-3 overflow-hidden">
+                        <img
+                          src={item.image}
+                          alt={`${item.classLevel} Board Result ${item.year}`}
+                          className="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-300"
+                          loading="lazy"
+                          referrerPolicy="no-referrer"
+                        />
+                        <span className="absolute top-3 right-3 w-8 h-8 rounded-md bg-white/95 border border-sand text-navy flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                          <Expand className="w-3.5 h-3.5" />
+                        </span>
+                      </div>
+                      <div className="px-4 py-3 bg-cream/60 border-t border-sand/70 flex items-center justify-between gap-3 w-full">
+                        <p className="text-sm font-medium text-navy truncate">
+                          {item.title}
+                        </p>
+                        <span className="text-xs font-semibold text-muted shrink-0">
+                          {item.year}
+                        </span>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              </section>
+            );
+          })}
         </div>
       )}
 

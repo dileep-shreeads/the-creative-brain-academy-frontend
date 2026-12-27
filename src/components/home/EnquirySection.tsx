@@ -72,8 +72,8 @@ export function EnquirySection() {
             </p>
 
             {submitted ? (
-              <div className="rounded-md bg-teal-pale border border-teal/20 p-7 text-center">
-                <CheckCircle2 className="w-10 h-10 text-teal mx-auto mb-3" />
+              <div className="rounded-md bg-gold-pale border border-gold/30 p-7 text-center">
+                <CheckCircle2 className="w-10 h-10 text-gold mx-auto mb-3" />
                 <h3 className="font-serif text-xl font-semibold text-navy">
                   Thank you, {form.name || "Parent"}.
                 </h3>
@@ -253,7 +253,7 @@ export function EnquirySection() {
                 href={SITE_INFO.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 rounded-md bg-teal text-white hover:bg-[#164a3f] py-2.5 text-xs font-semibold transition-colors"
+                className="inline-flex items-center justify-center gap-1.5 rounded-md bg-gold text-navy-deep hover:bg-gold-light py-2.5 text-xs font-semibold transition-colors"
               >
                 <MessageCircle className="w-3.5 h-3.5" />
                 <span>WhatsApp</span>

@@ -56,14 +56,11 @@ export default function AcademicCoursesPage() {
                   {course.streams.map((stream) => (
                     <div
                       key={stream.name}
-                      className="rounded-lg bg-cream border border-sand p-5"
+                      className="rounded-lg bg-cream border border-sand p-6"
                     >
-                      <h3 className="font-serif text-lg font-semibold text-navy mb-2">
+                      <h3 className="font-serif text-lg font-semibold text-navy">
                         {stream.name}
                       </h3>
-                      <p className="text-sm text-muted leading-relaxed">
-                        {stream.subjects}
-                      </p>
                     </div>
                   ))}
                 </div>

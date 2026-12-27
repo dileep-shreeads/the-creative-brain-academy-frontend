@@ -1,0 +1,81 @@
+import type { Metadata } from "next";
+import { PageHero } from "@/components/PageHero";
+import { SmartAvatar } from "@/components/SmartAvatar";
+import { LEADERSHIP, SITE_INFO } from "@/data/site";
+
+export const metadata: Metadata = {
+  title: "Co-Director's Message",
+};
+
+export default function CoDirectorMessagePage() {
+  const { name, role, label, image, fullMessage, closingLine } = LEADERSHIP.coDirector;
+
+  return (
+    <>
+      <PageHero
+        eyebrow="Leadership"
+        title="Message from the Co-Director"
+        description={label}
+        breadcrumbs={[
+          { label: "About Us", href: "/about" },
+          { label: "Co-Director's Message" },
+        ]}
+      />
+
+      <section className="py-14 sm:py-20 bg-white">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            <div className="lg:col-span-4 lg:sticky lg:top-32">
+              <div className="rounded-lg overflow-hidden bg-cream border border-sand">
+                <div className="w-full aspect-[4/5] bg-navy overflow-hidden">
+                  <SmartAvatar
+                    src={image || undefined}
+                    name={name}
+                    fallbackClassName="w-full h-full text-6xl font-serif font-semibold"
+                  />
+                </div>
+                <div className="p-5">
+                  <h2 className="font-serif text-xl font-semibold text-navy">{name}</h2>
+                  <p className="text-xs uppercase tracking-wider text-gold font-semibold mt-1">
+                    {label}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="lg:col-span-8 space-y-5">
+              {fullMessage.map((paragraph, idx) => (
+                <p
+                  key={idx}
+                  className={
+                    idx === 0
+                      ? "font-serif text-xl sm:text-2xl leading-relaxed text-navy border-l-2 border-gold pl-5"
+                      : "text-base sm:text-[17px] leading-relaxed text-ink"
+                  }
+                >
+                  {paragraph}
+                </p>
+              ))}
+
+              <p className="text-base sm:text-lg font-semibold text-navy pt-2">
+                {closingLine}
+              </p>
+
+              <div className="pt-6 mt-4 border-t border-sand">
+                <p className="font-serif text-xl font-semibold italic text-navy">
+                  — {role}
+                </p>
+                <p className="text-sm font-semibold text-navy mt-0.5">
+                  {SITE_INFO.name}
+                </p>
+                <p className="text-xs italic text-muted">
+                  A Brand Of Quality Education.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

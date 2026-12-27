@@ -72,7 +72,7 @@ export default function ContactPage() {
                 href={SITE_INFO.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal hover:text-navy mt-2 transition-colors"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-gold hover:text-navy mt-2 transition-colors"
               >
                 <MessageCircle className="w-3.5 h-3.5" />
                 <span>Chat on WhatsApp</span>
@@ -90,8 +90,8 @@ export default function ContactPage() {
               </p>
 
               {submitted ? (
-                <div className="rounded-md bg-teal-pale border border-teal/20 p-7 text-center">
-                  <CheckCircle2 className="w-10 h-10 text-teal mx-auto mb-3" />
+                <div className="rounded-md bg-gold-pale border border-gold/30 p-7 text-center">
+                  <CheckCircle2 className="w-10 h-10 text-gold mx-auto mb-3" />
                   <h3 className="font-serif text-xl font-semibold text-navy">Message Sent</h3>
                   <p className="text-sm text-muted mt-2">
                     Thank you, {form.name || "Parent"}. For urgent queries, call us at +91 {SITE_INFO.primaryPhone}.

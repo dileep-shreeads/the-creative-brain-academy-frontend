@@ -1,4 +1,5 @@
 import { HeroSection } from "@/components/home/HeroSection";
+import { SportsShowcase } from "@/components/home/SportsShowcase";
 import { TrustRibbon } from "@/components/home/TrustRibbon";
 import { HighlightsBento } from "@/components/home/HighlightsBento";
 import { LeadershipDesk } from "@/components/home/LeadershipDesk";
@@ -14,6 +15,7 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
+      <SportsShowcase />
       <TrustRibbon />
       <HighlightsBento />
       <LeadershipDesk />

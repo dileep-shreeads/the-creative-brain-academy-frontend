@@ -6,12 +6,28 @@ import { SmartAvatar } from "@/components/SmartAvatar";
 export function LeadershipDesk() {
   const leaders = [
     {
-      ...LEADERSHIP.director,
+      name: LEADERSHIP.director.name,
+      role: LEADERSHIP.director.role,
+      image: LEADERSHIP.director.image,
+      shortQuote: LEADERSHIP.director.shortQuote,
       href: "/about/director-message",
+      headingLabel: "From the Desk of Director Sir",
     },
     {
-      ...LEADERSHIP.principal,
+      name: LEADERSHIP.coDirector.name,
+      role: LEADERSHIP.coDirector.role,
+      image: LEADERSHIP.coDirector.image,
+      shortQuote: LEADERSHIP.coDirector.shortQuote,
+      href: "/about/co-director-message",
+      headingLabel: LEADERSHIP.coDirector.label,
+    },
+    {
+      name: LEADERSHIP.principal.name,
+      role: LEADERSHIP.principal.role,
+      image: LEADERSHIP.principal.image,
+      shortQuote: LEADERSHIP.principal.shortQuote,
       href: "/about/principal-message",
+      headingLabel: "From the Pen of Principal Ma'am",
     },
   ];
 
@@ -23,45 +39,50 @@ export function LeadershipDesk() {
             School Leadership
           </p>
           <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-navy tracking-tight">
-            From the Director &amp; Principal
+            From the Director, Co-Director &amp; Principal
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {leaders.map((leader) => (
             <article
-              key={leader.name}
-              className="rounded-lg bg-white border border-sand overflow-hidden flex flex-col sm:flex-row"
+              key={leader.role}
+              className="rounded-lg bg-white border border-sand overflow-hidden flex flex-col justify-between"
             >
-              <div className="sm:w-[38%] bg-navy shrink-0 aspect-[4/3] sm:aspect-auto sm:min-h-[300px] overflow-hidden">
-                <SmartAvatar
-                  src={leader.image}
-                  name={leader.name}
-                  className="w-full h-full object-cover object-top"
-                  fallbackClassName="w-full h-full min-h-[240px] text-4xl font-serif font-semibold"
-                />
+              <div>
+                <div className="aspect-[4/3] bg-navy overflow-hidden">
+                  <SmartAvatar
+                    src={leader.image || undefined}
+                    name={leader.name}
+                    className="w-full h-full object-cover object-top"
+                    fallbackClassName="w-full h-full text-4xl font-serif font-semibold"
+                  />
+                </div>
+
+                <div className="p-6">
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-gold mb-2.5">
+                    {leader.headingLabel}
+                  </p>
+                  <blockquote className="text-sm leading-relaxed text-ink/90 border-l-2 border-gold pl-3.5 line-clamp-6">
+                    &ldquo;{leader.shortQuote}&rdquo;
+                  </blockquote>
+                </div>
               </div>
 
-              <div className="sm:w-[62%] p-6 sm:p-7 flex flex-col justify-between">
-                <blockquote className="text-sm sm:text-[15px] leading-relaxed text-ink/90 border-l-2 border-gold pl-4">
-                  &ldquo;{leader.shortQuote}&rdquo;
-                </blockquote>
-
-                <div className="mt-6 pt-4 border-t border-sand/80 flex items-center justify-between gap-4">
-                  <div>
-                    <h3 className="font-serif text-lg font-semibold text-navy">
-                      {leader.name}
-                    </h3>
-                    <p className="text-xs text-muted font-medium">{leader.role}</p>
-                  </div>
-                  <Link
-                    href={leader.href}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-navy hover:text-gold transition-colors shrink-0"
-                  >
-                    <span>Read message</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
+              <div className="px-6 py-4 border-t border-sand/80 flex items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <h3 className="font-serif text-base font-semibold text-navy truncate">
+                    {leader.name}
+                  </h3>
+                  <p className="text-xs text-muted font-medium">{leader.role}</p>
                 </div>
+                <Link
+                  href={leader.href}
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-navy hover:text-gold transition-colors shrink-0"
+                >
+                  <span>Read more</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
               </div>
             </article>
           ))}

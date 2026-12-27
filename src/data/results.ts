@@ -1,4 +1,4 @@
-export type ResultClass = "5th" | "8th" | "10th" | "12th";
+export type ResultClass = "10th" | "12th";
 
 export interface ResultRecord {
   classLevel: ResultClass;
@@ -10,10 +10,8 @@ export interface ResultRecord {
 }
 
 export const RESULT_CLASSES: { key: ResultClass; label: string; shortLabel: string }[] = [
-  { key: "12th", label: "Class 12th Board", shortLabel: "12th Class" },
-  { key: "10th", label: "Class 10th Board", shortLabel: "10th Class" },
-  { key: "8th", label: "Class 8th Board", shortLabel: "8th Class" },
-  { key: "5th", label: "Class 5th Board", shortLabel: "5th Class" },
+  { key: "10th", label: "10th Board", shortLabel: "10th Board" },
+  { key: "12th", label: "12th Board", shortLabel: "12th Board" },
 ];
 
 export const RESULTS: ResultRecord[] = [
@@ -36,24 +34,6 @@ export const RESULTS: ResultRecord[] = [
       "/images/notices/31946246_d_result_2024-25.jpg",
   },
   {
-    classLevel: "8th",
-    yearTag: "8th_2024",
-    year: "2024-2025",
-    yearNum: 2024,
-    title: "8th board result 2024-25",
-    image:
-      "/images/notices/52975869_d_result_2024-25.jpg",
-  },
-  {
-    classLevel: "5th",
-    yearTag: "5th_2024",
-    year: "2024-2025",
-    yearNum: 2024,
-    title: "5th board result 2024-25",
-    image:
-      "/images/notices/50240886_th_board_2024-25.jpg",
-  },
-  {
     classLevel: "12th",
     yearTag: "12th_2023",
     year: "2023-2024",
@@ -70,24 +50,6 @@ export const RESULTS: ResultRecord[] = [
     title: "10th result 2023-24",
     image:
       "/images/notices/63112149_th_result-23-24.jpeg",
-  },
-  {
-    classLevel: "8th",
-    yearTag: "8th_2023",
-    year: "2023-2024",
-    yearNum: 2023,
-    title: "8th result 2023-24",
-    image:
-      "/images/notices/5821459_th_result_23-24.jpeg",
-  },
-  {
-    classLevel: "5th",
-    yearTag: "5th_2023",
-    year: "2023-2024",
-    yearNum: 2023,
-    title: "5th result 2023-24",
-    image:
-      "/images/notices/98198121_th_result_23-24.jpeg",
   },
   {
     classLevel: "12th",

@@ -47,44 +47,38 @@ export const NAV_ITEMS: NavItem[] = [
     label: "About Us",
     children: [
       { label: "About CBA", href: "/about", description: "Our learning philosophy & overview" },
-      { label: "Our History", href: "/about/history", description: "Founded in 2007 in Rajsamand" },
-      { label: "Vision & Mission", href: "/about/vision-mission", description: "Purpose & guiding values" },
-      { label: "Director's Message", href: "/about/director-message", description: "From Mr. Shiv Hari Sharma" },
-      { label: "Principal's Message", href: "/about/principal-message", description: "From Mrs. Sheetal Gurjar" },
-      { label: "Faculty", href: "/about/faculty", description: "Our dedicated educators" },
-      { label: "Review", href: "/about/reviews", description: "Give your review" },
-      { label: "Alumni", href: "/about/alumni", description: "61+ featured achievers" },
+      { label: "From the Desk of Director Sir", href: "/about/director-message", description: "From Mr. Shiv Hari Sharma" },
+      { label: "Co-Director's Message", href: "/about/co-director-message", description: "From the core of Co-Director Sir" },
+      { label: "From the Pen of Principal Ma'am", href: "/about/principal-message", description: "From Mrs. Sheetal Gurjar" },
     ],
   },
   {
     label: "Academic",
     children: [
-      { label: "Fee Structure", href: "/academics/fee-structure", description: "Official PDF downloads" },
-      { label: "Academic Courses", href: "/academics/courses", description: "Classes I to XII streams" },
-      { label: "Suggestions to Parents", href: "/academics/suggestions-to-parents", description: "Guidance & key reminders" },
+      { label: "Academic Programmes", href: "/academics/courses", description: "Classes I to XII streams" },
       { label: "Our Curriculum", href: "/academics/curriculum", description: "Holistic learning approach" },
-      { label: "School Calendar", href: "/academics/calendar", description: "Academic Calendar 2025-26" },
+      { label: "Academic Achievements", href: "/academics/achievements", description: "Board results & milestones" },
+      { label: "Assessment & Examination", href: "/academics/assessment-examination", description: "Evaluation & exam framework" },
+      { label: "Academic Calendar", href: "/academics/calendar", description: "Academic Calendar 2025-26" },
     ],
   },
   {
     label: "Facilities",
     children: [
-      { label: "Well-equipped Labs", href: "/facilities/well-equipped-labs", description: "Physics, Chemistry, Biology & CS" },
-      { label: "Sports", href: "/facilities/sports", description: "Trained coaches & multi-sport" },
+      { label: "School Building", href: "/facilities/infrastructure", description: "3-acre eco-friendly campus" },
+      { label: "Sports & Games Facilities", href: "/facilities/sports", description: "7-acre grounds & trained coaches" },
+      { label: "Smart Classroom & Labs", href: "/facilities/well-equipped-labs", description: "Smart boards, Science & CS labs" },
+      { label: "3D Theatre", href: "/facilities/auditorium", description: "600–800 seat digital auditorium" },
       { label: "Creative Corner", href: "/facilities/creative-corner", description: "Art, drama, music & dance" },
-      { label: "Counseling", href: "/facilities/counseling", description: "Career & psychological guidance" },
-      { label: "Infrastructure & Playgrounds", href: "/facilities/infrastructure", description: "3-acre campus, 7-acre grounds" },
-      { label: "Library", href: "/facilities/library", description: "Temple of knowledge" },
-      { label: "3D Theatre cum Auditorium", href: "/facilities/auditorium", description: "600–800 seat digital stage" },
-      { label: "Wi-Fi Campus", href: "/facilities/wifi-campus", description: "Digital e-learning access" },
-      { label: "CCTV Surveillance", href: "/facilities/cctv-surveillance", description: "100% campus & bus monitoring" },
-      { label: "Conveyance", href: "/facilities/conveyance", description: "GPS-tracked bus fleet" },
-      { label: "Computer Lab", href: "/facilities/computer-lab", description: "1:1 student-to-computer ratio" },
-      { label: "Smart Classes", href: "/facilities/smart-classes", description: "Interactive multimedia boards" },
-      { label: "Smart School Software", href: "/facilities/smart-school-software", description: "My Academic Partner (MAP)" },
+      {
+        label: "Others",
+        href: "/facilities/others",
+        description: "CCTV, Central Announcement, RO Water, Rest Rooms, Medical Room & Fenced Campus",
+      },
     ],
   },
   { label: "Result", href: "/results" },
+  { label: "Alumni", href: "/about/alumni" },
   { label: "Disclosure", href: "/mandatory-disclosure" },
   {
     label: "Gallery",
@@ -100,7 +94,7 @@ export const LEADERSHIP = {
   director: {
     name: "Mr. Shiv Hari Sharma",
     role: "Director",
-    image: "https://thecba.in/assets/images/Sir.jpg",
+    image: "/images/leadership/director.jpg",
     shortQuote:
       "The Creative Brain Academy has covered some ground and proudly present an institution that we intend to make the epitome of true education. In this dynamic and ever-changing world, we fully understand that we have to be on our toes, evolving and innovating to provide the best educational practices.",
     fullMessage: [
@@ -109,6 +103,23 @@ export const LEADERSHIP = {
       "I always want my students to be a confident self-learner with a heart of gold, who can apply their knowledge & potential to problem solving in real life is the ideal that we strive for.",
       "The most interesting aspect of the school is our emphasis on the process rather than the final result. Students are taught to imbibe the correct values that lead to 'education' in the truest sense of the word. Students are motivated to have a quest for knowledge and not merely marks; to learn for the sheer joy of learning and to infuse that wonderful spirit of inquiry. This process-driven approach equips them with the skills needed for life-long learning. The teaching method is interactive and class engagement is encouraged. To further promote this, the teachers keep changing the seating style of the classroom and encourage students to ask maximum questions in class.",
       "My message to the students and esteemed parents of CBA, is to dedicate time to a correct understanding of what education really means and let us all get benefit from this understanding.",
+    ],
+  },
+  coDirector: {
+    name: "Co-Director",
+    role: "Co-Director",
+    label: "From the Core of Co-Director Sir",
+    image: "",
+    shortQuote:
+      "At The Creative Brain Academy, we believe that education is much more than acquiring knowledge or achieving academic success. It is a continuous journey of discovering potential, nurturing individuality, developing character and empowering young minds to become confident, capable and responsible individuals.",
+    closingLine:
+      "Together, let us nurture minds, inspire possibilities and shape a brighter tomorrow.",
+    fullMessage: [
+      "At The Creative Brain Academy, we believe that education is much more than acquiring knowledge or achieving academic success. It is a continuous journey of discovering potential, nurturing individuality, developing character and empowering young minds to become confident, capable and responsible individuals.",
+      "Our vision is to create an enriching learning environment where curiosity is encouraged, creativity is nurtured, independent thinking is valued and every child is provided with opportunities to explore and excel. We strive to strike a meaningful balance between academic excellence, sports, cultural activities, technological advancement and value-based education, ensuring the holistic development of every learner.",
+      "Over the years, CBA has continued to grow through its commitment to quality education, dedicated educators, innovative practices and the remarkable achievements of its students. Our recent affiliation with CBSE as a Senior Secondary School from the academic session 2026–27 marks another significant milestone in this journey. It inspires us to set higher benchmarks, embrace new possibilities and further strengthen our educational approach.",
+      "We firmly believe that the true measure of an educational institution lies not only in the achievements of its students but also in the values they carry, the confidence they develop and the positive difference they make in society.",
+      "As we move forward, our commitment remains unwavering: to provide every child with the right guidance, meaningful opportunities and a strong foundation for lifelong success.",
     ],
   },
   principal: {
@@ -221,7 +232,7 @@ export const ACADEMICS_CONTENT = {
             "English (Comp.), Hindi (Comp.), Accounts, Business Studies, Economics and Mathematics.",
         },
         {
-          name: "Art Stream",
+          name: "Humanities",
           subjects: "Various subjects",
         },
       ],
