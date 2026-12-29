@@ -5,8 +5,8 @@ import { EVENTS_AND_NEWS } from "@/data/liveContent";
 
 const STATS = [
   { value: "2007", label: "Year Established" },
-  { value: "10 Acres", label: "Campus & Playgrounds" },
-  { value: "61+", label: "Notable Alumni" },
+  { value: "Modern Infra", label: "Campus & Playgrounds" },
+  { value: "200+", label: "Notable Alumni" },
   { value: "Nursery – XII", label: "Science, Commerce & Humanities" },
 ];
 
@@ -41,16 +41,19 @@ export function HeroSection() {
       </div>
 
       {/* Hero Split Content */}
-      <div className="relative flex-1 flex items-center mx-auto w-full max-w-[1360px] px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-10 sm:pb-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start lg:items-center w-full">
+      <div className="relative flex-1 flex flex-col justify-center w-full pt-10 sm:pt-14 pb-10 sm:pb-12">
+        <div className="mx-auto w-full max-w-[1360px] px-4 sm:px-6 lg:px-8">
           {/* Left: Title & Actions */}
-          <div className="lg:col-span-7 xl:col-span-8 max-w-2xl">
+          <div className="max-w-2xl lg:pr-80 xl:pr-0">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-gold-light mb-4">
               {SITE_INFO.subtitle} · ISO 9001:2015 Certified
             </p>
 
             <h1 className="font-serif text-[2.45rem] sm:text-5xl lg:text-[4rem] font-semibold tracking-tight leading-[1.07] text-white">
-              The Creative Brain Academy
+              The Creative Brain Academy{" "}
+              <span className="font-sans text-xl sm:text-2xl lg:text-3xl font-semibold text-gold-light align-middle">
+                (CBSE)
+              </span>
             </h1>
 
             <p className="mt-5 text-[15px] sm:text-lg text-white/85 leading-relaxed max-w-xl">
@@ -59,14 +62,16 @@ export function HeroSection() {
 
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
               <Link
-                href="/admissions"
+                href="/contact"
                 className="inline-flex items-center gap-2 rounded-md bg-gold text-navy-deep px-6 py-3 text-sm font-semibold hover:bg-gold-light transition-colors"
               >
-                <span>Apply for Admission</span>
+                <span>Enquire Now</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <a
-                href="#campus-film"
+                href={SITE_INFO.youtube}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-md border border-white/35 bg-navy-deep/40 text-white px-6 py-3 text-sm font-medium hover:bg-white hover:text-navy-deep transition-colors"
               >
                 <Play className="w-3.5 h-3.5 fill-current shrink-0" />
@@ -79,19 +84,20 @@ export function HeroSection() {
               <span>Maja, Rajsamand · 10 min from Nathdwara · CBSE Affil. {SITE_INFO.cbseAffiliation}</span>
             </p>
           </div>
+        </div>
 
-          {/* Right: Minimalist Scrolling Top 5 Latest Updates */}
+        {/* Right: Minimalist Scrolling Latest Updates (pinned to far right on desktop) */}
+        <div className="mt-8 px-4 sm:px-6 lg:px-0 lg:mt-0 lg:absolute lg:top-6 lg:right-5 xl:right-8 lg:w-[295px] xl:w-[320px] lg:z-10">
           <aside
             aria-label="Latest school updates"
-            className="lg:col-span-5 xl:col-span-4 w-full lg:self-start rounded-lg bg-white border border-sand border-t-2 border-t-gold shadow-xl overflow-hidden text-ink"
+            className="w-full rounded-lg bg-white border border-sand border-t-2 border-t-gold shadow-xl overflow-hidden text-ink"
           >
-            <div className="px-4 py-3 bg-cream border-b border-sand flex items-center justify-between gap-2">
+            <div className="px-4 py-2.5 bg-cream border-b border-sand flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-gold shrink-0" aria-hidden="true" />
                 <h2 className="font-serif text-[15px] font-semibold text-navy">
                   Latest Updates
                 </h2>
-                <span className="text-[11px] font-medium text-muted">Top 5</span>
               </div>
               <Link
                 href="/events-news"
@@ -102,7 +108,7 @@ export function HeroSection() {
               </Link>
             </div>
 
-            <div className="relative h-[248px] overflow-hidden bg-white">
+            <div className="relative h-[220px] overflow-hidden bg-white">
               <div className="animate-marquee-vertical">
                 {[...TOP_UPDATES, ...TOP_UPDATES].map((item, idx) => (
                   <Link

@@ -25,6 +25,7 @@ export function LeadershipDesk() {
       name: LEADERSHIP.principal.name,
       role: LEADERSHIP.principal.role,
       image: LEADERSHIP.principal.image,
+      imageClassName: "w-full h-full object-cover object-[50%_40%]",
       shortQuote: LEADERSHIP.principal.shortQuote,
       href: "/about/principal-message",
       headingLabel: "From the Pen of Principal Ma'am",
@@ -54,7 +55,7 @@ export function LeadershipDesk() {
                   <SmartAvatar
                     src={leader.image || undefined}
                     name={leader.name}
-                    className="w-full h-full object-cover object-top"
+                    className={leader.imageClassName ?? "w-full h-full object-cover object-top"}
                     fallbackClassName="w-full h-full text-4xl font-serif font-semibold"
                   />
                 </div>

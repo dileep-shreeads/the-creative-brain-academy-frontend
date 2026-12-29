@@ -29,6 +29,14 @@ function InstagramIcon({ className }: { className?: string }) {
   );
 }
 
+function YouTubeIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M21.8 8.001a2.75 2.75 0 0 0-1.936-1.946C18.155 5.6 12 5.6 12 5.6s-6.155 0-7.864.455A2.75 2.75 0 0 0 2.2 8.001 28.9 28.9 0 0 0 1.75 12c0 1.37.152 2.728.45 3.999a2.75 2.75 0 0 0 1.936 1.946C5.845 18.4 12 18.4 12 18.4s6.155 0 7.864-.455a2.75 2.75 0 0 0 1.936-1.946A28.9 28.9 0 0 0 22.25 12c0-1.37-.152-2.728-.45-3.999ZM10 15.05V8.95L15.25 12 10 15.05Z" />
+    </svg>
+  );
+}
+
 export function Footer() {
   return (
     <footer className="bg-navy-deep text-white">
@@ -37,7 +45,7 @@ export function Footer() {
         <div className="pb-12 mb-12 border-b border-white/12 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
           <div className="max-w-2xl">
             <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-white">
-              Admissions Open for Session 2025–26
+              Registrations Open For Academic Session 2027-28
             </h2>
             <p className="text-white/70 text-sm sm:text-base mt-2 leading-relaxed">
               Nursery to Class XII in Science, Commerce, and Humanities. Visit our campus 10 minutes from Nathdwara and 15 minutes from Rajsamand.
@@ -48,7 +56,7 @@ export function Footer() {
               href="/admissions"
               className="inline-flex items-center gap-2 rounded-md bg-gold text-navy-deep px-6 py-3 text-sm font-semibold hover:bg-gold-light transition-colors"
             >
-              <span>Apply for Admission</span>
+              <span>Register Now</span>
               <ArrowUpRight className="w-4 h-4" />
             </Link>
             <Link
@@ -73,7 +81,10 @@ export function Footer() {
               </div>
               <div>
                 <span className="block font-serif text-lg font-semibold text-white">
-                  {SITE_INFO.name}
+                  {SITE_INFO.name}{" "}
+                  <span className="font-sans text-xs font-semibold text-gold-light">
+                    (CBSE)
+                  </span>
                 </span>
                 <span className="block text-xs text-white/60">
                   Est. {SITE_INFO.founded} · CBSE Affiliation {SITE_INFO.cbseAffiliation}
@@ -103,6 +114,15 @@ export function Footer() {
                 <InstagramIcon className="w-4 h-4" />
               </a>
               <a
+                href={SITE_INFO.youtube}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="YouTube"
+                className="w-9 h-9 rounded-md border border-white/15 hover:border-gold-light hover:text-gold-light flex items-center justify-center transition-colors"
+              >
+                <YouTubeIcon className="w-4 h-4" />
+              </a>
+              <a
                 href={SITE_INFO.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -121,7 +141,7 @@ export function Footer() {
             <ul className="space-y-2.5 text-sm text-white/70">
               <li><Link href="/about" className="hover:text-white transition-colors">About Us</Link></li>
               <li><Link href="/about/director-message" className="hover:text-white transition-colors">From the Desk of Director Sir</Link></li>
-              <li><Link href="/about/co-director-message" className="hover:text-white transition-colors">Co-Director&apos;s Message</Link></li>
+              <li><Link href="/about/co-director-message" className="hover:text-white transition-colors">From the Core of Co-Director Sir</Link></li>
               <li><Link href="/about/principal-message" className="hover:text-white transition-colors">From the Pen of Principal Ma&apos;am</Link></li>
             </ul>
           </div>
@@ -136,6 +156,7 @@ export function Footer() {
               <li><Link href="/academics/achievements" className="hover:text-white transition-colors">Academic Achievements</Link></li>
               <li><Link href="/academics/assessment-examination" className="hover:text-white transition-colors">Assessment &amp; Examination</Link></li>
               <li><Link href="/academics/calendar" className="hover:text-white transition-colors">Academic Calendar</Link></li>
+              <li><Link href="/about/faculty" className="hover:text-white transition-colors">Faculty</Link></li>
               <li><Link href="/facilities" className="hover:text-white transition-colors">Facilities</Link></li>
               <li><Link href="/results" className="hover:text-white transition-colors">Board Results</Link></li>
               <li><Link href="/about/alumni" className="hover:text-white transition-colors">Alumni</Link></li>

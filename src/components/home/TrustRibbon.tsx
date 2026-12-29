@@ -13,8 +13,8 @@ const FACTS = [
     href: "/facilities/auditorium",
   },
   {
-    title: "Sports Gurukul Tie-Up",
-    detail: "7 acres of dedicated playgrounds",
+    title: "Multiple Outdoor & Indoor Games",
+    detail: "Trained coaches across 14+ sports",
     href: "/facilities/sports",
   },
   {

@@ -12,7 +12,7 @@ export default function FacilitiesHubPage() {
       <PageHero
         eyebrow="Campus Ecosystem"
         title="Facilities & Infrastructure"
-        description="Discover modern laboratories, 7-acre playgrounds, 3D theatre cum auditorium, library, smart classrooms, and safe transport."
+        description="Discover modern laboratories, multiple outdoor & indoor games facilities, 3D theatre cum auditorium, library, smart classrooms, and safe transport."
         breadcrumbs={[{ label: "Facilities" }]}
       />
 

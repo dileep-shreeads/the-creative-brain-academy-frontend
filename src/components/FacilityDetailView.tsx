@@ -112,7 +112,7 @@ export function FacilityDetailView({ facility }: { facility: FacilityItem }) {
                   href="/admissions"
                   className="w-full inline-flex items-center justify-center rounded-md bg-gold text-navy-deep hover:bg-gold-light px-4 py-2.5 text-sm font-semibold transition-colors"
                 >
-                  Apply for Admission
+                  Register Now
                 </Link>
                 <a
                   href={`tel:+91${SITE_INFO.primaryPhone}`}

@@ -2,10 +2,10 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 const QUICK_LINKS = [
-  { label: "Our History & Philosophy", href: "/about/history" },
-  { label: "Vision & Mission", href: "/about/vision-mission" },
-  { label: "Campus Infrastructure", href: "/facilities/infrastructure" },
-  { label: "School Calendar 2025–26", href: "/academics/calendar" },
+  { label: "From the Desk of Director Sir", href: "/about/director-message" },
+  { label: "From the Core of Co-Director Sir", href: "/about/co-director-message" },
+  { label: "From the Pen of Principal Ma'am", href: "/about/principal-message" },
+  { label: "Academic Calendar 2025–26", href: "/academics/calendar" },
   { label: "Photo & Video Gallery", href: "/gallery/photos" },
   { label: "Faculty Directory", href: "/about/faculty" },
 ];
@@ -64,7 +64,7 @@ export function HighlightsBento() {
               Founded in 2007, The Creative Brain Academy provides a caring, disciplined, and learning-focused environment where every student is encouraged to think independently, ask questions, and build strong values alongside academic excellence.
             </p>
             <p className="text-sm sm:text-base text-muted leading-relaxed">
-              With a 3-acre campus in the lap of nature, 7 acres of playgrounds, modern laboratories, smart classrooms, and dedicated educators, we serve families across Rajsamand and Nathdwara.
+              With a modern eco-friendly campus in the lap of nature, multiple outdoor &amp; indoor games facilities, modern laboratories, smart classrooms, and dedicated educators, we serve families across Rajsamand and Nathdwara.
             </p>
 
             {/* Clean Ruled Navigation List */}

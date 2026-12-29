@@ -22,6 +22,52 @@ export function Navbar() {
   const [mobileExpanded, setMobileExpanded] = useState<string | null>("About Us");
   const [prevPathname, setPrevPathname] = useState(pathname);
   const navRef = useRef<HTMLElement | null>(null);
+  const hoverTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const clickGuardTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const justOpenedByHoverRef = useRef<boolean>(false);
+
+  const openMenuOnHover = (label: string) => {
+    if (hoverTimerRef.current) {
+      clearTimeout(hoverTimerRef.current);
+      hoverTimerRef.current = null;
+    }
+    if (openDropdown !== label) {
+      justOpenedByHoverRef.current = true;
+      if (clickGuardTimerRef.current) clearTimeout(clickGuardTimerRef.current);
+      clickGuardTimerRef.current = setTimeout(() => {
+        justOpenedByHoverRef.current = false;
+      }, 450);
+      setOpenDropdown(label);
+    }
+  };
+
+  const scheduleCloseMenu = () => {
+    if (hoverTimerRef.current) clearTimeout(hoverTimerRef.current);
+    hoverTimerRef.current = setTimeout(() => {
+      setOpenDropdown(null);
+      justOpenedByHoverRef.current = false;
+    }, 180);
+  };
+
+  const toggleMenuOnClick = (label: string) => {
+    if (hoverTimerRef.current) {
+      clearTimeout(hoverTimerRef.current);
+      hoverTimerRef.current = null;
+    }
+    // Prevent immediate close when a user clicks right after mouseenter opened the menu
+    if (openDropdown === label && justOpenedByHoverRef.current) {
+      justOpenedByHoverRef.current = false;
+      return;
+    }
+    setOpenDropdown(openDropdown === label ? null : label);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (hoverTimerRef.current) clearTimeout(hoverTimerRef.current);
+      if (clickGuardTimerRef.current) clearTimeout(clickGuardTimerRef.current);
+    };
+  }, []);
 
   if (prevPathname !== pathname) {
     setPrevPathname(pathname);
@@ -80,7 +126,7 @@ export function Navbar() {
 
   return (
     <>
-      <header ref={navRef} className="sticky top-0 z-40 w-full">
+      <header ref={navRef} className="sticky top-0 z-50 w-full">
         {/* Top Institutional Bar */}
         <div className="bg-navy-deep text-white/85 text-xs border-b border-white/10">
           <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-4">
@@ -91,13 +137,20 @@ export function Navbar() {
                   ISO 9001:2015 Certified · CBSE Affiliation No. {SITE_INFO.cbseAffiliation} · Est. {SITE_INFO.founded}
                 </span>
               </span>
-              <a
-                href={`tel:+91${SITE_INFO.primaryPhone}`}
-                className="hidden md:inline-flex items-center gap-1.5 whitespace-nowrap text-white/80 hover:text-white transition-colors"
-              >
+              <div className="hidden md:inline-flex items-center gap-1.5 whitespace-nowrap text-white/80">
                 <Phone className="w-3 h-3 shrink-0" />
-                <span>+91 {SITE_INFO.primaryPhone}</span>
-              </a>
+                {SITE_INFO.phones.map((phone, idx) => (
+                  <span key={phone} className="inline-flex items-center">
+                    {idx > 0 && <span className="mr-1.5 text-white/45">,</span>}
+                    <a
+                      href={`tel:+91${phone}`}
+                      className="hover:text-white transition-colors"
+                    >
+                      {phone}
+                    </a>
+                  </span>
+                ))}
+              </div>
               <a
                 href={`mailto:${SITE_INFO.email}`}
                 className="hidden xl:inline-flex items-center gap-1.5 whitespace-nowrap text-white/80 hover:text-white transition-colors"
@@ -183,12 +236,12 @@ export function Navbar() {
                   <div
                     key={item.label}
                     className="relative"
-                    onMouseEnter={() => setOpenDropdown(item.label)}
-                    onMouseLeave={() => setOpenDropdown(null)}
+                    onMouseEnter={() => openMenuOnHover(item.label)}
+                    onMouseLeave={scheduleCloseMenu}
                   >
                     <button
                       type="button"
-                      onClick={() => setOpenDropdown(isOpen ? null : item.label)}
+                      onClick={() => toggleMenuOnClick(item.label)}
                       className={`inline-flex items-center gap-1 px-2 2xl:px-2.5 py-2 text-[13px] 2xl:text-[13.5px] font-medium whitespace-nowrap border-b-2 transition-colors ${
                         active || isOpen
                           ? "text-navy border-gold font-semibold"
@@ -210,10 +263,10 @@ export function Navbar() {
                         role="menu"
                         className={`absolute top-full pt-1.5 z-50 ${
                           isFacilities
-                            ? "w-[540px] left-1/2 -translate-x-1/2"
+                            ? "w-[600px] left-1/2 -translate-x-1/2"
                             : alignRight
-                            ? "w-60 right-0"
-                            : "w-68 left-0"
+                            ? "w-72 right-0"
+                            : "w-80 left-0"
                         }`}
                       >
                         <div className="rounded-lg bg-white border border-sand shadow-lg shadow-navy/10 p-2 max-h-[75vh] overflow-y-auto slim-scrollbar">
@@ -244,17 +297,27 @@ export function Navbar() {
                                   target="_blank"
                                   rel="noopener noreferrer"
                                   role="menuitem"
-                                  className="flex flex-col rounded-md px-3 py-2 hover:bg-cream transition-colors"
+                                  className="flex items-center gap-3 rounded-md px-2.5 py-2 hover:bg-cream transition-colors"
                                 >
-                                  <span className="inline-flex items-center gap-1 text-[13.5px] font-medium text-navy">
-                                    {sub.label}
-                                    <ArrowUpRight className="w-3 h-3 opacity-60 shrink-0" />
-                                  </span>
-                                  {sub.description && (
-                                    <span className="text-xs text-muted mt-0.5 leading-snug">
-                                      {sub.description}
-                                    </span>
+                                  {sub.image && (
+                                    <img
+                                      src={sub.image}
+                                      alt={sub.label}
+                                      className="w-11 h-11 rounded-md object-cover object-top border border-sand bg-cream shrink-0"
+                                      loading="lazy"
+                                    />
                                   )}
+                                  <span className="min-w-0 flex flex-col">
+                                    <span className="inline-flex items-center gap-1 text-[13.5px] font-medium text-navy">
+                                      {sub.label}
+                                      <ArrowUpRight className="w-3 h-3 opacity-60 shrink-0" />
+                                    </span>
+                                    {sub.description && (
+                                      <span className="text-xs text-muted mt-0.5 leading-snug line-clamp-2">
+                                        {sub.description}
+                                      </span>
+                                    )}
+                                  </span>
                                 </a>
                               ) : (
                                 <Link
@@ -262,20 +325,30 @@ export function Navbar() {
                                   href={sub.href}
                                   role="menuitem"
                                   onClick={() => setOpenDropdown(null)}
-                                  className={`flex flex-col rounded-md px-3 py-2 transition-colors ${
+                                  className={`flex items-center gap-3 rounded-md px-2.5 py-2 transition-colors ${
                                     pathname === sub.href
                                       ? "bg-cream text-navy"
                                       : "hover:bg-cream"
                                   }`}
                                 >
-                                  <span className="text-[13.5px] font-medium text-navy">
-                                    {sub.label}
-                                  </span>
-                                  {sub.description && (
-                                    <span className="text-xs text-muted mt-0.5 leading-snug">
-                                      {sub.description}
-                                    </span>
+                                  {sub.image && (
+                                    <img
+                                      src={sub.image}
+                                      alt={sub.label}
+                                      className="w-11 h-11 rounded-md object-cover object-top border border-sand bg-cream shrink-0"
+                                      loading="lazy"
+                                    />
                                   )}
+                                  <span className="min-w-0 flex flex-col">
+                                    <span className="text-[13.5px] font-medium text-navy leading-snug">
+                                      {sub.label}
+                                    </span>
+                                    {sub.description && (
+                                      <span className="text-xs text-muted mt-0.5 leading-snug line-clamp-2">
+                                        {sub.description}
+                                      </span>
+                                    )}
+                                  </span>
                                 </Link>
                               )
                             )}
@@ -299,14 +372,12 @@ export function Navbar() {
               </a>
               <div
                 className="relative hidden sm:block"
-                onMouseEnter={() => setOpenDropdown("__enquire__")}
-                onMouseLeave={() => setOpenDropdown(null)}
+                onMouseEnter={() => openMenuOnHover("__enquire__")}
+                onMouseLeave={scheduleCloseMenu}
               >
                 <button
                   type="button"
-                  onClick={() =>
-                    setOpenDropdown(openDropdown === "__enquire__" ? null : "__enquire__")
-                  }
+                  onClick={() => toggleMenuOnClick("__enquire__")}
                   aria-expanded={openDropdown === "__enquire__"}
                   aria-haspopup="menu"
                   className="inline-flex items-center gap-1.5 rounded-md bg-navy text-white px-4 py-2.5 text-[13px] font-semibold whitespace-nowrap hover:bg-navy-soft transition-colors"
@@ -477,13 +548,21 @@ export function Navbar() {
                               key={sub.label}
                               href={sub.href}
                               onClick={() => setMobileOpen(false)}
-                              className={`block py-2 px-2 rounded-md text-sm transition-colors ${
+                              className={`flex items-center gap-2.5 py-2 px-2 rounded-md text-sm transition-colors ${
                                 pathname === sub.href
                                   ? "bg-cream text-navy font-semibold"
                                   : "text-muted hover:text-navy"
                               }`}
                             >
-                              {sub.label}
+                              {sub.image && (
+                                <img
+                                  src={sub.image}
+                                  alt={sub.label}
+                                  className="w-8 h-8 rounded object-cover object-top border border-sand bg-cream shrink-0"
+                                  loading="lazy"
+                                />
+                              )}
+                              <span>{sub.label}</span>
                             </Link>
                           )
                         )}

@@ -12,10 +12,11 @@ export const SITE_INFO = {
     "https://api.whatsapp.com/send?phone=+919610710500&text=Hy%20The%20Creative%20Brain%20Academy",
   email: "contact2cba@gmail.com",
   address:
-    "Vill- Maja, Jagan Marble Road, Opp-Helipad, Jambu Talab, Maja, Rajsamand (313301)",
+    "Opp Helipad, Jagan Marble Road, Maja, Rajsamand",
   websiteUrl: "thecreativebrainacademy.com",
   facebook: "https://www.facebook.com/shivharicba/",
   instagram: "https://www.instagram.com/cbaschool/",
+  youtube: "https://www.youtube.com/@cbaschoolmedia",
   logo: "/cba-logo.svg",
   heroVideo: "",
   campusPoster:
@@ -38,7 +39,13 @@ export interface NavItem {
   label: string;
   href?: string;
   external?: boolean;
-  children?: { label: string; href: string; external?: boolean; description?: string }[];
+  children?: {
+    label: string;
+    href: string;
+    external?: boolean;
+    description?: string;
+    image?: string;
+  }[];
 }
 
 export const NAV_ITEMS: NavItem[] = [
@@ -46,34 +53,105 @@ export const NAV_ITEMS: NavItem[] = [
   {
     label: "About Us",
     children: [
-      { label: "About CBA", href: "/about", description: "Our learning philosophy & overview" },
-      { label: "From the Desk of Director Sir", href: "/about/director-message", description: "From Mr. Shiv Hari Sharma" },
-      { label: "Co-Director's Message", href: "/about/co-director-message", description: "From the core of Co-Director Sir" },
-      { label: "From the Pen of Principal Ma'am", href: "/about/principal-message", description: "From Mrs. Sheetal Gurjar" },
+      {
+        label: "About CBA",
+        href: "/about",
+        description: "Our learning philosophy & overview",
+        image: "/images/gallery/25432821_07__1_.jpg",
+      },
+      {
+        label: "From the Desk of Director Sir",
+        href: "/about/director-message",
+        description: "From Mr. Shiv Hari Sharma",
+        image: "/images/leadership/director.jpg",
+      },
+      {
+        label: "From the Core of Co-Director Sir",
+        href: "/about/co-director-message",
+        description: "From Mr. Abhidev Sharma",
+        image: "/images/gallery/70735596_-19_at_07.44.21.jpeg",
+      },
+      {
+        label: "From the Pen of Principal Ma'am",
+        href: "/about/principal-message",
+        description: "From Mrs. Sheetal Gurjar",
+        image: "/images/leadership/principal.jpg",
+      },
     ],
   },
   {
     label: "Academic",
     children: [
-      { label: "Academic Programmes", href: "/academics/courses", description: "Classes I to XII streams" },
-      { label: "Our Curriculum", href: "/academics/curriculum", description: "Holistic learning approach" },
-      { label: "Academic Achievements", href: "/academics/achievements", description: "Board results & milestones" },
-      { label: "Assessment & Examination", href: "/academics/assessment-examination", description: "Evaluation & exam framework" },
-      { label: "Academic Calendar", href: "/academics/calendar", description: "Academic Calendar 2025-26" },
+      {
+        label: "Academic Programmes",
+        href: "/academics/courses",
+        description: "Classes I to XII streams",
+        image: "/images/gallery/92877792__8.56.17_AM__3_.jpeg",
+      },
+      {
+        label: "Our Curriculum",
+        href: "/academics/curriculum",
+        description: "CBSE holistic learning approach",
+        image: "/images/gallery/35290504_7834747_1.jpeg",
+      },
+      {
+        label: "Academic Achievements",
+        href: "/academics/achievements",
+        description: "Board results & milestones",
+        image: "/images/notices/31086068_d_result_2024-25.jpg",
+      },
+      {
+        label: "Assessment & Examination",
+        href: "/academics/assessment-examination",
+        description: "Evaluation & exam framework",
+        image: "/images/notices/31946246_d_result_2024-25.jpg",
+      },
+      {
+        label: "Academic Calendar",
+        href: "/academics/calendar",
+        description: "Academic Calendar 2025-26",
+        image: "/images/gallery/96549344_act_18.jpeg",
+      },
     ],
   },
   {
     label: "Facilities",
     children: [
-      { label: "School Building", href: "/facilities/infrastructure", description: "3-acre eco-friendly campus" },
-      { label: "Sports & Games Facilities", href: "/facilities/sports", description: "7-acre grounds & trained coaches" },
-      { label: "Smart Classroom & Labs", href: "/facilities/well-equipped-labs", description: "Smart boards, Science & CS labs" },
-      { label: "3D Theatre", href: "/facilities/auditorium", description: "600–800 seat digital auditorium" },
-      { label: "Creative Corner", href: "/facilities/creative-corner", description: "Art, drama, music & dance" },
+      {
+        label: "School Building",
+        href: "/facilities/infrastructure",
+        description: "3-acre eco-friendly campus",
+        image: "/images/gallery/25432821_07__1_.jpg",
+      },
+      {
+        label: "Sports & Games Facilities",
+        href: "/facilities/sports",
+        description: "Multiple Outdoor & Indoor Games Facilities",
+        image: "/images/gallery/15977727_10.53.06_AM__1_.jpeg",
+      },
+      {
+        label: "Smart Classroom & Labs",
+        href: "/facilities/well-equipped-labs",
+        description: "Smart boards, Science & CS labs",
+        image: "/images/gallery/52707617_-19_07-56-16-564.jpg",
+      },
+      {
+        label: "3D Theatre",
+        href: "/facilities/auditorium",
+        description: "600–800 seat digital auditorium",
+        image: "/images/gallery/41159614_at_13.46.08__1_.jpeg",
+      },
+      {
+        label: "Creative Corner",
+        href: "/facilities/creative-corner",
+        description: "Art, drama, music & dance",
+        image: "/images/gallery/45274042__and_cartoon-_1.jpeg",
+      },
       {
         label: "Others",
         href: "/facilities/others",
-        description: "CCTV, Central Announcement, RO Water, Rest Rooms, Medical Room & Fenced Campus",
+        description: "CCTV, RO Water, Medical Room & Fenced Campus",
+        image: "/images/gallery/70735596_-19_at_07.44.21.jpeg",
       },
     ],
   },
@@ -83,8 +161,18 @@ export const NAV_ITEMS: NavItem[] = [
   {
     label: "Gallery",
     children: [
-      { label: "Photo Gallery", href: "/gallery/photos", description: "51 event & campus albums" },
-      { label: "Video Gallery", href: "/gallery/videos", description: "Campus films & celebrations" },
+      {
+        label: "Photo Gallery",
+        href: "/gallery/photos",
+        description: "51 event & campus albums",
+        image: "/images/gallery/84194249_Gujrat_Tour_6.jpeg",
+      },
+      {
+        label: "Video Gallery",
+        href: "/gallery/videos",
+        description: "Campus films & celebrations",
+        image: "/images/videos/3lP25eFwN2I.jpg",
+      },
     ],
   },
   { label: "Contact", href: "/contact" },
@@ -106,7 +194,7 @@ export const LEADERSHIP = {
     ],
   },
   coDirector: {
-    name: "Co-Director",
+    name: "Mr. Abhidev Sharma",
     role: "Co-Director",
     label: "From the Core of Co-Director Sir",
     image: "",
@@ -125,7 +213,7 @@ export const LEADERSHIP = {
   principal: {
     name: "Mrs. Sheetal Gurjar",
     role: "Principal",
-    image: "https://thecba.in/assets/images/Mam.jpg",
+    image: "/images/leadership/principal.jpg",
     shortQuote:
       "In The Creative Brain Academy every child is like a seed which has the potential to grow if it is nourished with love and care under the right guidance. In the current challenging time it is essential that children should not only excel in academics but should also develop in them courtesy, discipline, smart personality, social sensitivity and be imbibed.",
     fullMessage: [
@@ -215,8 +303,19 @@ export const ACADEMICS_CONTENT = {
     {
       level: "Classes IX to X",
       label: "Secondary Wing",
-      subjects: "English, Hindi, Mathematics, Science, Social Science, Sanskrit.",
-      tags: ["English", "Hindi", "Mathematics", "Science", "Social Science", "Sanskrit"],
+      subjects:
+        "English, Hindi, Mathematics (Standard & Advanced), Science (Standard & Advanced), Social Science, Sanskrit, Financial Literacy, Physical Education, Life Skills & Values.",
+      tags: [
+        "English",
+        "Hindi",
+        "Mathematics (Standard & Advanced)",
+        "Science (Standard & Advanced)",
+        "Social Science",
+        "Sanskrit",
+        "Financial Literacy",
+        "Physical Education",
+        "Life Skills & Values",
+      ],
     },
     {
       level: "Classes XI & XII",
@@ -239,11 +338,62 @@ export const ACADEMICS_CONTENT = {
     },
   ],
   curriculum: {
-    title: "Curriculum",
+    title: "Our Curriculum",
     paragraphs: [
-      "The Creative Brain Academy is a world-class destination for truly holistic education. We know the importance of quality teaching supported by a spirited environment that encourages students to build confidence in their own abilities.",
-      "We invest in teachers who are life-long learners and engage in the best international school practices to provide an international curriculum. The academic programmes are delivered through concepts and various intelligence modules. Within a safe and nurturing environment, we help our students develop a genuine love for learning, sports, and achieve quality academic success.",
+      "At The Creative Brain Academy Senior Secondary School, we follow the CBSE (Central Board of Secondary Education) curriculum, designed to provide a balanced blend of academic excellence, conceptual understanding and holistic development. Our curriculum focuses on building strong foundations, nurturing curiosity, developing critical thinking and preparing students to meet future challenges with confidence.",
+      "Through a structured and student-centric approach, we ensure that learning goes beyond textbooks and examinations, encouraging students to understand, explore, question and apply their knowledge in real-life situations.",
     ],
+    highlights: [
+      {
+        title: "CBSE-Aligned Academics",
+        description:
+          "A well-structured curriculum following CBSE guidelines and learning objectives.",
+      },
+      {
+        title: "Concept-Based Learning",
+        description:
+          "Emphasis on understanding concepts rather than rote memorisation.",
+      },
+      {
+        title: "Experiential Learning",
+        description:
+          "Activity-based teaching, projects, practical work and hands-on experiences.",
+      },
+      {
+        title: "Skill Development",
+        description:
+          "Focus on communication, creativity, collaboration, critical thinking and problem-solving.",
+      },
+      {
+        title: "Language Proficiency",
+        description:
+          "Development of listening, speaking, reading and writing skills.",
+      },
+      {
+        title: "Assessment & Evaluation",
+        description:
+          "Continuous assessment through classwork, assignments, projects, periodic tests and examinations, as prescribed by CBSE.",
+      },
+      {
+        title: "Digital Learning",
+        description:
+          "Integration of smart classroom resources and technology to make learning engaging and effective.",
+      },
+      {
+        title: "Holistic Education",
+        description:
+          "Equal encouragement for academics, sports, arts, cultural activities and life skills.",
+      },
+      {
+        title: "Future Readiness",
+        description:
+          "Preparing learners for higher education, competitive examinations and the opportunities of tomorrow.",
+      },
+    ],
+    philosophyQuote:
+      "Learning is not just about knowing more; it is about thinking better, doing better and becoming better.",
+    philosophyText:
+      "At CBA, our endeavour is to create confident, responsible and independent learners equipped with knowledge, values and skills to succeed in an ever-evolving world.",
     notice: "Admissions Open",
     images: [
       "/images/gallery/92877792__8.56.17_AM__3_.jpeg",

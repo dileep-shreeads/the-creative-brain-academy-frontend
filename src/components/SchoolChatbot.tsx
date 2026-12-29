@@ -152,7 +152,7 @@ function getBotReply(rawQuery: string): Omit<ChatMessage, "id" | "sender"> {
   if (/(co-?director)/.test(q)) {
     return {
       text: `Read the message from the core of Co-Director Sir on nurturing individuality, values, holistic growth, and CBA's CBSE Senior Secondary affiliation for 2026–27.`,
-      actions: [{ label: "Co-Director's Message", href: "/about/co-director-message" }],
+      actions: [{ label: "From the Core of Co-Director Sir", href: "/about/co-director-message" }],
     };
   }
 
@@ -162,7 +162,7 @@ function getBotReply(rawQuery: string): Omit<ChatMessage, "id" | "sender"> {
       text: `Our Director is ${LEADERSHIP.director.name}. Founded in ${SITE_INFO.founded}, CBA focuses on process-driven learning, inquiry, and life skills.`,
       actions: [
         { label: "From the Desk of Director Sir", href: "/about/director-message" },
-        { label: "Our History", href: "/about/history" },
+        { label: "About CBA", href: "/about" },
       ],
     };
   }
@@ -189,7 +189,7 @@ function getBotReply(rawQuery: string): Omit<ChatMessage, "id" | "sender"> {
   // Specific Facilities
   if (/(sport|game|playground|football|cricket|basketball|tennis|swimming|skating|yoga)/.test(q)) {
     return {
-      text: `CBA has 7 acres of dedicated playgrounds with trained coaches and a tie-up with Sports Gurukul, Mumbai — offering basketball, volleyball, skating, cricket, tennis, swimming, and more.`,
+      text: `CBA offers Multiple Outdoor & Indoor Games Facilities with trained coaches — including Horse Riding, Swimming Pool, Lawn Tennis, Basket Ball, Cricket, Table Tennis, Volley Ball, Soft Ball, Skating, Yoga, Carrom, Chess, Billiards, and Dart game.`,
       actions: [{ label: "Sports Facilities", href: "/facilities/sports" }],
     };
   }
@@ -216,7 +216,7 @@ function getBotReply(rawQuery: string): Omit<ChatMessage, "id" | "sender"> {
   // General facilities
   if (/(facilit|campus|infra|building|hostel|ground|acre)/.test(q)) {
     return {
-      text: `CBA spans a 3-acre eco-friendly campus with 7 acres of playgrounds — offering ${FACILITIES.length} facilities including laboratories, 3D auditorium, smart classes, library, Wi-Fi, CCTV, and GPS buses.`,
+      text: `CBA features a modern eco-friendly campus with Multiple Outdoor & Indoor Games Facilities — offering ${FACILITIES.length} facilities including laboratories, 3D auditorium, smart classes, library, Wi-Fi, CCTV, and GPS buses.`,
       actions: [
         { label: "Infrastructure", href: "/facilities/infrastructure" },
         { label: "All Facilities", href: "/facilities" },
@@ -247,8 +247,9 @@ function getBotReply(rawQuery: string): Omit<ChatMessage, "id" | "sender"> {
     return {
       text: `Browse 51 official event & campus photo albums and watch campus films in our Gallery section.`,
       actions: [
-        { label: "Photo Gallery", href: "/gallery/photos" },
         { label: "Video Gallery", href: "/gallery/videos" },
+        { label: "YouTube Channel", href: SITE_INFO.youtube, external: true },
+        { label: "Photo Gallery", href: "/gallery/photos" },
       ],
     };
   }
@@ -265,13 +266,13 @@ function getBotReply(rawQuery: string): Omit<ChatMessage, "id" | "sender"> {
     };
   }
 
-  // Reviews
-  if (/(review|feedback|rating|parent)/.test(q)) {
+  // Parent Guidance & Contact
+  if (/(feedback|parent|guideline|suggestion)/.test(q)) {
     return {
-      text: `Read reflections from our parents and alumni, or share your own review. You can also view our parent guidelines under Academics.`,
+      text: `You can view our guidelines for parents or contact the school office directly with any feedback or queries.`,
       actions: [
-        { label: "Parent Reviews", href: "/about/reviews" },
         { label: "Suggestions to Parents", href: "/academics/suggestions-to-parents" },
+        { label: "Contact Office", href: "/contact" },
       ],
     };
   }

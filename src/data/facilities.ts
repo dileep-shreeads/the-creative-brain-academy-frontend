@@ -17,6 +17,45 @@ export interface FacilityItem {
   heroImage: string;
 }
 
+export interface SportGameItem {
+  slug: string;
+  name: string;
+  images: string[];
+}
+
+export const OUTDOOR_SPORTS: SportGameItem[] = [
+  {
+    slug: "horse-riding",
+    name: "Horse Riding",
+    images: [
+      "/images/gallery/16295684__9.28.58_AM__2_.jpeg",
+      "/images/gallery/4572404_-20230805-WA0000.jpg",
+    ],
+  },
+  {
+    slug: "swimming-pool",
+    name: "Swimming Pool",
+    images: [
+      "/images/gallery/66360190_-20230712-WA0002.jpg",
+    ],
+  },
+  { slug: "lawn-tennis", name: "Lawn Tennis", images: [] },
+  { slug: "basket-ball", name: "Basket Ball", images: [] },
+  { slug: "cricket", name: "Cricket", images: [] },
+  { slug: "table-tennis", name: "Table Tennis", images: [] },
+  { slug: "volley-ball", name: "Volley Ball", images: [] },
+  { slug: "soft-ball", name: "Soft Ball", images: [] },
+  { slug: "skating", name: "Skating", images: [] },
+  { slug: "yoga", name: "Yoga", images: [] },
+];
+
+export const INDOOR_GAMES: SportGameItem[] = [
+  { slug: "carrom", name: "Carrom", images: [] },
+  { slug: "chess", name: "Chess", images: [] },
+  { slug: "billiards", name: "Billiards", images: [] },
+  { slug: "dart-game", name: "Dart game", images: [] },
+];
+
 export const FACILITIES: FacilityItem[] = [
   {
     slug: "well-equipped-labs",
@@ -57,7 +96,7 @@ export const FACILITIES: FacilityItem[] = [
     title: "Sports Facilities",
     shortTitle: "Sports",
     category: "Growth & Activities",
-    tagline: "District-leading single-premises sports complex with trained coaches and Sports Gurukul Mumbai tie-up.",
+    tagline: "District-leading single-premises sports complex with Multiple Outdoor & Indoor Games Facilities and trained coaches.",
     paragraphs: [
       "Games and sports are forms of competitive or non-competitive or casual physical activities or a form of play that maintain and include a horde of skills such as strength stamina, healthy body and mind, cognitive skills, increases mental ability, brain speed, multi tasking skills etc. for the overall development of the students.",
       "Healthy mind lives in a healthy body, keeping this scenario in mind is regularly increasing the number of sports facilities with highly trained coaches. CBA is the only school in district having the facility of almost all the games in a single premises.",
@@ -66,7 +105,7 @@ export const FACILITIES: FacilityItem[] = [
     highlights: [
       "Trained Coaches Available",
       "Special Sports Facilities For Class HKG to 5",
-      "Tie Up With Sports Gurukul, Mumbai",
+      "Multiple Outdoor & Indoor Games Facilities",
     ],
     heroImage: "/images/gallery/15977727_10.53.06_AM__1_.jpeg",
     images: [
@@ -83,7 +122,7 @@ export const FACILITIES: FacilityItem[] = [
     title: "Infrastructure & Playgrounds",
     shortTitle: "Infrastructure",
     category: "Campus & Safety",
-    tagline: "A 3-acre eco-friendly school campus complemented by 7 acres of dedicated playgrounds.",
+    tagline: "A modern eco-friendly school campus with Multiple Outdoor & Indoor Games Facilities.",
     paragraphs: [
       "We stand firm by the motto of the school and strive to provide the best infrastructure to the students. Properly planned school infrastructure is an out & out key factor in effective teaching and learning. A vast expanse of 3 acres provides a perfect ambience for an aesthetically character school building. The open lawns are marked with a colourful bonanza of fresh floral bounty. We are conveniently located just 10 minutes away from Nathdwara and 15 minutes away from Rajsamand.",
     ],
@@ -127,8 +166,8 @@ export const FACILITIES: FacilityItem[] = [
         ],
       },
       {
-        heading: "Playgrounds (7 Acres)",
-        body: "Spread over an area of 7 acres, the playground is fully equipped to conduct various outdoor sports activities like Basket Ball, Volleyball, Skating Rink, Cricket, Hand Ball, Throw Ball, Tennis, Swimming etc. Emphasis on regular exercise and physical fitness is built into the programme and all games are supervised by masters. P.T. or yoga under qualified instructors is compulsory in the early morning. Cricket, Hockey and Football are played in their respective seasons and are compulsory in the early morning. In addition, the school offers a choice of tennis, basketball, volleyball, swimming, badminton and taekwondo as well.",
+        heading: "Playgrounds & Sports Facilities",
+        body: "The campus offers Multiple Outdoor & Indoor Games Facilities including Horse Riding, Swimming Pool, Lawn Tennis, Basket Ball, Cricket, Table Tennis, Volley Ball, Soft Ball, Skating, Yoga, Carrom, Chess, Billiards, and Dart game. Emphasis on regular exercise and physical fitness is built into the programme and all games are supervised by trained coaches. P.T. or yoga under qualified instructors is compulsory in the early morning.",
       },
     ],
     heroImage: "/images/gallery/25432821_07__1_.jpg",

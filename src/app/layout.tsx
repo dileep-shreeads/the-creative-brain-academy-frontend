@@ -5,6 +5,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { FloatingActions } from "@/components/FloatingActions";
 import { SchoolChatbot } from "@/components/SchoolChatbot";
+import { VideoPipProvider } from "@/components/VideoPipProvider";
 import { SITE_INFO } from "@/data/site";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -53,13 +54,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to main content
         </a>
-        <Navbar />
-        <main id="main-content" className="flex-1 w-full">
-          {children}
-        </main>
-        <Footer />
-        <SchoolChatbot />
-        <FloatingActions />
+        <VideoPipProvider>
+          <Navbar />
+          <main id="main-content" className="flex-1 w-full">
+            {children}
+          </main>
+          <Footer />
+          <SchoolChatbot />
+          <FloatingActions />
+        </VideoPipProvider>
       </body>
     </html>
   );

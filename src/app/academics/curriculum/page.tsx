@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { PhotoGrid } from "@/components/PhotoGrid";
 import { ACADEMICS_CONTENT } from "@/data/site";
@@ -10,19 +10,21 @@ export const metadata: Metadata = {
 };
 
 export default function CurriculumPage() {
-  const { title, paragraphs, images } = ACADEMICS_CONTENT.curriculum;
+  const { title, paragraphs, highlights, philosophyQuote, philosophyText, images } =
+    ACADEMICS_CONTENT.curriculum;
 
   return (
     <>
       <PageHero
-        eyebrow="Academics"
+        eyebrow="Academic"
         title={title}
-        description="A balanced curriculum delivered through concepts, practical learning, and individual mentoring."
+        description="CBSE curriculum designed for academic excellence, conceptual understanding, and holistic development."
         breadcrumbs={[{ label: "Academic" }, { label: "Our Curriculum" }]}
       />
 
       <section className="py-14 sm:py-20 bg-white">
-        <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8 space-y-12">
+        <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8 space-y-14">
+          {/* Overview */}
           <div className="max-w-4xl space-y-5">
             {paragraphs.map((p, idx) => (
               <p
@@ -36,18 +38,63 @@ export default function CurriculumPage() {
                 {p}
               </p>
             ))}
+          </div>
 
+          {/* Key Highlights of Our Curriculum */}
+          <div className="space-y-6">
+            <div className="pb-3 border-b border-sand">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gold mb-1">
+                Framework
+              </p>
+              <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-navy">
+                Key Highlights of Our Curriculum
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {highlights.map((item) => (
+                <div
+                  key={item.title}
+                  className="rounded-lg bg-cream border border-sand p-6"
+                >
+                  <div className="flex items-start gap-2.5">
+                    <Check className="w-4 h-4 text-gold shrink-0 mt-1" />
+                    <div>
+                      <h3 className="font-serif text-lg font-semibold text-navy">
+                        {item.title}
+                      </h3>
+                      <p className="text-sm text-ink/85 leading-relaxed mt-1.5">
+                        {item.description}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Our Educational Philosophy */}
+          <div className="rounded-lg bg-navy-deep text-white p-8 sm:p-10 space-y-4">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-gold-light">
+              Our Educational Philosophy
+            </p>
+            <blockquote className="font-serif text-2xl sm:text-3xl font-semibold leading-snug text-white max-w-4xl">
+              &ldquo;{philosophyQuote}&rdquo;
+            </blockquote>
+            <p className="text-sm sm:text-base text-white/80 leading-relaxed max-w-3xl">
+              {philosophyText}
+            </p>
             <div className="pt-3 flex flex-wrap gap-3">
               <Link
                 href="/admissions"
-                className="inline-flex items-center gap-2 rounded-md bg-navy text-white px-6 py-2.5 text-sm font-semibold hover:bg-navy-soft transition-colors"
+                className="inline-flex items-center gap-2 rounded-md bg-gold text-navy-deep px-6 py-2.5 text-sm font-semibold hover:bg-gold-light transition-colors"
               >
                 <span>Admissions Open</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 rounded-md border border-sand bg-cream text-navy px-6 py-2.5 text-sm font-medium hover:border-navy/40 transition-colors"
+                className="inline-flex items-center gap-2 rounded-md border border-white/25 text-white px-6 py-2.5 text-sm font-medium hover:bg-white/10 transition-colors"
               >
                 <span>Enquire Now</span>
               </Link>

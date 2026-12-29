@@ -4,7 +4,7 @@ import { SmartAvatar } from "@/components/SmartAvatar";
 import { LEADERSHIP, SITE_INFO } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Co-Director's Message",
+  title: "From the Core of Co-Director Sir",
 };
 
 export default function CoDirectorMessagePage() {
@@ -14,11 +14,11 @@ export default function CoDirectorMessagePage() {
     <>
       <PageHero
         eyebrow="Leadership"
-        title="Message from the Co-Director"
-        description={label}
+        title="From the Core of Co-Director Sir"
+        description={`${name} (${role})`}
         breadcrumbs={[
           { label: "About Us", href: "/about" },
-          { label: "Co-Director's Message" },
+          { label: "From the Core of Co-Director Sir" },
         ]}
       />
 
@@ -62,13 +62,13 @@ export default function CoDirectorMessagePage() {
               </p>
 
               <div className="pt-6 mt-4 border-t border-sand">
-                <p className="font-serif text-xl font-semibold italic text-navy">
-                  — {role}
+                <p className="font-serif text-xl font-semibold text-navy">
+                  {name}
                 </p>
-                <p className="text-sm font-semibold text-navy mt-0.5">
-                  {SITE_INFO.name}
+                <p className="text-sm font-medium text-muted">
+                  {role}, {SITE_INFO.name}
                 </p>
-                <p className="text-xs italic text-muted">
+                <p className="text-xs italic text-muted mt-0.5">
                   A Brand Of Quality Education.
                 </p>
               </div>

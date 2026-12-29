@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
-import { ACADEMICS_CONTENT, SITE_INFO } from "@/data/site";
+import { ACADEMICS_CONTENT } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Academic Courses",
@@ -68,32 +68,14 @@ export default function AcademicCoursesPage() {
             </div>
           ))}
 
-          <div className="rounded-lg bg-navy-deep text-white p-7 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-            <div>
-              <h3 className="font-serif text-2xl font-semibold">
-                Fee Structure &amp; Admissions
-              </h3>
-              <p className="text-sm text-white/75 mt-1">
-                Download the latest fee structure PDF or submit an online admission enquiry.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-3 shrink-0">
-              <a
-                href={SITE_INFO.feeStructurePdf}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-md border border-white/25 hover:bg-white/10 px-5 py-2.5 text-sm font-medium transition-colors"
-              >
-                <span>Fee Structure PDF</span>
-              </a>
-              <Link
-                href="/admissions"
-                className="inline-flex items-center gap-1.5 rounded-md bg-gold text-navy-deep hover:bg-gold-light px-5 py-2.5 text-sm font-semibold transition-colors"
-              >
-                <span>Apply Now</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
+          <div className="rounded-lg bg-navy-deep text-white p-7 sm:p-8 flex items-center justify-center">
+            <Link
+              href="/admissions"
+              className="inline-flex items-center gap-2 rounded-md bg-gold text-navy-deep hover:bg-gold-light px-7 py-3 text-sm font-semibold transition-colors"
+            >
+              <span>Enquire Now</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
         </div>
       </section>

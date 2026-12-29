@@ -11,7 +11,6 @@ import {
   MessageCircle,
 } from "lucide-react";
 import { SITE_INFO } from "@/data/site";
-import { PARENT_REVIEWS } from "@/data/liveContent";
 
 const inputClass =
   "w-full rounded-md border border-sand bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/60 focus:border-navy transition-colors";
@@ -33,31 +32,6 @@ export function EnquirySection() {
   return (
     <section id="enquire" className="py-16 sm:py-24 bg-cream border-t border-sand">
       <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8 space-y-10">
-        {PARENT_REVIEWS.length > 0 && (
-          <div className="rounded-lg bg-white border border-sand p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div className="max-w-3xl border-l-2 border-gold pl-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gold mb-1.5">
-                Parent Review
-              </p>
-              {PARENT_REVIEWS.map((rev) => (
-                <div key={rev.name}>
-                  <p className="font-serif text-lg sm:text-xl text-navy leading-relaxed">
-                    &ldquo;{rev.message}&rdquo;
-                  </p>
-                  <p className="text-sm font-medium text-muted mt-1.5">— {rev.name}</p>
-                </div>
-              ))}
-            </div>
-            <Link
-              href="/about/reviews"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy hover:text-gold transition-colors shrink-0"
-            >
-              <span>Share a review</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-        )}
-
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Form */}
           <div className="lg:col-span-7 rounded-lg bg-white border border-sand p-6 sm:p-9">

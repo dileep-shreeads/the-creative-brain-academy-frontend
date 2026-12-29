@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
-import { PhotoGrid } from "@/components/PhotoGrid";
+import { AboutCampusSlider } from "@/components/AboutCampusSlider";
 import { ABOUT_CONTENT } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -11,8 +11,51 @@ export const metadata: Metadata = {
 
 const SUB_LINKS = [
   { label: "From the Desk of Director Sir", href: "/about/director-message", desc: "Mr. Shiv Hari Sharma" },
-  { label: "Co-Director's Message", href: "/about/co-director-message", desc: "From the core of Co-Director Sir" },
+  { label: "From the Core of Co-Director Sir", href: "/about/co-director-message", desc: "Mr. Abhidev Sharma" },
   { label: "From the Pen of Principal Ma'am", href: "/about/principal-message", desc: "Mrs. Sheetal Gurjar" },
+];
+
+const ABOUT_SLIDER_PHOTOS = [
+  {
+    src: "/images/gallery/35290504_7834747_1.jpeg",
+    category: "Activities",
+    caption: "Activity Week & Campus Learning",
+  },
+  {
+    src: "/images/gallery/41159614_at_13.46.08__1_.jpeg",
+    category: "Functions",
+    caption: "Annual Function at the Auditorium",
+  },
+  {
+    src: "/images/gallery/83409696__8.46.41_AM__1_.jpeg",
+    category: "Celebrations",
+    caption: "CBA Foundation Day Celebration",
+  },
+  {
+    src: "/images/gallery/29019557__at_10.10.56_AM.jpeg",
+    category: "Functions",
+    caption: "Cultural Group Dance & Stage Performance",
+  },
+  {
+    src: "/images/gallery/69086241_12.10.00_PM__1_.jpeg",
+    category: "Celebrations",
+    caption: "Navratri Festival Celebration",
+  },
+  {
+    src: "/images/gallery/12139479_9_at_8.00.18_AM.jpeg",
+    category: "Infrastructure",
+    caption: "3D Theatre & Auditorium Screening",
+  },
+  {
+    src: "/images/gallery/43418827_16-0203.jpg",
+    category: "Campus Life",
+    caption: "Joyful Moments Across Campus",
+  },
+  {
+    src: "/images/gallery/84194249_Gujrat_Tour_6.jpeg",
+    category: "Activities",
+    caption: "Educational Tour & Student Exposure",
+  },
 ];
 
 export default function AboutPage() {
@@ -33,13 +76,7 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <PhotoGrid
-            columns={2}
-            images={ABOUT_CONTENT.overview.images.map((src, i) => ({
-              src,
-              caption: i === 0 ? "The Creative Brain Academy Campus" : "Campus Activity",
-            }))}
-          />
+          <AboutCampusSlider images={ABOUT_SLIDER_PHOTOS} />
 
           <div className="pt-8 border-t border-sand">
             <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-navy mb-6">

@@ -21,6 +21,8 @@ const initialForm = {
   dob: "",
   fatherPhone: "",
   motherPhone: "",
+  fatherOccupation: "",
+  motherOccupation: "",
   gender: "",
   religion: "",
   category: "",
@@ -94,7 +96,9 @@ export default function AdmissionsPage() {
 
                   <div className="rounded-md bg-white border border-sand p-5 text-left max-w-lg mx-auto text-sm space-y-1.5">
                     <p><span className="text-muted">Father&apos;s Name:</span> <strong className="text-navy">{form.fatherName}</strong></p>
+                    {form.fatherOccupation && <p><span className="text-muted">Father&apos;s Occupation:</span> <strong className="text-navy">{form.fatherOccupation}</strong></p>}
                     <p><span className="text-muted">Mother&apos;s Name:</span> <strong className="text-navy">{form.motherName}</strong></p>
+                    {form.motherOccupation && <p><span className="text-muted">Mother&apos;s Occupation:</span> <strong className="text-navy">{form.motherOccupation}</strong></p>}
                     <p><span className="text-muted">Date of Birth:</span> <strong className="text-navy">{form.dob}</strong></p>
                     <p><span className="text-muted">Contact:</span> <strong className="text-navy">{form.fatherPhone}</strong></p>
                     {form.stream && <p><span className="text-muted">Stream:</span> <strong className="text-navy">{form.stream}</strong></p>}
@@ -242,6 +246,32 @@ export default function AdmissionsPage() {
                           value={form.motherPhone}
                           onChange={(e) => setForm({ ...form, motherPhone: e.target.value })}
                           placeholder="10-digit mobile number"
+                          className={inputClass}
+                        />
+                      </div>
+                      <div>
+                        <label htmlFor="adm-father-occupation" className={labelClass}>
+                          Father Occupation
+                        </label>
+                        <input
+                          id="adm-father-occupation"
+                          type="text"
+                          value={form.fatherOccupation}
+                          onChange={(e) => setForm({ ...form, fatherOccupation: e.target.value })}
+                          placeholder="e.g. Business, Service, Agriculture"
+                          className={inputClass}
+                        />
+                      </div>
+                      <div>
+                        <label htmlFor="adm-mother-occupation" className={labelClass}>
+                          Mother Occupation
+                        </label>
+                        <input
+                          id="adm-mother-occupation"
+                          type="text"
+                          value={form.motherOccupation}
+                          onChange={(e) => setForm({ ...form, motherOccupation: e.target.value })}
+                          placeholder="e.g. Homemaker, Teacher, Business"
                           className={inputClass}
                         />
                       </div>

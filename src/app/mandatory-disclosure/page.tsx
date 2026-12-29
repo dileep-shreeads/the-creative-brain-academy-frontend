@@ -145,9 +145,6 @@ export default function MandatoryDisclosurePage() {
                 <h2 className="font-serif text-base sm:text-lg font-semibold truncate">
                   {activeDoc.title}
                 </h2>
-                <p className="text-[11px] text-white/70 truncate">
-                  View only · Download disabled
-                </p>
               </div>
               <button
                 type="button"
