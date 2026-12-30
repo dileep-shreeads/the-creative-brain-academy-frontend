@@ -4,7 +4,9 @@ import { SmartAvatar } from "@/components/SmartAvatar";
 import { LEADERSHIP } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "From the Desk of Director Sir",
+  title: "From the Desk of Director Sir — Mr. Shiv Hari Sharma",
+  description:
+    "Read the inspiring message from Mr. Shiv Hari Sharma, Director of The Creative Brain Academy (CBSE), Rajsamand on inquiry-driven learning, values & lifelong success.",
 };
 
 export default function DirectorMessagePage() {

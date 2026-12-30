@@ -4,7 +4,9 @@ import { PhotoGrid } from "@/components/PhotoGrid";
 import { EVENTS_AND_NEWS, SLIDER_NOTICES } from "@/data/liveContent";
 
 export const metadata: Metadata = {
-  title: "Events and News",
+  title: "Events, News & Latest School Updates",
+  description:
+    "Stay updated with the latest announcements, celebrations, festival wishes, competitions & notices from The Creative Brain Academy (CBSE), Rajsamand.",
 };
 
 export default function EventsNewsPage() {

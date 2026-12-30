@@ -2,6 +2,21 @@ import type { MetadataRoute } from "next";
 
 const BASE = "https://the-creative-brain-academy.vercel.app";
 
+const HIGH_PRIORITY = new Set([
+  "/admissions",
+  "/contact",
+  "/about",
+  "/academics/courses",
+  "/academics/curriculum",
+  "/academics/achievements",
+  "/achievements",
+  "/facilities",
+  "/facilities/sports",
+  "/facilities/infrastructure",
+  "/mandatory-disclosure",
+  "/results",
+]);
+
 const ROUTES = [
   "",
   "/about",
@@ -48,10 +63,23 @@ const ROUTES = [
   "/results",
 ];
 
+const LAST_MODIFIED = "2026-12-30";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   return ROUTES.map((route) => ({
     url: `${BASE}${route}`,
-    changeFrequency: route === "" ? "weekly" : "monthly",
-    priority: route === "" ? 1 : route.split("/").length === 2 ? 0.8 : 0.6,
+    lastModified: LAST_MODIFIED,
+    changeFrequency:
+      route === "" || route === "/events-news" || route === "/admissions"
+        ? "weekly"
+        : "monthly",
+    priority:
+      route === ""
+        ? 1
+        : HIGH_PRIORITY.has(route)
+        ? 0.9
+        : route.split("/").length === 2
+        ? 0.8
+        : 0.7,
   }));
 }

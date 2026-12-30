@@ -6,7 +6,9 @@ import { PdfTrigger } from "@/components/PdfViewerProvider";
 import { SITE_INFO } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Assessment & Examination",
+  title: "Assessment & Examination Framework",
+  description:
+    "Learn about continuous concept-based assessment, periodic tests, practical evaluation & CBSE exam guidelines at The Creative Brain Academy, Rajsamand.",
 };
 
 const PILLARS = [

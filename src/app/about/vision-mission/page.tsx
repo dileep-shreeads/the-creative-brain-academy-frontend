@@ -5,6 +5,8 @@ import { ABOUT_CONTENT } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Vision & Mission",
+  description:
+    "Explore the vision and mission of The Creative Brain Academy (CBSE), Rajsamand — empowering confident, responsible, value-driven learners for tomorrow.",
 };
 
 export default function VisionMissionPage() {

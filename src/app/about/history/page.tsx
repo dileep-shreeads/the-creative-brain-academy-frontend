@@ -4,7 +4,9 @@ import { PhotoGrid } from "@/components/PhotoGrid";
 import { ABOUT_CONTENT } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Our History",
+  title: "Our History & Educational Philosophy",
+  description:
+    "Discover the journey of The Creative Brain Academy (CBSE), Rajsamand since 2007 — innovation, academic excellence, sports & holistic education in Rajsamand district.",
 };
 
 export default function HistoryPage() {

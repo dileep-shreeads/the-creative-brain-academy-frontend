@@ -4,7 +4,9 @@ import { SmartAvatar } from "@/components/SmartAvatar";
 import { LEADERSHIP, SITE_INFO } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "From the Core of Co-Director Sir",
+  title: "From the Core of Co-Director Sir — Mr. Abhidev Sharma",
+  description:
+    "Read the message from Mr. Abhidev Sharma, Co-Director of The Creative Brain Academy (CBSE), Rajsamand on holistic growth, values & CBSE Senior Secondary affiliation.",
 };
 
 export default function CoDirectorMessagePage() {

@@ -5,7 +5,9 @@ import { PdfTrigger } from "@/components/PdfViewerProvider";
 import { SITE_INFO } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "School Calendar",
+  title: "Academic Calendar 2025–26",
+  description:
+    "View the official annual Academic Calendar 2025–26 covering exam schedules, holidays & school events at The Creative Brain Academy (CBSE), Rajsamand.",
 };
 
 export default function SchoolCalendarPage() {

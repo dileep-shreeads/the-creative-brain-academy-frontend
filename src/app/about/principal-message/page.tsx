@@ -4,7 +4,9 @@ import { SmartAvatar } from "@/components/SmartAvatar";
 import { LEADERSHIP } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "From the Pen of Principal Ma'am",
+  title: "From the Pen of Principal Ma'am — Mrs. Sheetal Gurjar",
+  description:
+    "Read the message from Mrs. Sheetal Gurjar, Principal of The Creative Brain Academy (CBSE), Rajsamand on stress-free learning, discipline, creativity & student care.",
 };
 
 export default function PrincipalMessagePage() {

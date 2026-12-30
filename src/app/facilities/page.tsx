@@ -3,7 +3,9 @@ import { PageHero } from "@/components/PageHero";
 import { FacilitiesDirectoryClient } from "@/components/FacilitiesDirectoryClient";
 
 export const metadata: Metadata = {
-  title: "Facilities & Infrastructure",
+  title: "Campus Facilities & Modern Infrastructure",
+  description:
+    "Explore modern classrooms, Science & Computer labs, 3D theatre auditorium, library, horse riding, swimming pool, 14+ sports, CCTV safety & GPS buses at CBA Rajsamand.",
 };
 
 export default function FacilitiesHubPage() {

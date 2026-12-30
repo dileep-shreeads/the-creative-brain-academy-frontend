@@ -5,7 +5,9 @@ import { PageHero } from "@/components/PageHero";
 import { ACADEMICS_CONTENT } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Academic Courses",
+  title: "Academic Programmes (Classes I–XII)",
+  description:
+    "Explore subjects and streams across Primary, Middle, Secondary (Maths & Science Standard/Advanced, Financial Literacy) & Senior Secondary wings at The Creative Brain Academy (CBSE).",
 };
 
 export default function AcademicCoursesPage() {

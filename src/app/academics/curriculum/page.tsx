@@ -6,7 +6,9 @@ import { PhotoGrid } from "@/components/PhotoGrid";
 import { ACADEMICS_CONTENT } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Our Curriculum",
+  title: "Our CBSE Curriculum & Learning Philosophy",
+  description:
+    "Discover the CBSE-aligned, concept-based, experiential & digital curriculum at The Creative Brain Academy Senior Secondary School, Rajsamand.",
 };
 
 export default function CurriculumPage() {

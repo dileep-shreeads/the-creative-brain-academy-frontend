@@ -6,7 +6,9 @@ import { PdfTrigger } from "@/components/PdfViewerProvider";
 import { SITE_INFO } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Fee Structure",
+  title: "Fee Structure — CBSE Disclosure Documents",
+  description:
+    "View the official updated Fee Structure documents published under CBSE Mandatory Public Disclosure by The Creative Brain Academy, Rajsamand.",
 };
 
 export default function FeeStructurePage() {

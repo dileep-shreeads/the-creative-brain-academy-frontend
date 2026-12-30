@@ -6,7 +6,9 @@ import { AboutCampusSlider } from "@/components/AboutCampusSlider";
 import { ABOUT_CONTENT } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "About Us",
+  title: "About Us — Best CBSE School in Rajsamand Since 2007",
+  description:
+    "Learn about The Creative Brain Academy (CBSE), Rajsamand — ISO 9001:2015 certified senior secondary school focused on individual learning, values, sports & excellence since 2007.",
 };
 
 const SUB_LINKS = [

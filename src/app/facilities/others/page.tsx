@@ -12,7 +12,9 @@ import {
 import { PageHero } from "@/components/PageHero";
 
 export const metadata: Metadata = {
-  title: "Other Campus Facilities",
+  title: "Other Campus Safety & Hygiene Facilities",
+  description:
+    "CCTV Surveillance, Central Announcement System, RO Purified Drinking Water, Hygienic Rest Rooms, Medical Room & Fenced Campus at The Creative Brain Academy (CBSE), Rajsamand.",
 };
 
 const OTHER_AMENITIES = [

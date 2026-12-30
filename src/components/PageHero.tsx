@@ -13,9 +13,29 @@ interface PageHeroProps {
   breadcrumbs: Breadcrumb[];
 }
 
+const SITE_URL = "https://the-creative-brain-academy.vercel.app";
+
 export function PageHero({ eyebrow, title, description, breadcrumbs }: PageHeroProps) {
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+      ...breadcrumbs.map((crumb, idx) => ({
+        "@type": "ListItem",
+        position: idx + 2,
+        name: crumb.label,
+        ...(crumb.href ? { item: `${SITE_URL}${crumb.href}` } : {}),
+      })),
+    ],
+  };
+
   return (
     <section className="relative bg-gradient-to-br from-navy-deep via-navy to-navy-soft text-white border-b-[3px] border-gold overflow-hidden">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8 py-11 sm:py-16">
         <nav
           className="flex flex-wrap items-center gap-1.5 text-xs text-white/70 mb-5"

@@ -3,7 +3,9 @@ import { PageHero } from "@/components/PageHero";
 import { FacultyDirectoryClient } from "@/components/FacultyDirectoryClient";
 
 export const metadata: Metadata = {
-  title: "Faculty",
+  title: "Our Dedicated Faculty & Teaching Staff",
+  description:
+    "Meet the qualified, dedicated educators guiding Science, Commerce, Humanities, Languages, and Computer Science students at The Creative Brain Academy (CBSE), Rajsamand.",
 };
 
 export default function FacultyPage() {

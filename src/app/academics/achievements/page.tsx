@@ -6,7 +6,9 @@ import { PhotoGrid } from "@/components/PhotoGrid";
 import { RESULTS } from "@/data/results";
 
 export const metadata: Metadata = {
-  title: "Academic Results",
+  title: "Academic Results (10th, 12th & Olympiad)",
+  description:
+    "View verified Class 10th Board, Class 12th Board, and SOF Olympiad results of The Creative Brain Academy (CBSE), Rajsamand.",
 };
 
 const OLYMPIAD_RESULTS = [

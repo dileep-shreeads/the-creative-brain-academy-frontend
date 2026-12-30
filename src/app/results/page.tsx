@@ -4,7 +4,9 @@ import { PageHero } from "@/components/PageHero";
 import { ResultsClient } from "@/components/ResultsClient";
 
 export const metadata: Metadata = {
-  title: "Board Results",
+  title: "10th & 12th Board Results",
+  description:
+    "Browse verified Class 10th Board and Class 12th Board examination result sheets and toppers of The Creative Brain Academy (CBSE), Rajsamand.",
 };
 
 export default function ResultsPage() {

@@ -4,7 +4,9 @@ import { PhotoGrid } from "@/components/PhotoGrid";
 import { ACADEMICS_CONTENT } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Suggestions to Parents",
+  title: "Suggestions to Parents & Guardians",
+  description:
+    "Helpful guidance and key reminders for parents and guardians partnering with The Creative Brain Academy (CBSE), Rajsamand in their child's education.",
 };
 
 export default function SuggestionsToParentsPage() {
