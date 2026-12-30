@@ -23,7 +23,7 @@ export default function AcademicCoursesPage() {
           {ACADEMICS_CONTENT.courses.map((course) => (
             <div
               key={course.level}
-              className="rounded-lg bg-white border border-sand p-6 sm:p-8"
+              className="card-lift rounded-lg bg-white border border-sand border-t-[3px] border-t-navy p-6 sm:p-8"
             >
               <p className="text-xs font-semibold uppercase tracking-wider text-gold">
                 {course.label}
@@ -56,7 +56,7 @@ export default function AcademicCoursesPage() {
                   {course.streams.map((stream) => (
                     <div
                       key={stream.name}
-                      className="rounded-lg bg-cream border border-sand p-6"
+                      className="rounded-lg bg-cream border border-sand border-l-[3px] border-l-gold p-6"
                     >
                       <h3 className="font-serif text-lg font-semibold text-navy">
                         {stream.name}

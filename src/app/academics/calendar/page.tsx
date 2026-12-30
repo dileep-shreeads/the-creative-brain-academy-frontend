@@ -20,7 +20,7 @@ export default function SchoolCalendarPage() {
 
       <section className="py-14 sm:py-20 bg-white">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <div className="rounded-lg bg-cream border border-sand p-8 sm:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div className="card-lift rounded-lg bg-cream border border-sand border-t-[3px] border-t-navy p-8 sm:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
             <div className="flex items-start gap-4">
               <Calendar className="w-8 h-8 text-gold shrink-0 mt-1" />
               <div>

@@ -53,9 +53,11 @@ export default function AssessmentExaminationPage() {
             {PILLARS.map((item) => (
               <div
                 key={item.title}
-                className="rounded-lg bg-cream border border-sand p-6 sm:p-8"
+                className="card-lift rounded-lg bg-cream border border-sand border-t-[3px] border-t-navy p-6 sm:p-8"
               >
-                <FileCheck2 className="w-5 h-5 text-gold mb-3" />
+                <span className="w-10 h-10 rounded-md bg-white border border-sand text-gold flex items-center justify-center mb-4">
+                  <FileCheck2 className="w-5 h-5" />
+                </span>
                 <h2 className="font-serif text-xl font-semibold text-navy mb-2">
                   {item.title}
                 </h2>

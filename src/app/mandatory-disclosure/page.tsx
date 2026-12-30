@@ -60,8 +60,8 @@ export default function MandatoryDisclosurePage() {
               No compliance documents match &ldquo;{query}&rdquo;.
             </div>
           ) : (
-            <div className="rounded-lg bg-white border border-sand overflow-hidden">
-              <div className="hidden md:grid grid-cols-12 gap-4 px-5 py-3.5 bg-cream border-b border-sand text-xs font-semibold uppercase tracking-wider text-navy">
+            <div className="rounded-lg bg-white border border-sand shadow-[0_4px_16px_rgba(0,17,110,0.05)] overflow-hidden">
+              <div className="hidden md:grid grid-cols-12 gap-4 px-5 py-3.5 bg-navy text-xs font-semibold uppercase tracking-wider text-white">
                 <div className="col-span-1">#</div>
                 <div className="col-span-4">Document</div>
                 <div className="col-span-5">Description</div>

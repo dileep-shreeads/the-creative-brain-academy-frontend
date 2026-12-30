@@ -120,7 +120,7 @@ export default function AchievementsHubPage() {
                 <div
                   key={cat.slug}
                   id={cat.slug}
-                  className="group rounded-lg bg-white border border-sand hover:border-gold overflow-hidden flex flex-col transition-colors"
+                  className="group card-lift rounded-lg bg-white border border-sand border-t-[3px] border-t-navy hover:border-t-gold overflow-hidden flex flex-col"
                 >
                   <div className="aspect-[16/10] bg-cream overflow-hidden border-b border-sand">
                     <img

@@ -28,7 +28,7 @@ export function AchievementCategoryView({
               {category.highlights.map((item) => (
                 <div
                   key={item.title}
-                  className="rounded-lg bg-cream border border-sand p-6 sm:p-7 flex flex-col gap-3"
+                  className="card-lift rounded-lg bg-cream border border-sand border-t-[3px] border-t-navy p-6 sm:p-7 flex flex-col gap-3"
                 >
                   <div className="w-10 h-10 rounded-md bg-white border border-sand flex items-center justify-center text-gold shrink-0">
                     <Award className="w-5 h-5" />

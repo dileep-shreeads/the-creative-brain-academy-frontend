@@ -34,7 +34,7 @@ export function PhotoGrid({
             key={`${img.src}-${idx}`}
             type="button"
             onClick={() => setActiveIndex(idx)}
-            className="group relative rounded-lg overflow-hidden bg-white border border-sand hover:border-navy/40 transition-colors text-left flex flex-col"
+            className="group card-lift relative rounded-lg overflow-hidden bg-white border border-sand hover:border-gold/50 text-left flex flex-col"
           >
             <div
               className={`${aspectClass} w-full overflow-hidden relative ${
@@ -52,7 +52,7 @@ export function PhotoGrid({
                 loading="lazy"
                 referrerPolicy="no-referrer"
               />
-              <span className="absolute top-3 right-3 w-8 h-8 rounded-md bg-white/95 text-navy flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-sm">
+              <span className="absolute top-3 right-3 w-8 h-8 rounded-md bg-white/95 border border-sand text-navy group-hover:text-gold flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all shadow-sm">
                 <Expand className="w-3.5 h-3.5" />
               </span>
             </div>

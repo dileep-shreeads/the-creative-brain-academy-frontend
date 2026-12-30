@@ -61,7 +61,7 @@ export default function PhotoGalleryPage() {
                   key={album.id}
                   type="button"
                   onClick={() => setLightboxIdx(idx)}
-                  className="group rounded-lg overflow-hidden bg-white border border-sand hover:border-navy/40 transition-colors flex flex-col text-left"
+                  className="group card-lift rounded-lg overflow-hidden bg-white border border-sand hover:border-gold/50 flex flex-col text-left"
                 >
                   <div className="relative aspect-[4/3] w-full overflow-hidden bg-cream">
                     <img

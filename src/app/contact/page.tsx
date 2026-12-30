@@ -33,14 +33,18 @@ export default function ContactPage() {
 
       <section className="py-14 sm:py-20 bg-white">
         <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8 space-y-10">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-sand border border-sand rounded-lg bg-cream">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-sand border border-sand border-t-[3px] border-t-navy rounded-lg bg-cream shadow-[0_4px_16px_rgba(0,17,110,0.04)]">
             <div className="p-6">
-              <MapPin className="w-5 h-5 text-gold mb-3" />
+              <span className="w-9 h-9 rounded-md bg-white border border-sand text-gold flex items-center justify-center mb-3">
+                <MapPin className="w-4 h-4" />
+              </span>
               <h2 className="font-serif text-lg font-semibold text-navy">Address</h2>
               <p className="text-sm text-muted mt-1 leading-relaxed">{SITE_INFO.address}</p>
             </div>
             <div className="p-6">
-              <Phone className="w-5 h-5 text-gold mb-3" />
+              <span className="w-9 h-9 rounded-md bg-white border border-sand text-gold flex items-center justify-center mb-3">
+                <Phone className="w-4 h-4" />
+              </span>
               <h2 className="font-serif text-lg font-semibold text-navy">Phone</h2>
               <div className="mt-1 space-y-1">
                 {SITE_INFO.phones.map((p) => (
@@ -55,7 +59,9 @@ export default function ContactPage() {
               </div>
             </div>
             <div className="p-6">
-              <Mail className="w-5 h-5 text-gold mb-3" />
+              <span className="w-9 h-9 rounded-md bg-white border border-sand text-gold flex items-center justify-center mb-3">
+                <Mail className="w-4 h-4" />
+              </span>
               <h2 className="font-serif text-lg font-semibold text-navy">Email</h2>
               <a
                 href={`mailto:${SITE_INFO.email}`}
@@ -65,7 +71,9 @@ export default function ContactPage() {
               </a>
             </div>
             <div className="p-6">
-              <Globe className="w-5 h-5 text-gold mb-3" />
+              <span className="w-9 h-9 rounded-md bg-white border border-sand text-gold flex items-center justify-center mb-3">
+                <Globe className="w-4 h-4" />
+              </span>
               <h2 className="font-serif text-lg font-semibold text-navy">Online</h2>
               <p className="text-sm text-muted mt-1">{SITE_INFO.websiteUrl}</p>
               <a
@@ -81,7 +89,7 @@ export default function ContactPage() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-            <div className="lg:col-span-6 rounded-lg bg-white border border-sand p-6 sm:p-9">
+            <div className="lg:col-span-6 card-lift rounded-lg bg-white border border-sand border-t-[3px] border-t-navy p-6 sm:p-9">
               <h2 className="font-serif text-2xl font-semibold text-navy mb-2">
                 Send a Message
               </h2>

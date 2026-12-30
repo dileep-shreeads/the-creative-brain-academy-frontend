@@ -39,7 +39,7 @@ export default function VideoGalleryPage() {
           {VIDEOS.map((vid) => (
             <div
               key={vid.id}
-              className="rounded-lg overflow-hidden bg-white border border-sand flex flex-col"
+              className="card-lift rounded-lg overflow-hidden bg-white border border-sand hover:border-gold/50 flex flex-col"
             >
               <div className="relative aspect-video bg-navy-deep">
                 <button
