@@ -113,7 +113,7 @@ export function AcademicsBand() {
                     <span className="w-10 h-10 rounded-md bg-white border border-sand text-navy group-hover:bg-gold-pale group-hover:border-gold/35 group-hover:text-gold flex items-center justify-center transition-colors">
                       <Icon className="w-5 h-5" strokeWidth={1.75} />
                     </span>
-                    <span className="text-xs font-bold text-muted/60 tabular-nums">
+                    <span className="text-xs font-bold text-muted tabular-nums">
                       0{idx + 1}
                     </span>
                   </div>

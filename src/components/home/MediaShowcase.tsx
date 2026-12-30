@@ -10,7 +10,7 @@ export function MediaShowcase() {
   const { openVideo } = useVideoPip();
   const featuredVideo = VIDEOS[0];
   const secondaryVideos = VIDEOS.slice(1);
-  const marqueeAlbums = PHOTO_ALBUMS.slice(0, 14);
+  const marqueeAlbums = PHOTO_ALBUMS.slice(0, 10);
 
   return (
     <section
@@ -150,9 +150,10 @@ export function MediaShowcase() {
               <div className="aspect-[4/3] overflow-hidden bg-cream">
                 <img
                   src={album.cover}
-                  alt={album.title}
+                  alt={`Photo album: ${album.title}`}
                   className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
                   loading="lazy"
+                  decoding="async"
                 />
               </div>
               <div className="px-3.5 py-2.5">

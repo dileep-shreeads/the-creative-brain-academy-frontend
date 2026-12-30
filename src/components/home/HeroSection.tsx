@@ -28,6 +28,8 @@ export function HeroSection() {
           <img
             src={SITE_INFO.campusPoster}
             alt={`Aerial view of ${SITE_INFO.name} campus in Rajsamand`}
+            fetchPriority="high"
+            decoding="async"
             className="w-full h-full object-cover object-[62%_48%]"
             referrerPolicy="no-referrer"
           />

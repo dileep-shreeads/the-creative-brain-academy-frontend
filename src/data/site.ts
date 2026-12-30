@@ -19,7 +19,7 @@ export const SITE_INFO = {
   facebook: "https://www.facebook.com/shivharicba/",
   instagram: "https://www.instagram.com/cbaschool/",
   youtube: "https://www.youtube.com/@cbaschoolmedia",
-  logo: "/cba-logo.webp",
+  logo: "/cba-logo-sm.webp",
   heroVideo: "",
   campusPoster:
     "/images/gallery/25432821_07__1_.webp",

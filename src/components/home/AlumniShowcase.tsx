@@ -78,6 +78,7 @@ export function AlumniShowcase() {
                     <SmartAvatar
                       src={member.image}
                       name={member.name}
+                      alt={`Portrait of ${member.name}`}
                       fallbackClassName="w-full h-full text-sm font-serif font-semibold"
                     />
                   </div>
@@ -86,7 +87,7 @@ export function AlumniShowcase() {
                       {member.name}
                     </h3>
                     {member.location && (
-                      <p className="inline-flex items-center gap-1 text-xs text-white/60 mt-1">
+                      <p className="inline-flex items-center gap-1 text-xs text-white/75 mt-1">
                         <MapPin className="w-3 h-3 text-gold-light shrink-0" />
                         <span>{member.location}</span>
                       </p>
@@ -103,7 +104,7 @@ export function AlumniShowcase() {
                     &ldquo;{member.quote}&rdquo;
                   </p>
                 ) : (
-                  <p className="text-xs italic text-white/45">CBA Alumnus</p>
+                  <p className="text-xs italic text-white/70">CBA Alumnus</p>
                 )}
               </div>
             </article>

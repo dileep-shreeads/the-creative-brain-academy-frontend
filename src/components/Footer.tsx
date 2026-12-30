@@ -87,7 +87,7 @@ export function Footer() {
                     (CBSE)
                   </span>
                 </span>
-                <span className="block text-xs text-white/60">
+                <span className="block text-xs text-white/75">
                   Est. {SITE_INFO.founded} · CBSE Affiliation {SITE_INFO.cbseAffiliation}
                 </span>
               </div>
@@ -215,7 +215,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-white/55 text-center sm:text-left">
+        <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-white/75 text-center sm:text-left">
           <p>{SITE_INFO.copyright}</p>
           <p>{SITE_INFO.websiteUrl}</p>
         </div>

@@ -5,6 +5,7 @@ import { useState } from "react";
 interface SmartAvatarProps {
   src?: string;
   name: string;
+  alt?: string;
   className?: string;
   fallbackClassName?: string;
 }
@@ -37,6 +38,7 @@ function getPaletteIndex(name: string) {
 export function SmartAvatar({
   src,
   name,
+  alt,
   className = "w-full h-full object-cover object-top",
   fallbackClassName = "w-full h-full text-lg font-serif font-semibold",
 }: SmartAvatarProps) {
@@ -57,9 +59,10 @@ export function SmartAvatar({
   return (
     <img
       src={src}
-      alt={name}
+      alt={alt ?? name}
       className={className}
       loading="lazy"
+      decoding="async"
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
     />

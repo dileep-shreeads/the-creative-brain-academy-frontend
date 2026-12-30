@@ -78,17 +78,21 @@ function SportGameCard({
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
-                <div className="absolute bottom-2 inset-x-0 flex items-center justify-center gap-1.5">
+                <div className="absolute bottom-2 inset-x-0 flex items-center justify-center gap-0.5">
                   {images.map((_, i) => (
                     <button
                       key={`${game.slug}-dot-${i}`}
                       type="button"
                       onClick={() => setSlide(i)}
-                      className={`h-1.5 rounded-full transition-all ${
-                        i === activeSlide ? "w-4 bg-gold" : "w-1.5 bg-navy/35 hover:bg-navy/60"
-                      }`}
+                      className="p-2 flex items-center justify-center"
                       aria-label={`Go to ${game.name} photo ${i + 1}`}
-                    />
+                    >
+                      <span
+                        className={`block w-2 h-2 rounded-full transition-opacity ${
+                          i === activeSlide ? "bg-gold opacity-100 scale-125" : "bg-navy/50 opacity-60 hover:opacity-100"
+                        }`}
+                      />
+                    </button>
                   ))}
                 </div>
               </>
@@ -249,19 +253,23 @@ function IndoorGamesBox({
                   </p>
 
                   {gImages.length > 1 && (
-                    <div className="mt-4 flex items-center gap-1.5">
+                    <div className="mt-4 flex items-center gap-0.5">
                       {gImages.map((_, pIdx) => (
                         <button
                           key={`${game.slug}-photo-${pIdx}`}
                           type="button"
                           onClick={() => setPhotoIndex(pIdx)}
-                          className={`h-1.5 rounded-full transition-all ${
-                            pIdx === currentPhoto
-                              ? "w-5 bg-gold"
-                              : "w-1.5 bg-navy/25 hover:bg-navy/50"
-                          }`}
+                          className="p-2 flex items-center justify-center"
                           aria-label={`View ${game.name} photo ${pIdx + 1}`}
-                        />
+                        >
+                          <span
+                            className={`block w-2 h-2 rounded-full transition-opacity ${
+                              pIdx === currentPhoto
+                                ? "bg-gold opacity-100 scale-125"
+                                : "bg-navy/40 opacity-60 hover:opacity-100"
+                            }`}
+                          />
+                        </button>
                       ))}
                     </div>
                   )}

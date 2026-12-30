@@ -96,17 +96,21 @@ export function AboutCampusSlider({ images }: { images: SliderPhoto[] }) {
       </div>
 
       <div className="flex items-center justify-between gap-4">
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-0.5">
           {images.map((photo, i) => (
             <button
               key={photo.src}
               type="button"
               onClick={() => setIndex(i)}
-              className={`h-1.5 rounded-full transition-all ${
-                i === index ? "w-6 bg-gold" : "w-1.5 bg-navy/25 hover:bg-navy/50"
-              }`}
+              className="p-2 flex items-center justify-center"
               aria-label={`Show slide ${i + 1}: ${photo.caption}`}
-            />
+            >
+              <span
+                className={`block w-2 h-2 rounded-full transition-opacity ${
+                  i === index ? "bg-gold opacity-100 scale-125" : "bg-navy/40 opacity-60 hover:opacity-100"
+                }`}
+              />
+            </button>
           ))}
         </div>
         <p className="text-xs font-medium text-muted tabular-nums">

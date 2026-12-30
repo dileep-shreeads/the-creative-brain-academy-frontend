@@ -32,6 +32,10 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://the-creative-brain-academy.vercel.app"),
+  alternates: {
+    canonical: "./",
+  },
   title: {
     default: `${SITE_INFO.name} | Rajsamand`,
     template: `%s | ${SITE_INFO.name}`,

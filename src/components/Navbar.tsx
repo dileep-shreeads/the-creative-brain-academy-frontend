@@ -228,13 +228,13 @@ export function Navbar() {
             <div className="flex items-center gap-5 shrink-0">
               <Link
                 href="/academics/calendar"
-                className="hidden sm:inline-block whitespace-nowrap text-white/80 hover:text-white transition-colors"
+                className="hidden sm:inline-block py-1.5 whitespace-nowrap text-white/85 hover:text-white transition-colors"
               >
                 Calendar
               </Link>
               <Link
                 href="/contact"
-                className="whitespace-nowrap font-semibold text-gold-light hover:text-white transition-colors"
+                className="py-1.5 whitespace-nowrap font-semibold text-gold-light hover:text-white transition-colors"
               >
                 Enquire Now
               </Link>

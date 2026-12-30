@@ -83,7 +83,7 @@ export default function AlumniPage() {
               {filtered.map((member) => (
                 <article
                   key={`${member.name}-${member.institution}`}
-                  className="rounded-lg bg-white border border-sand p-6 flex flex-col justify-between"
+                  className="card-lift rounded-lg bg-white border border-sand border-t-[3px] border-t-navy hover:border-t-gold p-6 flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-start gap-4 mb-4">

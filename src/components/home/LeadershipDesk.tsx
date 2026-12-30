@@ -12,6 +12,7 @@ export function LeadershipDesk() {
       shortQuote: LEADERSHIP.director.shortQuote,
       href: "/about/director-message",
       headingLabel: "From the Desk of Director Sir",
+      ctaLabel: "Read Director's note",
     },
     {
       name: LEADERSHIP.coDirector.name,
@@ -21,6 +22,7 @@ export function LeadershipDesk() {
       shortQuote: LEADERSHIP.coDirector.shortQuote,
       href: "/about/co-director-message",
       headingLabel: LEADERSHIP.coDirector.label,
+      ctaLabel: "Read Co-Director's note",
     },
     {
       name: LEADERSHIP.principal.name,
@@ -30,6 +32,7 @@ export function LeadershipDesk() {
       shortQuote: LEADERSHIP.principal.shortQuote,
       href: "/about/principal-message",
       headingLabel: "From the Pen of Principal Ma'am",
+      ctaLabel: "Read Principal's note",
     },
   ];
 
@@ -59,6 +62,7 @@ export function LeadershipDesk() {
                   <SmartAvatar
                     src={leader.image || undefined}
                     name={leader.name}
+                    alt={`Portrait of ${leader.name}, ${leader.role}`}
                     className={`${leader.imageClassName ?? "w-full h-full object-cover object-top"} transition-transform duration-500 group-hover:scale-[1.03]`}
                     fallbackClassName="w-full h-full text-4xl font-serif font-semibold"
                   />
@@ -83,9 +87,9 @@ export function LeadershipDesk() {
                 </div>
                 <Link
                   href={leader.href}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-navy hover:text-gold transition-colors shrink-0"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-navy hover:text-gold transition-colors shrink-0 py-1.5"
                 >
-                  <span>Read more</span>
+                  <span>{leader.ctaLabel}</span>
                   <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
                 </Link>
               </div>

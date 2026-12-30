@@ -42,6 +42,7 @@ export function FacultyMarquee() {
                 <SmartAvatar
                   src={teacher.image}
                   name={teacher.name}
+                  alt={`Faculty portrait of ${teacher.name}`}
                   className="w-full h-full object-cover object-top"
                   fallbackClassName="w-full h-full text-lg font-serif font-semibold"
                 />

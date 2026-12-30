@@ -137,7 +137,7 @@ export default function AdmissionsPage() {
               ) : (
                 <form
                   onSubmit={handleSubmit}
-                  className="rounded-lg bg-white border border-sand p-6 sm:p-9 space-y-8"
+                  className="card-lift rounded-lg bg-white border border-sand border-t-[3px] border-t-navy p-6 sm:p-9 space-y-8"
                 >
                   <div className="pb-4 border-b border-sand">
                     <h2 className="font-serif text-2xl font-semibold text-navy">

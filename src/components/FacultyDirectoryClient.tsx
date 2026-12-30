@@ -48,9 +48,9 @@ export function FacultyDirectoryClient() {
           {filtered.map((teacher, idx) => (
             <article
               key={`${teacher.name}-${idx}`}
-              className="rounded-lg bg-white border border-sand p-6 text-center flex flex-col items-center"
+              className="group card-lift rounded-lg bg-white border border-sand border-t-[3px] border-t-navy hover:border-t-gold p-6 text-center flex flex-col items-center"
             >
-              <div className="w-24 h-24 rounded-full overflow-hidden bg-cream border border-sand mb-4 shrink-0">
+              <div className="w-24 h-24 rounded-full overflow-hidden bg-cream border-2 border-sand group-hover:border-gold/50 mb-4 shrink-0 transition-colors">
                 <SmartAvatar
                   src={teacher.image}
                   name={teacher.name}

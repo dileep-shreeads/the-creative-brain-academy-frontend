@@ -60,7 +60,7 @@ export function FacilityDetailView({ facility }: { facility: FacilityItem }) {
                   {facility.sections.map((sec) => (
                     <div
                       key={sec.heading}
-                      className="rounded-lg bg-white border border-sand p-6 sm:p-8"
+                      className="card-lift rounded-lg bg-white border border-sand border-t-[3px] border-t-navy p-6 sm:p-8"
                     >
                       <h2 className="font-serif text-2xl font-semibold text-navy mb-2.5">
                         {sec.heading}
@@ -89,7 +89,7 @@ export function FacilityDetailView({ facility }: { facility: FacilityItem }) {
 
             <aside className="lg:col-span-4 space-y-5 lg:sticky lg:top-32">
               {facility.highlights && facility.highlights.length > 0 && (
-                <div className="rounded-lg bg-cream border border-sand p-6">
+                <div className="rounded-lg bg-cream border border-sand border-t-[3px] border-t-navy p-6 shadow-[0_2px_12px_rgba(0,17,110,0.04)]">
                   <h2 className="font-serif text-lg font-semibold text-navy pb-3 mb-4 border-b border-sand">
                     Key Highlights
                   </h2>
