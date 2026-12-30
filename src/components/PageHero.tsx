@@ -15,38 +15,41 @@ interface PageHeroProps {
 
 export function PageHero({ eyebrow, title, description, breadcrumbs }: PageHeroProps) {
   return (
-    <section className="bg-cream border-b border-sand">
-      <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+    <section className="relative bg-gradient-to-br from-navy-deep via-navy to-navy-soft text-white border-b-[3px] border-gold overflow-hidden">
+      <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8 py-11 sm:py-16">
         <nav
-          className="flex flex-wrap items-center gap-1.5 text-xs text-muted mb-5"
+          className="flex flex-wrap items-center gap-1.5 text-xs text-white/70 mb-5"
           aria-label="Breadcrumb"
         >
-          <Link href="/" className="hover:text-navy transition-colors">
+          <Link href="/" className="hover:text-white transition-colors">
             Home
           </Link>
           {breadcrumbs.map((crumb, idx) => (
             <span key={idx} className="inline-flex items-center gap-1.5">
-              <ChevronRight className="w-3.5 h-3.5 text-muted/60" />
+              <ChevronRight className="w-3.5 h-3.5 text-white/40" />
               {crumb.href ? (
-                <Link href={crumb.href} className="hover:text-navy transition-colors">
+                <Link href={crumb.href} className="hover:text-white transition-colors">
                   {crumb.label}
                 </Link>
               ) : (
-                <span className="text-navy font-medium">{crumb.label}</span>
+                <span className="text-white font-medium">{crumb.label}</span>
               )}
             </span>
           ))}
         </nav>
 
         <div className="max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gold mb-2">
-            {eyebrow}
-          </p>
-          <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-navy leading-[1.12]">
+          <div className="flex items-center gap-2.5 mb-3">
+            <span className="w-7 h-[2px] bg-gold-light shrink-0" aria-hidden="true" />
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-gold-light">
+              {eyebrow}
+            </p>
+          </div>
+          <h1 className="font-serif text-3xl sm:text-4xl lg:text-[2.95rem] font-semibold tracking-tight text-white leading-[1.12]">
             {title}
           </h1>
           {description && (
-            <p className="mt-3.5 text-sm sm:text-base text-muted leading-relaxed">
+            <p className="mt-4 text-sm sm:text-base text-white/80 leading-relaxed max-w-2xl">
               {description}
             </p>
           )}

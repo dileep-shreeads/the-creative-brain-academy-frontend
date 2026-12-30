@@ -53,7 +53,7 @@ export function FacilitiesDirectoryClient() {
           <Link
             key={item.slug}
             href={`/facilities/${item.slug}`}
-            className="group rounded-lg overflow-hidden bg-white border border-sand hover:border-navy/40 transition-colors flex flex-col"
+            className="group card-lift rounded-lg overflow-hidden bg-white border border-sand hover:border-gold/50 flex flex-col"
           >
             <div className="aspect-[16/10] overflow-hidden bg-cream">
               {item.heroImage ? (

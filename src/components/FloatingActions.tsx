@@ -15,7 +15,7 @@ export function FloatingActions() {
   }, []);
 
   return (
-    <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-30 flex flex-col items-end gap-2">
+    <div className="fixed bottom-[68px] right-4 sm:bottom-[72px] sm:right-5 z-30 flex flex-col items-end gap-2">
       {showTop && (
         <button
           type="button"

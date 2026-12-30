@@ -58,9 +58,12 @@ export function AcademicsBand() {
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gold mb-2">
-              Academics at CBA
-            </p>
+            <div className="flex items-center gap-2.5 mb-2.5">
+              <span className="w-7 h-[2px] bg-gold shrink-0" aria-hidden="true" />
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gold">
+                Academics at CBA
+              </p>
+            </div>
             <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-navy tracking-tight">
               Academic Wings &amp; Curriculum
             </h2>
@@ -80,13 +83,13 @@ export function AcademicsBand() {
           <div className="flex flex-wrap gap-4 text-sm shrink-0">
             <Link
               href="/academics/courses"
-              className="font-semibold text-navy underline underline-offset-4 decoration-sand hover:decoration-gold transition-colors"
+              className="font-semibold text-navy underline underline-offset-4 decoration-sand hover:decoration-gold hover:text-gold transition-colors"
             >
               All Courses
             </Link>
             <Link
               href="/academics/curriculum"
-              className="font-semibold text-navy underline underline-offset-4 decoration-sand hover:decoration-gold transition-colors"
+              className="font-semibold text-navy underline underline-offset-4 decoration-sand hover:decoration-gold hover:text-gold transition-colors"
             >
               Curriculum
             </Link>
@@ -98,22 +101,29 @@ export function AcademicsBand() {
           <h3 className="text-base sm:text-lg font-semibold text-navy mb-5">
             Explore Our Academic Wings
           </h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
-            {WINGS.map((wing) => {
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+            {WINGS.map((wing, idx) => {
               const Icon = wing.icon;
               return (
                 <div
                   key={wing.title}
-                  className="rounded-lg bg-cream border border-sand p-6 hover:border-gold/60 transition-colors"
+                  className="group card-lift rounded-lg bg-cream border border-sand border-t-[3px] border-t-navy hover:border-t-gold p-6"
                 >
-                  <Icon className="w-5 h-5 text-gold mb-3" />
-                  <h4 className="text-base sm:text-lg font-semibold text-navy">
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="w-10 h-10 rounded-md bg-white border border-sand text-navy group-hover:bg-gold-pale group-hover:border-gold/35 group-hover:text-gold flex items-center justify-center transition-colors">
+                      <Icon className="w-5 h-5" strokeWidth={1.75} />
+                    </span>
+                    <span className="text-xs font-bold text-muted/60 tabular-nums">
+                      0{idx + 1}
+                    </span>
+                  </div>
+                  <h4 className="text-base font-semibold text-navy">
                     {wing.title}
                   </h4>
-                  <p className="font-serif text-xl font-semibold text-navy mt-1">
+                  <p className="font-serif text-2xl font-semibold text-gold mt-1">
                     {wing.range}
                   </p>
-                  <p className="text-sm text-muted mt-1.5">{wing.tagline}</p>
+                  <p className="text-sm text-muted mt-1.5 leading-snug">{wing.tagline}</p>
                 </div>
               );
             })}
@@ -129,15 +139,18 @@ export function AcademicsBand() {
             {STREAMS.map((stream) => {
               const Icon = stream.icon;
               return (
-                <div
+                <Link
                   key={stream.name}
-                  className="rounded-lg bg-white border border-sand p-6 hover:border-gold/60 transition-colors flex items-center gap-3.5"
+                  href="/academics/courses"
+                  className="group card-lift rounded-lg bg-white border border-sand border-l-[3px] border-l-gold p-6 hover:border-navy/30 flex items-center gap-4"
                 >
-                  <Icon className="w-5 h-5 text-gold shrink-0" />
-                  <h4 className="font-serif text-lg font-semibold text-navy">
+                  <span className="w-11 h-11 rounded-md bg-gold-pale border border-gold/25 text-gold group-hover:bg-navy group-hover:border-navy group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
+                    <Icon className="w-5 h-5" strokeWidth={1.75} />
+                  </span>
+                  <h4 className="font-serif text-xl font-semibold text-navy group-hover:text-gold transition-colors">
                     {stream.name}
                   </h4>
-                </div>
+                </Link>
               );
             })}
           </div>

@@ -20,151 +20,151 @@ export const TEACHERS: TeacherProfile[] = [
     "name": "VIJAY SINGH RAJPUT",
     "subjects": "Physics, Chemistry, Science, MAT",
     "qualification": "M.Sc.(Physics), B.Ed.",
-    "image": "/images/teachers/94198913_removebg-preview.png"
+    "image": "/images/teachers/94198913_removebg-preview.webp"
   },
   {
     "name": "SUMIT SAHU",
     "subjects": "Mathematics Teacher",
     "qualification": "M.Sc.(Mathematics), B.Ed.",
-    "image": "/images/teachers/51578018_removebg-preview.png"
+    "image": "/images/teachers/51578018_removebg-preview.webp"
   },
   {
     "name": "ANISHA AGARWAL",
     "subjects": "SOCIAL SCIENCE, POLITICAL SCIENCE, BUSINESS STUDY",
     "qualification": "M.A.(Sociology), B.Ed.",
-    "image": "/images/teachers/87701463_removebg-preview.png"
+    "image": "/images/teachers/87701463_removebg-preview.webp"
   },
   {
     "name": "CHETNA SHARMA",
     "subjects": "B.St, English",
     "qualification": "M.Com.(EAFM), B.Ed.(Commerce)",
-    "image": "/images/teachers/24484813_removebg-preview.png"
+    "image": "/images/teachers/24484813_removebg-preview.webp"
   },
   {
     "name": "VIMAL SUTHAR",
     "subjects": "Hindi, Sanskrit",
     "qualification": "M.A.(Sanskrit,History), B.Ed.(Sanskrit,History)",
-    "image": "/images/teachers/55024350_removebg-preview.png"
+    "image": "/images/teachers/55024350_removebg-preview.webp"
   },
   {
     "name": "DARSHAN THAKKAR",
     "subjects": "ENGLISH",
     "qualification": "M.A.(English Lit.)",
-    "image": "/images/teachers/76876266_removebg-preview.png"
+    "image": "/images/teachers/76876266_removebg-preview.webp"
   },
   {
     "name": "SEEMA YADAV",
     "subjects": "Sanskrit",
     "qualification": "MA (SANSKRIT), BEd(HINDI, SST), NET",
-    "image": "/images/teachers/12632340_removebg-preview.png"
+    "image": "/images/teachers/12632340_removebg-preview.webp"
   },
   {
     "name": "SHWETA SONI",
     "subjects": "English",
     "qualification": "M.A.(English Lit.), B.Ed.(English Lit., CIVICS)",
-    "image": "/images/teachers/25613821_removebg-preview.png"
+    "image": "/images/teachers/25613821_removebg-preview.webp"
   },
   {
     "name": "GARIMA JOSHI",
     "subjects": "ENGLISH, ENGLISH GRAMMAR",
     "qualification": "B.Com., M.Com., B.Ed.(BUSSINESS STUDIES, FINANCIAL ACCOUNTING)",
-    "image": "/images/teachers/3366733_removebg-preview.png"
+    "image": "/images/teachers/3366733_removebg-preview.webp"
   },
   {
     "name": "VAIBHAV SOLANKI",
     "subjects": "Mathematics",
     "qualification": "B.Sc., M.A., B.Ed.",
-    "image": "/images/teachers/47045140_removebg-preview.png"
+    "image": "/images/teachers/47045140_removebg-preview.webp"
   },
   {
     "name": "HAJARI LAL JAT",
     "subjects": "Hindi Teacher",
     "qualification": "M.A.(Hindi), B.Ed.",
-    "image": "/images/teachers/82024942_removebg-preview.png"
+    "image": "/images/teachers/82024942_removebg-preview.webp"
   },
   {
     "name": "JYOTI SAMARWAL",
     "subjects": "Mathematics",
     "qualification": "M.Sc.(Mathematics), B.Ed.",
-    "image": "/images/teachers/44694869_removebg-preview.png"
+    "image": "/images/teachers/44694869_removebg-preview.webp"
   },
   {
     "name": "GOREE SWARNKAR",
     "subjects": "Hindi",
     "qualification": "M.A.(Hindi), B.Ed.(Hindi, History)",
-    "image": "/images/teachers/40046573_removebg-preview.png"
+    "image": "/images/teachers/40046573_removebg-preview.webp"
   },
   {
     "name": "REENA PARIKH",
     "subjects": "SOCIAL SCIENCE",
     "qualification": "M.Com.",
-    "image": "/images/teachers/29311365_removebg-preview.png"
+    "image": "/images/teachers/29311365_removebg-preview.webp"
   },
   {
     "name": "NEELAM KUMAWAT",
     "subjects": "DRAWING",
     "qualification": "M.A.(Drawing, Hindi), B.Ed.",
-    "image": "/images/teachers/89739836_removebg-preview.png"
+    "image": "/images/teachers/89739836_removebg-preview.webp"
   },
   {
     "name": "KUSUM NAGDA",
     "subjects": "EVS and English Grammar",
     "qualification": "B.A., M.A.(English Lit.), B.Ed.",
-    "image": "/images/teachers/43898055_removebg-preview.png"
+    "image": "/images/teachers/43898055_removebg-preview.webp"
   },
   {
     "name": "SHOBHA SINGH",
     "subjects": "ENGLISH",
     "qualification": "B.A., B.Ed.",
-    "image": "/images/teachers/16651684_removebg-preview.png"
+    "image": "/images/teachers/16651684_removebg-preview.webp"
   },
   {
     "name": "NIRMALA KUMARI DAIYA",
     "subjects": "",
     "qualification": "",
-    "image": "/images/teachers/90124269_removebg-preview.png"
+    "image": "/images/teachers/90124269_removebg-preview.webp"
   },
   {
     "name": "MEENA GOSWAMI",
     "subjects": "HINDI",
     "qualification": "B.A., B.Ed.",
-    "image": "/images/teachers/77010849_IMG_6486.JPG"
+    "image": "/images/teachers/77010849_IMG_6486.webp"
   },
   {
     "name": "BHARAT BAGORA",
     "subjects": "ACCOUNTANCY",
     "qualification": "M.Com., B.Ed.",
-    "image": "/images/teachers/44919004_IMG_6278.JPG"
+    "image": "/images/teachers/44919004_IMG_6278.webp"
   },
   {
     "name": "GARVIT NANDWANA",
     "subjects": "Chemistry Teacher",
     "qualification": "M.Sc.(Chemistry, Botany), B.Ed.",
-    "image": "/images/teachers/65998409_IMG_6364.JPG"
+    "image": "/images/teachers/65998409_IMG_6364.webp"
   },
   {
     "name": "RAGHURAJ SINGH SOUDA",
     "subjects": "HINDI",
     "qualification": "M.A.(Hindi), B.Ed., NET",
-    "image": "/images/teachers/31966712_IMG_6181.JPG"
+    "image": "/images/teachers/31966712_IMG_6181.webp"
   },
   {
     "name": "VIPIN MAHESHWARI",
     "subjects": "Economics Teacher",
     "qualification": "M.A.(Economics), B.Ed.",
-    "image": "/images/teachers/2727003_removebg-preview.png"
+    "image": "/images/teachers/2727003_removebg-preview.webp"
   },
   {
     "name": "DAMODAR LAL KUMAWAT",
     "subjects": "CHEMISTRY, MATHS, SCIENCE",
     "qualification": "M.Sc (CHEMISRTY), B.Ed",
-    "image": "/images/teachers/88499154_damodar_kumawat.JPG"
+    "image": "/images/teachers/88499154_damodar_kumawat.webp"
   },
   {
     "name": "Deepak Kumawat",
     "subjects": "Computer",
     "qualification": "B.Tech (Computer Science)",
-    "image": "/images/teachers/96430276_deepak_kumawat.JPG"
+    "image": "/images/teachers/96430276_deepak_kumawat.webp"
   }
 ];
 
@@ -195,59 +195,59 @@ export const PARENT_REVIEWS: ParentReview[] = [
 
 export const SLIDER_NOTICES: SliderNotice[] = [
   {
-    "image": "/images/notices/31946246_d_result_2024-25.jpg",
+    "image": "/images/notices/31946246_d_result_2024-25.webp",
     "title": "10th board result 2024-25"
   },
   {
-    "image": "/images/notices/31086068_d_result_2024-25.jpg",
+    "image": "/images/notices/31086068_d_result_2024-25.webp",
     "title": "12th Result 2024-25"
   },
   {
-    "image": "/images/notices/84931099_th_result_23-24.jpeg",
+    "image": "/images/notices/84931099_th_result_23-24.webp",
     "title": "12th result 2023-24"
   },
   {
-    "image": "/images/notices/63112149_th_result-23-24.jpeg",
+    "image": "/images/notices/63112149_th_result-23-24.webp",
     "title": "10th result 2023-24"
   },
   {
-    "image": "/images/notices/92523061_02_121137__Copy_.jpg",
+    "image": "/images/notices/92523061_02_121137__Copy_.webp",
     "title": "10"
   },
   {
-    "image": "/images/notices/79439778_05_141119__Copy_.jpg",
+    "image": "/images/notices/79439778_05_141119__Copy_.webp",
     "title": "8"
   },
   {
-    "image": "/images/notices/59124368_21_103945__Copy_.jpg",
+    "image": "/images/notices/59124368_21_103945__Copy_.webp",
     "title": "6"
   },
   {
-    "image": "/images/notices/34219848_16_105340__Copy_.jpg",
+    "image": "/images/notices/34219848_16_105340__Copy_.webp",
     "title": "4"
   },
   {
-    "image": "/images/notices/76515299_15_123903__Copy_.jpg",
+    "image": "/images/notices/76515299_15_123903__Copy_.webp",
     "title": "3"
   },
   {
-    "image": "/images/notices/65521368_9a2c6f0bc__Copy_.jpg",
+    "image": "/images/notices/65521368_9a2c6f0bc__Copy_.webp",
     "title": "2"
   },
   {
-    "image": "/images/notices/24627606_11_105128__Copy_.jpg",
+    "image": "/images/notices/24627606_11_105128__Copy_.webp",
     "title": "1"
   },
   {
-    "image": "/images/notices/88638007_0_at_8.41.33_AM.jpeg",
+    "image": "/images/notices/88638007_0_at_8.41.33_AM.webp",
     "title": "News"
   },
   {
-    "image": "/images/notices/97797318_0_at_8.58.11_AM.jpeg",
+    "image": "/images/notices/97797318_0_at_8.58.11_AM.webp",
     "title": "News"
   },
   {
-    "image": "/images/notices/55220508__at_10.07.22_AM.jpeg",
+    "image": "/images/notices/55220508__at_10.07.22_AM.webp",
     "title": "Infra"
   }
 ];

@@ -87,7 +87,7 @@ export function AchievementsProvider({ children }: { children: ReactNode }) {
         summary:
           input.description.trim() ||
           `Highlights and milestones under ${input.label.trim()}.`,
-        thumbnail: "/images/gallery/77522104_-20230910-WA0001.jpg",
+        thumbnail: "/images/gallery/77522104_-20230910-WA0001.webp",
         highlights: [],
         photos: [],
       };

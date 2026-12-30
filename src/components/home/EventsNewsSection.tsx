@@ -41,9 +41,12 @@ export function EventsNewsSection() {
       <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gold mb-2">
-              Academic Track Record
-            </p>
+            <div className="flex items-center gap-2.5 mb-2.5">
+              <span className="w-7 h-[2px] bg-gold shrink-0" aria-hidden="true" />
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gold">
+                Academic Track Record
+              </p>
+            </div>
             <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-navy tracking-tight">
               Board Results
             </h2>
@@ -87,7 +90,7 @@ export function EventsNewsSection() {
                       key={`${item.classLevel}-${item.image}-${flatIndex}`}
                       type="button"
                       onClick={() => setLightboxIdx(flatIndex)}
-                      className="group rounded-lg overflow-hidden bg-white border border-sand hover:border-navy/40 transition-colors text-left flex flex-col"
+                      className="group card-lift rounded-lg overflow-hidden bg-white border border-sand hover:border-gold/50 text-left flex flex-col"
                     >
                       <div className="aspect-square w-full bg-white p-2.5 overflow-hidden relative">
                         <img

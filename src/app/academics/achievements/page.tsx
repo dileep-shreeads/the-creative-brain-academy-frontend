@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 const OLYMPIAD_RESULTS = [
   {
-    src: "/images/gallery/52707617_-19_07-56-16-564.jpg",
+    src: "/images/gallery/52707617_-19_07-56-16-564.webp",
     caption: "SOF NSO Olympiad — 99 Gold Medal Winners",
   },
 ];

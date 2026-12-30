@@ -34,10 +34,13 @@ export function EnquirySection() {
       <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8 space-y-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Form */}
-          <div className="lg:col-span-7 rounded-lg bg-white border border-sand p-6 sm:p-9">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gold mb-1.5">
-              Admissions &amp; General Enquiry
-            </p>
+          <div className="lg:col-span-7 card-lift rounded-lg bg-white border border-sand border-t-[3px] border-t-navy p-6 sm:p-9">
+            <div className="flex items-center gap-2.5 mb-2">
+              <span className="w-7 h-[2px] bg-gold shrink-0" aria-hidden="true" />
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gold">
+                Admissions &amp; General Enquiry
+              </p>
+            </div>
             <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-navy mb-2">
               Send an Enquiry
             </h2>

@@ -32,7 +32,7 @@ function SportGameCard({
     <article
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      className="group rounded-lg bg-white border border-sand overflow-hidden flex flex-col hover:border-gold transition-colors"
+      className="group card-lift rounded-lg bg-white border border-sand overflow-hidden flex flex-col hover:border-gold"
     >
       <div className="relative aspect-square bg-cream overflow-hidden border-b border-sand">
         {count > 0 ? (

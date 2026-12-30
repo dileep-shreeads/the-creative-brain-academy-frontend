@@ -347,13 +347,13 @@ export function SchoolChatbot() {
 
   return (
     <>
-      {/* Chat Launcher */}
+      {/* Chat Launcher — docked bottom-right so left stats stay unobstructed */}
       {!open && (
         <button
           type="button"
           onClick={() => setOpen(true)}
           aria-label="Open school help chat"
-          className="fixed bottom-4 left-4 sm:bottom-5 sm:left-5 z-30 inline-flex items-center gap-2 rounded-full bg-navy text-white px-4 h-11 shadow-lg border border-white/10 hover:bg-navy-soft transition-colors"
+          className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-30 inline-flex items-center gap-2 rounded-full bg-navy text-white px-4 h-11 shadow-lg border border-white/15 hover:bg-navy-soft transition-colors"
         >
           <MessageSquare className="w-4 h-4 text-gold-light shrink-0" />
           <span className="text-xs sm:text-[13px] font-semibold whitespace-nowrap">
@@ -368,7 +368,7 @@ export function SchoolChatbot() {
           role="dialog"
           aria-modal="false"
           aria-label="CBA Help Desk Chat"
-          className="fixed bottom-4 left-4 right-4 sm:right-auto sm:bottom-5 sm:left-5 sm:w-[370px] h-[min(520px,calc(100svh-120px))] z-50 rounded-lg bg-white border border-sand shadow-2xl flex flex-col overflow-hidden"
+          className="fixed bottom-16 right-4 left-4 sm:left-auto sm:bottom-[72px] sm:right-5 sm:w-[370px] h-[min(520px,calc(100svh-120px))] z-50 rounded-lg bg-white border border-sand shadow-2xl flex flex-col overflow-hidden"
         >
           {/* Header */}
           <div className="bg-navy-deep text-white px-4 py-3.5 flex items-center justify-between gap-3 shrink-0">

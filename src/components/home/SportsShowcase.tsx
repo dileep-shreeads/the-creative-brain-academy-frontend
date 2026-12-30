@@ -8,9 +8,12 @@ export function SportsShowcase() {
       <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8 space-y-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gold mb-2">
-              Sports &amp; Games
-            </p>
+            <div className="flex items-center gap-2.5 mb-2.5">
+              <span className="w-7 h-[2px] bg-gold shrink-0" aria-hidden="true" />
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gold">
+                Sports &amp; Games
+              </p>
+            </div>
             <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-navy tracking-tight">
               Sports Facilities
             </h2>

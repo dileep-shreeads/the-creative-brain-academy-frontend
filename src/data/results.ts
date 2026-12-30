@@ -22,7 +22,7 @@ export const RESULTS: ResultRecord[] = [
     yearNum: 2024,
     title: "12th Result 2024-25",
     image:
-      "/images/notices/31086068_d_result_2024-25.jpg",
+      "/images/notices/31086068_d_result_2024-25.webp",
   },
   {
     classLevel: "10th",
@@ -31,7 +31,7 @@ export const RESULTS: ResultRecord[] = [
     yearNum: 2024,
     title: "10th board result 2024-25",
     image:
-      "/images/notices/31946246_d_result_2024-25.jpg",
+      "/images/notices/31946246_d_result_2024-25.webp",
   },
   {
     classLevel: "12th",
@@ -40,7 +40,7 @@ export const RESULTS: ResultRecord[] = [
     yearNum: 2023,
     title: "12th result 2023-24",
     image:
-      "/images/notices/84931099_th_result_23-24.jpeg",
+      "/images/notices/84931099_th_result_23-24.webp",
   },
   {
     classLevel: "10th",
@@ -49,7 +49,7 @@ export const RESULTS: ResultRecord[] = [
     yearNum: 2023,
     title: "10th result 2023-24",
     image:
-      "/images/notices/63112149_th_result-23-24.jpeg",
+      "/images/notices/63112149_th_result-23-24.webp",
   },
   {
     classLevel: "12th",
@@ -58,7 +58,7 @@ export const RESULTS: ResultRecord[] = [
     yearNum: 2022,
     title: "Blockbuster Results",
     image:
-      "/images/gallery/22235460_-20220614-WA0006.jpg",
+      "/images/gallery/22235460_-20220614-WA0006.webp",
   },
   {
     classLevel: "10th",
@@ -67,6 +67,6 @@ export const RESULTS: ResultRecord[] = [
     yearNum: 2023,
     title: "SOF Olympiad Gold Medal Winners 2023",
     image:
-      "/images/gallery/52707617_-19_07-56-16-564.jpg",
+      "/images/gallery/52707617_-19_07-56-16-564.webp",
   },
 ];

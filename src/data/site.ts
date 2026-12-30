@@ -19,14 +19,14 @@ export const SITE_INFO = {
   facebook: "https://www.facebook.com/shivharicba/",
   instagram: "https://www.instagram.com/cbaschool/",
   youtube: "https://www.youtube.com/@cbaschoolmedia",
-  logo: "/cba-logo.png",
+  logo: "/cba-logo.webp",
   heroVideo: "",
   campusPoster:
-    "/images/gallery/25432821_07__1_.jpg",
+    "/images/gallery/25432821_07__1_.webp",
   campusBanner:
-    "/images/notices/55220508__at_10.07.22_AM.jpeg",
+    "/images/notices/55220508__at_10.07.22_AM.webp",
   campusAlt:
-    "/images/gallery/70735596_-19_at_07.44.21.jpeg",
+    "/images/gallery/70735596_-19_at_07.44.21.webp",
   feeStructurePdf:
     "https://cbaschool.in/data-content/simptionerp.com/cbarajsamand/website_management/6854892_est_fees_updated.pdf",
   legacyFeeStructurePdf: "https://thecba.in/fees_structure.pdf",
@@ -59,25 +59,25 @@ export const NAV_ITEMS: NavItem[] = [
         label: "About CBA",
         href: "/about",
         description: "Our learning philosophy & overview",
-        image: "/images/gallery/25432821_07__1_.jpg",
+        image: "/images/gallery/25432821_07__1_.webp",
       },
       {
         label: "From the Desk of Director Sir",
         href: "/about/director-message",
         description: "From Mr. Shiv Hari Sharma",
-        image: "/images/leadership/director.jpg",
+        image: "/images/leadership/director.webp",
       },
       {
         label: "From the Core of Co-Director Sir",
         href: "/about/co-director-message",
         description: "From Mr. Abhidev Sharma",
-        image: "/images/gallery/70735596_-19_at_07.44.21.jpeg",
+        image: "/images/gallery/70735596_-19_at_07.44.21.webp",
       },
       {
         label: "From the Pen of Principal Ma'am",
         href: "/about/principal-message",
         description: "From Mrs. Sheetal Gurjar",
-        image: "/images/leadership/principal.jpg",
+        image: "/images/leadership/principal.webp",
       },
     ],
   },
@@ -88,31 +88,31 @@ export const NAV_ITEMS: NavItem[] = [
         label: "Academic Programmes",
         href: "/academics/courses",
         description: "Classes I to XII streams",
-        image: "/images/gallery/92877792__8.56.17_AM__3_.jpeg",
+        image: "/images/gallery/92877792__8.56.17_AM__3_.webp",
       },
       {
         label: "Our Curriculum",
         href: "/academics/curriculum",
         description: "CBSE holistic learning approach",
-        image: "/images/gallery/35290504_7834747_1.jpeg",
+        image: "/images/gallery/35290504_7834747_1.webp",
       },
       {
         label: "Academic Results",
         href: "/academics/achievements",
         description: "10th, 12th Board & Olympiad Results",
-        image: "/images/notices/31086068_d_result_2024-25.jpg",
+        image: "/images/notices/31086068_d_result_2024-25.webp",
       },
       {
         label: "Assessment & Examination",
         href: "/academics/assessment-examination",
         description: "Evaluation & exam framework",
-        image: "/images/notices/31946246_d_result_2024-25.jpg",
+        image: "/images/notices/31946246_d_result_2024-25.webp",
       },
       {
         label: "Academic Calendar",
         href: "/academics/calendar",
         description: "Academic Calendar 2025-26",
-        image: "/images/gallery/96549344_act_18.jpeg",
+        image: "/images/gallery/96549344_act_18.webp",
       },
     ],
   },
@@ -123,37 +123,37 @@ export const NAV_ITEMS: NavItem[] = [
         label: "School Building",
         href: "/facilities/infrastructure",
         description: "3-acre eco-friendly campus",
-        image: "/images/gallery/25432821_07__1_.jpg",
+        image: "/images/gallery/25432821_07__1_.webp",
       },
       {
         label: "Sports & Games Facilities",
         href: "/facilities/sports",
         description: "Multiple Outdoor & Indoor Games Facilities",
-        image: "/images/gallery/15977727_10.53.06_AM__1_.jpeg",
+        image: "/images/gallery/15977727_10.53.06_AM__1_.webp",
       },
       {
         label: "Smart Classroom & Labs",
         href: "/facilities/well-equipped-labs",
         description: "Smart boards, Science & CS labs",
-        image: "/images/gallery/52707617_-19_07-56-16-564.jpg",
+        image: "/images/gallery/52707617_-19_07-56-16-564.webp",
       },
       {
         label: "3D Theatre",
         href: "/facilities/auditorium",
         description: "600–800 seat digital auditorium",
-        image: "/images/gallery/41159614_at_13.46.08__1_.jpeg",
+        image: "/images/gallery/41159614_at_13.46.08__1_.webp",
       },
       {
         label: "Creative Corner",
         href: "/facilities/creative-corner",
         description: "Art, drama, music & dance",
-        image: "/images/gallery/45274042__and_cartoon-_1.jpeg",
+        image: "/images/gallery/45274042__and_cartoon-_1.webp",
       },
       {
         label: "Others",
         href: "/facilities/others",
         description: "CCTV, RO Water, Medical Room & Fenced Campus",
-        image: "/images/gallery/70735596_-19_at_07.44.21.jpeg",
+        image: "/images/gallery/70735596_-19_at_07.44.21.webp",
       },
     ],
   },
@@ -175,13 +175,13 @@ export const NAV_ITEMS: NavItem[] = [
         label: "Photo Gallery",
         href: "/gallery/photos",
         description: "51 event & campus albums",
-        image: "/images/gallery/84194249_Gujrat_Tour_6.jpeg",
+        image: "/images/gallery/84194249_Gujrat_Tour_6.webp",
       },
       {
         label: "Video Gallery",
         href: "/gallery/videos",
         description: "Campus films & celebrations",
-        image: "/images/videos/3lP25eFwN2I.jpg",
+        image: "/images/videos/3lP25eFwN2I.webp",
       },
     ],
   },
@@ -192,7 +192,7 @@ export const LEADERSHIP = {
   director: {
     name: "Mr. Shiv Hari Sharma",
     role: "Director",
-    image: "/images/leadership/director.jpg",
+    image: "/images/leadership/director.webp",
     shortQuote:
       "The Creative Brain Academy has covered some ground and proudly present an institution that we intend to make the epitome of true education. In this dynamic and ever-changing world, we fully understand that we have to be on our toes, evolving and innovating to provide the best educational practices.",
     fullMessage: [
@@ -207,7 +207,7 @@ export const LEADERSHIP = {
     name: "Mr. Abhidev Sharma",
     role: "Co-Director",
     label: "From the Core of Co-Director Sir",
-    image: "/images/leadership/co-director.jpg",
+    image: "/images/leadership/co-director.webp",
     shortQuote:
       "At The Creative Brain Academy, we believe that education is much more than acquiring knowledge or achieving academic success. It is a continuous journey of discovering potential, nurturing individuality, developing character and empowering young minds to become confident, capable and responsible individuals.",
     closingLine:
@@ -223,7 +223,7 @@ export const LEADERSHIP = {
   principal: {
     name: "Mrs. Sheetal Gurjar",
     role: "Principal",
-    image: "/images/leadership/principal.jpg",
+    image: "/images/leadership/principal.webp",
     shortQuote:
       "In The Creative Brain Academy every child is like a seed which has the potential to grow if it is nourished with love and care under the right guidance. In the current challenging time it is essential that children should not only excel in academics but should also develop in them courtesy, discipline, smart personality, social sensitivity and be imbibed.",
     fullMessage: [
@@ -241,8 +241,8 @@ export const ABOUT_CONTENT = {
     title: "About Us",
     text: "Our school focuses on individual learning abilities. Here every child is provided with opportunities to achieve academic success and to develop into confident and independent adults ready to face the challenge of this world. Our team of educators completely dedicated to the students helps them, guide them and support them. We provide an exceptionally caring and learning-focused environment for our students. Tiny tots of primary wing play the perfect host when they dress up as community helpers during the Mini Parent Teacher Meeting. Children pay a tribute to all the community helpers whose work makes our day-to-day lives easier.",
     images: [
-      "/images/gallery/25432821_07__1_.jpg",
-      "/images/gallery/70735596_-19_at_07.44.21.jpeg",
+      "/images/gallery/25432821_07__1_.webp",
+      "/images/gallery/70735596_-19_at_07.44.21.webp",
     ],
   },
   history: {
@@ -253,10 +253,10 @@ export const ABOUT_CONTENT = {
       "CBA is famous for its creative and fruitful methods of teaching and evolving education awareness in Rajsamand District. It is the top school in Rajsamand and Nathdwara region, providing all necessary aids for the overall growth of students.",
     ],
     images: [
-      "/images/gallery/70735596_-19_at_07.44.21.jpeg",
-      "/images/gallery/97788574_8_at_8.06.38_AM.jpeg",
-      "/images/gallery/83409696__8.46.41_AM__1_.jpeg",
-      "/images/gallery/45260616_-20231025-WA0000.jpg",
+      "/images/gallery/70735596_-19_at_07.44.21.webp",
+      "/images/gallery/97788574_8_at_8.06.38_AM.webp",
+      "/images/gallery/83409696__8.46.41_AM__1_.webp",
+      "/images/gallery/45260616_-20231025-WA0000.webp",
     ],
   },
   visionMission: {
@@ -266,9 +266,9 @@ export const ABOUT_CONTENT = {
       "We prepare our students to be self-reliant, self-motivated and confident human beings.",
     ],
     images: [
-      "/images/gallery/15186748_2_at_9.20.52_AM.jpeg",
-      "/images/gallery/77522104_-20230910-WA0001.jpg",
-      "/images/gallery/11879821_-30_08-58-12-501.jpg",
+      "/images/gallery/15186748_2_at_9.20.52_AM.webp",
+      "/images/gallery/77522104_-20230910-WA0001.webp",
+      "/images/gallery/11879821_-30_08-58-12-501.webp",
     ],
   },
 };
@@ -406,11 +406,11 @@ export const ACADEMICS_CONTENT = {
       "At CBA, our endeavour is to create confident, responsible and independent learners equipped with knowledge, values and skills to succeed in an ever-evolving world.",
     notice: "Admissions Open",
     images: [
-      "/images/gallery/92877792__8.56.17_AM__3_.jpeg",
-      "/images/gallery/96549344_act_18.jpeg",
-      "/images/gallery/35290504_7834747_1.jpeg",
-      "/images/gallery/52707617_-19_07-56-16-564.jpg",
-      "/images/gallery/44425086_-27_07-53-16-370.jpg",
+      "/images/gallery/92877792__8.56.17_AM__3_.webp",
+      "/images/gallery/96549344_act_18.webp",
+      "/images/gallery/35290504_7834747_1.webp",
+      "/images/gallery/52707617_-19_07-56-16-564.webp",
+      "/images/gallery/44425086_-27_07-53-16-370.webp",
     ],
   },
   suggestionsToParents: {
@@ -442,10 +442,10 @@ export const ACADEMICS_CONTENT = {
     ],
     closing: "LET US JOIN HANDS TO MAKE THE CHILD BRIGHT AND BRILLIANT",
     images: [
-      "/images/gallery/67525739_rents_activity6.jpeg",
-      "/images/gallery/12798817_7_at_3.16.02_PM.jpeg",
-      "/images/gallery/42388852_0_at_5.48.04_PM.jpeg",
-      "/images/gallery/38188731__20220424_083334.jpg",
+      "/images/gallery/67525739_rents_activity6.webp",
+      "/images/gallery/12798817_7_at_3.16.02_PM.webp",
+      "/images/gallery/42388852_0_at_5.48.04_PM.webp",
+      "/images/gallery/38188731__20220424_083334.webp",
     ],
   },
 };

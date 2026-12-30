@@ -20,9 +20,12 @@ export function MediaShowcase() {
       <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gold mb-2">
-              Campus Films
-            </p>
+            <div className="flex items-center gap-2.5 mb-2.5">
+              <span className="w-7 h-[2px] bg-gold shrink-0" aria-hidden="true" />
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gold">
+                Campus Films
+              </p>
+            </div>
             <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-navy tracking-tight">
               Life at CBA
             </h2>
@@ -135,12 +138,14 @@ export function MediaShowcase() {
       </div>
 
       <div className="relative w-full overflow-hidden">
-        <div className="animate-marquee gap-4 px-2">
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-20 bg-gradient-to-r from-cream to-transparent z-10" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-20 bg-gradient-to-l from-cream to-transparent z-10" />
+        <div className="animate-marquee gap-4 px-2 py-2">
           {[...marqueeAlbums, ...marqueeAlbums].map((album, idx) => (
             <Link
               key={`${album.id}-${idx}`}
               href="/gallery/photos"
-              className="group w-64 shrink-0 rounded-lg overflow-hidden bg-white border border-sand hover:border-navy/40 transition-colors"
+              className="group card-lift w-64 shrink-0 rounded-lg overflow-hidden bg-white border border-sand hover:border-gold/50"
             >
               <div className="aspect-[4/3] overflow-hidden bg-cream">
                 <img

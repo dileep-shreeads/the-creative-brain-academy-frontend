@@ -9,9 +9,12 @@ export function FacultyMarquee() {
       <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8 mb-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gold mb-2">
-              Teaching Staff · {TEACHERS.length} Educators
-            </p>
+            <div className="flex items-center gap-2.5 mb-2.5">
+              <span className="w-7 h-[2px] bg-gold shrink-0" aria-hidden="true" />
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gold">
+                Teaching Staff · {TEACHERS.length} Educators
+              </p>
+            </div>
             <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-navy tracking-tight">
               Our Faculty
             </h2>
@@ -27,13 +30,15 @@ export function FacultyMarquee() {
       </div>
 
       <div className="relative w-full overflow-hidden">
-        <div className="animate-marquee gap-5 px-2.5">
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-20 bg-gradient-to-r from-white to-transparent z-10" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-20 bg-gradient-to-l from-white to-transparent z-10" />
+        <div className="animate-marquee gap-5 px-2.5 py-2">
           {[...TEACHERS, ...TEACHERS].map((teacher, idx) => (
             <article
               key={`${teacher.name}-${idx}`}
-              className="w-56 sm:w-60 shrink-0 rounded-lg bg-white border border-sand p-5 text-center"
+              className="group card-lift w-56 sm:w-60 shrink-0 rounded-lg bg-white border border-sand hover:border-gold/50 p-5 text-center"
             >
-              <div className="w-24 h-24 mx-auto rounded-full overflow-hidden bg-cream border border-sand mb-3.5 flex items-center justify-center">
+              <div className="w-24 h-24 mx-auto rounded-full overflow-hidden bg-cream border-2 border-sand group-hover:border-gold/50 mb-3.5 flex items-center justify-center transition-colors">
                 <SmartAvatar
                   src={teacher.image}
                   name={teacher.name}

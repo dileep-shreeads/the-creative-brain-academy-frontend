@@ -30,9 +30,12 @@ export function FacilitiesExplorer() {
       <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gold mb-2">
-              Campus
-            </p>
+            <div className="flex items-center gap-2.5 mb-2.5">
+              <span className="w-7 h-[2px] bg-gold shrink-0" aria-hidden="true" />
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gold">
+                Campus
+              </p>
+            </div>
             <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-navy tracking-tight">
               Facilities &amp; Infrastructure
             </h2>
@@ -77,7 +80,7 @@ export function FacilitiesExplorer() {
             <Link
               key={item.slug}
               href={`/facilities/${item.slug}`}
-              className="group rounded-lg overflow-hidden bg-white border border-sand hover:border-navy/40 transition-colors flex flex-col"
+              className="group card-lift rounded-lg overflow-hidden bg-white border border-sand hover:border-gold/50 flex flex-col"
             >
               <div className="aspect-[16/10] overflow-hidden bg-cream">
                 {item.heroImage ? (

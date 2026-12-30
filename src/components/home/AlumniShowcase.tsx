@@ -22,9 +22,12 @@ export function AlumniShowcase() {
       <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gold-light mb-2">
-              Alumni · {ALUMNI.length} Featured Achievers
-            </p>
+            <div className="flex items-center gap-2.5 mb-2.5">
+              <span className="w-7 h-[2px] bg-gold-light shrink-0" aria-hidden="true" />
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gold-light">
+                Alumni · {ALUMNI.length} Featured Achievers
+              </p>
+            </div>
             <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-white tracking-tight">
               Our Alumni
             </h2>
@@ -67,7 +70,7 @@ export function AlumniShowcase() {
           {visibleAlumni.map((member) => (
             <article
               key={`${member.name}-${member.institution}`}
-              className="rounded-lg bg-navy border border-white/12 p-5 flex flex-col justify-between"
+              className="rounded-lg bg-white/[0.06] border border-white/12 hover:border-gold-light/50 hover:bg-white/[0.1] p-5 flex flex-col justify-between transition-all hover:-translate-y-0.5"
             >
               <div>
                 <div className="flex items-start gap-3.5 mb-4">

@@ -17,42 +17,42 @@ const SUB_LINKS = [
 
 const ABOUT_SLIDER_PHOTOS = [
   {
-    src: "/images/gallery/35290504_7834747_1.jpeg",
+    src: "/images/gallery/35290504_7834747_1.webp",
     category: "Activities",
     caption: "Activity Week & Campus Learning",
   },
   {
-    src: "/images/gallery/41159614_at_13.46.08__1_.jpeg",
+    src: "/images/gallery/41159614_at_13.46.08__1_.webp",
     category: "Functions",
     caption: "Annual Function at the Auditorium",
   },
   {
-    src: "/images/gallery/83409696__8.46.41_AM__1_.jpeg",
+    src: "/images/gallery/83409696__8.46.41_AM__1_.webp",
     category: "Infrastructure",
     caption: "3D Theatre & Auditorium Hall",
   },
   {
-    src: "/images/gallery/29019557__at_10.10.56_AM.jpeg",
+    src: "/images/gallery/29019557__at_10.10.56_AM.webp",
     category: "Functions",
     caption: "Cultural Group Dance & Stage Performance",
   },
   {
-    src: "/images/gallery/69086241_12.10.00_PM__1_.jpeg",
+    src: "/images/gallery/69086241_12.10.00_PM__1_.webp",
     category: "Celebrations",
     caption: "Navratri Festival Celebration",
   },
   {
-    src: "/images/gallery/12139479_9_at_8.00.18_AM.jpeg",
+    src: "/images/gallery/12139479_9_at_8.00.18_AM.webp",
     category: "Activities",
     caption: "Student Outing & Movie Day",
   },
   {
-    src: "/images/gallery/43418827_16-0203.jpg",
+    src: "/images/gallery/43418827_16-0203.webp",
     category: "Campus Life",
     caption: "Joyful Moments Across Campus",
   },
   {
-    src: "/images/gallery/84194249_Gujrat_Tour_6.jpeg",
+    src: "/images/gallery/84194249_Gujrat_Tour_6.webp",
     category: "Activities",
     caption: "Educational Tour & Student Exposure",
   },

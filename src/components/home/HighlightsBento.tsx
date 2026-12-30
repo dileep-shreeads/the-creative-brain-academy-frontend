@@ -17,10 +17,10 @@ export function HighlightsBento() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           {/* Clean Editorial Photos */}
           <div className="lg:col-span-6 grid grid-cols-2 gap-3.5">
-            <div className="col-span-2 rounded-lg overflow-hidden border border-sand bg-cream">
+            <div className="col-span-2 card-lift rounded-lg overflow-hidden border border-sand bg-cream">
               <div className="aspect-[16/9] overflow-hidden">
                 <img
-                  src="/images/gallery/70735596_-19_at_07.44.21.jpeg"
+                  src="/images/gallery/70735596_-19_at_07.44.21.webp"
                   alt="Students participating in auditorium activity at CBA"
                   className="w-full h-full object-cover"
                   loading="lazy"
@@ -30,7 +30,7 @@ export function HighlightsBento() {
             <div className="rounded-lg overflow-hidden border border-sand bg-cream">
               <div className="aspect-[4/3] overflow-hidden">
                 <img
-                  src="/images/gallery/92877792__8.56.17_AM__3_.jpeg"
+                  src="/images/gallery/92877792__8.56.17_AM__3_.webp"
                   alt="CBA students during campus celebration"
                   className="w-full h-full object-cover object-top"
                   loading="lazy"
@@ -40,7 +40,7 @@ export function HighlightsBento() {
             <div className="rounded-lg overflow-hidden border border-sand bg-cream">
               <div className="aspect-[4/3] overflow-hidden">
                 <img
-                  src="/images/gallery/84194249_Gujrat_Tour_6.jpeg"
+                  src="/images/gallery/84194249_Gujrat_Tour_6.webp"
                   alt="CBA educational tour in Gujarat"
                   className="w-full h-full object-cover object-top"
                   loading="lazy"
@@ -52,9 +52,12 @@ export function HighlightsBento() {
           {/* Authentic Welcome Copy */}
           <div className="lg:col-span-6 space-y-6">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gold mb-2">
-                Welcome to CBA
-              </p>
+              <div className="flex items-center gap-2.5 mb-2.5">
+                <span className="w-7 h-[2px] bg-gold shrink-0" aria-hidden="true" />
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gold">
+                  Welcome to CBA
+                </p>
+              </div>
               <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-navy leading-[1.16] tracking-tight">
                 Focused on individual learning and all-round development
               </h2>
