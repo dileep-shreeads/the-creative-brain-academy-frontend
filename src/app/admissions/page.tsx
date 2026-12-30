@@ -12,6 +12,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
+import { PdfTrigger } from "@/components/PdfViewerProvider";
 import { SITE_INFO } from "@/data/site";
 
 const initialForm = {
@@ -116,7 +117,7 @@ export default function AdmissionsPage() {
                       href={SITE_INFO.whatsappUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-md bg-gold text-navy-deep px-5 py-2.5 text-sm font-semibold hover:bg-gold-light transition-colors"
+                      className="inline-flex items-center gap-2 rounded-md bg-gold text-white px-5 py-2.5 text-sm font-semibold hover:bg-gold-dark transition-colors"
                     >
                       <MessageCircle className="w-4 h-4" />
                       <span>WhatsApp Office</span>
@@ -477,7 +478,7 @@ export default function AdmissionsPage() {
                     href={SITE_INFO.whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full inline-flex items-center justify-center gap-2 rounded-md bg-gold text-navy-deep hover:bg-gold-light px-4 py-2.5 text-sm font-semibold transition-colors"
+                    className="w-full inline-flex items-center justify-center gap-2 rounded-md bg-gold text-white hover:bg-gold-dark px-4 py-2.5 text-sm font-semibold transition-colors"
                   >
                     <MessageCircle className="w-4 h-4" />
                     <span>Chat on WhatsApp</span>
@@ -491,30 +492,28 @@ export default function AdmissionsPage() {
               </div>
 
               <div className="rounded-lg bg-white border border-sand p-6 divide-y divide-sand">
-                <a
-                  href={SITE_INFO.feeStructurePdf}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between py-3 text-sm font-medium text-navy hover:text-gold transition-colors"
+                <PdfTrigger
+                  title="Fee Structure PDF"
+                  url={SITE_INFO.feeStructurePdf}
+                  className="w-full flex items-center justify-between py-3 text-sm font-medium text-navy hover:text-gold transition-colors text-left"
                 >
                   <span className="inline-flex items-center gap-2">
                     <FileText className="w-4 h-4 text-gold" />
                     <span>Fee Structure PDF</span>
                   </span>
                   <ArrowRight className="w-4 h-4 text-muted" />
-                </a>
-                <a
-                  href={SITE_INFO.academicCalendarPdf}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between py-3 text-sm font-medium text-navy hover:text-gold transition-colors"
+                </PdfTrigger>
+                <PdfTrigger
+                  title="School Calendar"
+                  url={SITE_INFO.academicCalendarPdf}
+                  className="w-full flex items-center justify-between py-3 text-sm font-medium text-navy hover:text-gold transition-colors text-left"
                 >
                   <span className="inline-flex items-center gap-2">
                     <Calendar className="w-4 h-4 text-gold" />
                     <span>School Calendar</span>
                   </span>
                   <ArrowRight className="w-4 h-4 text-muted" />
-                </a>
+                </PdfTrigger>
                 <Link
                   href="/academics/courses"
                   className="flex items-center justify-between py-3 text-sm font-medium text-navy hover:text-gold transition-colors"

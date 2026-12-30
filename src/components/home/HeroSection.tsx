@@ -33,7 +33,7 @@ export function HeroSection() {
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(90deg, rgba(14,31,53,0.96) 0%, rgba(14,31,53,0.88) 44%, rgba(14,31,53,0.56) 72%, rgba(14,31,53,0.34) 100%)",
+              "linear-gradient(90deg, rgba(0,11,74,0.96) 0%, rgba(0,11,74,0.88) 44%, rgba(0,17,110,0.56) 72%, rgba(0,17,110,0.34) 100%)",
           }}
         />
         <div className="absolute inset-0 bg-navy-deep/50 sm:bg-navy-deep/15 lg:bg-transparent" />
@@ -63,7 +63,7 @@ export function HeroSection() {
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 rounded-md bg-gold text-navy-deep px-6 py-3 text-sm font-semibold hover:bg-gold-light transition-colors"
+                className="inline-flex items-center gap-2 rounded-md bg-gold text-white px-6 py-3 text-sm font-semibold hover:bg-gold-dark transition-colors"
               >
                 <span>Enquire Now</span>
                 <ArrowRight className="w-4 h-4" />

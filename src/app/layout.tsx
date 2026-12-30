@@ -6,6 +6,8 @@ import { Footer } from "@/components/Footer";
 import { FloatingActions } from "@/components/FloatingActions";
 import { SchoolChatbot } from "@/components/SchoolChatbot";
 import { VideoPipProvider } from "@/components/VideoPipProvider";
+import { PdfViewerProvider } from "@/components/PdfViewerProvider";
+import { AchievementsProvider } from "@/components/AchievementsProvider";
 import { SITE_INFO } from "@/data/site";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -24,7 +26,7 @@ const fraunces = Fraunces({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#0E1F35",
+  themeColor: "#000B4A",
   width: "device-width",
   initialScale: 1,
 };
@@ -50,18 +52,22 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col bg-ivory text-ink">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-gold focus:text-navy-deep focus:px-5 focus:py-2.5 focus:text-sm focus:font-bold focus:shadow-lg"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-gold focus:text-white focus:px-5 focus:py-2.5 focus:text-sm focus:font-bold focus:shadow-lg"
         >
           Skip to main content
         </a>
         <VideoPipProvider>
-          <Navbar />
-          <main id="main-content" className="flex-1 w-full">
-            {children}
-          </main>
-          <Footer />
-          <SchoolChatbot />
-          <FloatingActions />
+          <PdfViewerProvider>
+            <AchievementsProvider>
+              <Navbar />
+              <main id="main-content" className="flex-1 w-full">
+                {children}
+              </main>
+              <Footer />
+              <SchoolChatbot />
+              <FloatingActions />
+            </AchievementsProvider>
+          </PdfViewerProvider>
         </VideoPipProvider>
       </body>
     </html>

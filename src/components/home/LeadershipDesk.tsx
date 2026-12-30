@@ -17,6 +17,7 @@ export function LeadershipDesk() {
       name: LEADERSHIP.coDirector.name,
       role: LEADERSHIP.coDirector.role,
       image: LEADERSHIP.coDirector.image,
+      imageClassName: "w-full h-full object-cover object-[68%_32%]",
       shortQuote: LEADERSHIP.coDirector.shortQuote,
       href: "/about/co-director-message",
       headingLabel: LEADERSHIP.coDirector.label,

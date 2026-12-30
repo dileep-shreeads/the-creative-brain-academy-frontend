@@ -1,3 +1,5 @@
+import { ACHIEVEMENT_CATEGORIES } from "@/data/achievements";
+
 export const SITE_INFO = {
   name: "The Creative Brain Academy",
   shortName: "CBA",
@@ -17,7 +19,7 @@ export const SITE_INFO = {
   facebook: "https://www.facebook.com/shivharicba/",
   instagram: "https://www.instagram.com/cbaschool/",
   youtube: "https://www.youtube.com/@cbaschoolmedia",
-  logo: "/cba-logo.svg",
+  logo: "/cba-logo.png",
   heroVideo: "",
   campusPoster:
     "/images/gallery/25432821_07__1_.jpg",
@@ -95,9 +97,9 @@ export const NAV_ITEMS: NavItem[] = [
         image: "/images/gallery/35290504_7834747_1.jpeg",
       },
       {
-        label: "Academic Achievements",
+        label: "Academic Results",
         href: "/academics/achievements",
-        description: "Board results & milestones",
+        description: "10th, 12th Board & Olympiad Results",
         image: "/images/notices/31086068_d_result_2024-25.jpg",
       },
       {
@@ -155,7 +157,15 @@ export const NAV_ITEMS: NavItem[] = [
       },
     ],
   },
-  { label: "Result", href: "/results" },
+  {
+    label: "Achievements",
+    children: ACHIEVEMENT_CATEGORIES.map((c) => ({
+      label: c.label,
+      href: c.href,
+      description: c.description,
+      image: c.thumbnail,
+    })),
+  },
   { label: "Alumni", href: "/about/alumni" },
   { label: "Disclosure", href: "/mandatory-disclosure" },
   {
@@ -197,7 +207,7 @@ export const LEADERSHIP = {
     name: "Mr. Abhidev Sharma",
     role: "Co-Director",
     label: "From the Core of Co-Director Sir",
-    image: "",
+    image: "/images/leadership/co-director.jpg",
     shortQuote:
       "At The Creative Brain Academy, we believe that education is much more than acquiring knowledge or achieving academic success. It is a continuous journey of discovering potential, nurturing individuality, developing character and empowering young minds to become confident, capable and responsible individuals.",
     closingLine:

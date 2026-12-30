@@ -28,8 +28,8 @@ const ABOUT_SLIDER_PHOTOS = [
   },
   {
     src: "/images/gallery/83409696__8.46.41_AM__1_.jpeg",
-    category: "Celebrations",
-    caption: "CBA Foundation Day Celebration",
+    category: "Infrastructure",
+    caption: "3D Theatre & Auditorium Hall",
   },
   {
     src: "/images/gallery/29019557__at_10.10.56_AM.jpeg",
@@ -43,8 +43,8 @@ const ABOUT_SLIDER_PHOTOS = [
   },
   {
     src: "/images/gallery/12139479_9_at_8.00.18_AM.jpeg",
-    category: "Infrastructure",
-    caption: "3D Theatre & Auditorium Screening",
+    category: "Activities",
+    caption: "Student Outing & Movie Day",
   },
   {
     src: "/images/gallery/43418827_16-0203.jpg",

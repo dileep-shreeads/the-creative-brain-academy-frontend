@@ -227,7 +227,7 @@ export function EnquirySection() {
                 href={SITE_INFO.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 rounded-md bg-gold text-navy-deep hover:bg-gold-light py-2.5 text-xs font-semibold transition-colors"
+                className="inline-flex items-center justify-center gap-1.5 rounded-md bg-gold text-white hover:bg-gold-dark py-2.5 text-xs font-semibold transition-colors"
               >
                 <MessageCircle className="w-3.5 h-3.5" />
                 <span>WhatsApp</span>

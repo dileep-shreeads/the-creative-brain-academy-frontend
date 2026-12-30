@@ -87,7 +87,7 @@ export default function CurriculumPage() {
             <div className="pt-3 flex flex-wrap gap-3">
               <Link
                 href="/admissions"
-                className="inline-flex items-center gap-2 rounded-md bg-gold text-navy-deep px-6 py-2.5 text-sm font-semibold hover:bg-gold-light transition-colors"
+                className="inline-flex items-center gap-2 rounded-md bg-gold text-white px-6 py-2.5 text-sm font-semibold hover:bg-gold-dark transition-colors"
               >
                 <span>Admissions Open</span>
                 <ArrowRight className="w-4 h-4" />

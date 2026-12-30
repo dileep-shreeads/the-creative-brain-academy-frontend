@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useMemo } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -11,11 +11,77 @@ import {
   Mail,
   ArrowUpRight,
   MessageCircle,
+  School,
+  UserRound,
+  UserCheck,
+  GraduationCap,
+  Layers,
+  BookOpen,
+  Trophy,
+  ClipboardCheck,
+  CalendarDays,
+  Building2,
+  Dumbbell,
+  FlaskConical,
+  Clapperboard,
+  Palette,
+  ShieldCheck,
+  Medal,
+  Award,
+  Images,
+  Video,
+  type LucideIcon,
 } from "lucide-react";
-import { NAV_ITEMS, SITE_INFO } from "@/data/site";
+import { NAV_ITEMS, SITE_INFO, type NavItem } from "@/data/site";
+import { useAchievements } from "@/components/AchievementsProvider";
+
+const SUBMENU_ICONS: Record<string, LucideIcon> = {
+  "/about": School,
+  "/about/director-message": UserRound,
+  "/about/co-director-message": UserCheck,
+  "/about/principal-message": GraduationCap,
+  "/academics/courses": Layers,
+  "/academics/curriculum": BookOpen,
+  "/academics/achievements": Trophy,
+  "/academics/assessment-examination": ClipboardCheck,
+  "/academics/calendar": CalendarDays,
+  "/facilities/infrastructure": Building2,
+  "/facilities/sports": Dumbbell,
+  "/facilities/well-equipped-labs": FlaskConical,
+  "/facilities/auditorium": Clapperboard,
+  "/facilities/creative-corner": Palette,
+  "/facilities/others": ShieldCheck,
+  "/achievements/academic": Medal,
+  "/achievements/sports": Trophy,
+  "/achievements/others": Award,
+  "/gallery/photos": Images,
+  "/gallery/videos": Video,
+};
+
+function getSubmenuIcon(href: string): LucideIcon {
+  return SUBMENU_ICONS[href] ?? Award;
+}
 
 export function Navbar() {
   const pathname = usePathname();
+  const { categories: achievementCategories } = useAchievements();
+  const resolvedNavItems = useMemo<NavItem[]>(
+    () =>
+      NAV_ITEMS.map((item) =>
+        item.label === "Achievements"
+          ? {
+              ...item,
+              children: achievementCategories.map((c) => ({
+                label: c.label,
+                href: c.href,
+                description: c.description,
+                image: c.thumbnail,
+              })),
+            }
+          : item
+      ),
+    [achievementCategories]
+  );
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
@@ -185,15 +251,15 @@ export function Navbar() {
           <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8 h-[72px] sm:h-[76px] flex items-center justify-between gap-4">
             {/* School Crest & Name */}
             <Link href="/" className="flex items-center gap-3 shrink-0 min-w-0">
-              <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-md border border-sand bg-cream p-1 flex items-center justify-center shrink-0">
+              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-md border border-sand/80 bg-white p-0.5 flex items-center justify-center shrink-0">
                 <img
                   src={SITE_INFO.logo}
-                  alt={`${SITE_INFO.name} crest`}
+                  alt={`${SITE_INFO.name} logo`}
                   className="w-full h-full object-contain"
                 />
               </div>
               <div className="leading-tight min-w-0">
-                <span className="block font-serif text-[14.5px] sm:text-[16.5px] xl:text-[17.5px] font-semibold text-navy tracking-tight whitespace-nowrap truncate">
+                <span className="block font-serif text-[14px] sm:text-[16px] xl:text-[16px] 2xl:text-[17.5px] font-semibold text-navy tracking-tight whitespace-nowrap truncate">
                   {SITE_INFO.name}{" "}
                   <span className="font-sans text-[11px] sm:text-xs font-semibold text-gold">
                     (CBSE)
@@ -210,14 +276,14 @@ export function Navbar() {
               className="hidden xl:flex items-center gap-0.5 shrink-0"
               aria-label="Main navigation"
             >
-              {NAV_ITEMS.map((item) => {
+              {resolvedNavItems.map((item) => {
                 const active = isActive(item.href, item.children);
                 if (!item.children) {
                   return (
                     <Link
                       key={item.label}
                       href={item.href || "/"}
-                      className={`px-2 2xl:px-2.5 py-2 text-[13px] 2xl:text-[13.5px] font-medium whitespace-nowrap border-b-2 transition-colors ${
+                      className={`px-1.5 2xl:px-2.5 py-2 text-[12.5px] 2xl:text-[13.5px] font-medium whitespace-nowrap border-b-2 transition-colors ${
                         active
                           ? "text-navy border-gold font-semibold"
                           : "text-ink/85 border-transparent hover:text-navy hover:border-sand"
@@ -230,6 +296,7 @@ export function Navbar() {
 
                 const isOpen = openDropdown === item.label;
                 const isFacilities = item.label === "Facilities";
+                const isAchievements = item.label === "Achievements";
                 const alignRight = item.label === "Gallery";
 
                 return (
@@ -242,7 +309,7 @@ export function Navbar() {
                     <button
                       type="button"
                       onClick={() => toggleMenuOnClick(item.label)}
-                      className={`inline-flex items-center gap-1 px-2 2xl:px-2.5 py-2 text-[13px] 2xl:text-[13.5px] font-medium whitespace-nowrap border-b-2 transition-colors ${
+                      className={`inline-flex items-center gap-1 px-1.5 2xl:px-2.5 py-2 text-[12.5px] 2xl:text-[13.5px] font-medium whitespace-nowrap border-b-2 transition-colors ${
                         active || isOpen
                           ? "text-navy border-gold font-semibold"
                           : "text-ink/85 border-transparent hover:text-navy hover:border-sand"
@@ -284,29 +351,40 @@ export function Navbar() {
                               </Link>
                             </div>
                           )}
+                          {isAchievements && (
+                            <div className="px-3 py-2 mb-1 border-b border-sand/80 flex items-center justify-between">
+                              <span className="text-xs font-semibold text-muted">
+                                School Honours
+                              </span>
+                              <Link
+                                href="/achievements"
+                                onClick={() => setOpenDropdown(null)}
+                                className="inline-flex items-center gap-1 text-xs font-semibold text-navy hover:text-gold transition-colors"
+                              >
+                                Add / Manage <ArrowUpRight className="w-3.5 h-3.5" />
+                              </Link>
+                            </div>
+                          )}
                           <div
                             className={
                               isFacilities ? "grid grid-cols-2 gap-0.5" : "flex flex-col"
                             }
                           >
-                            {item.children.map((sub) =>
-                              sub.external ? (
+                            {item.children.map((sub) => {
+                              const Icon = getSubmenuIcon(sub.href);
+                              const activeSub = pathname === sub.href;
+                              return sub.external ? (
                                 <a
                                   key={sub.label}
                                   href={sub.href}
                                   target="_blank"
                                   rel="noopener noreferrer"
                                   role="menuitem"
-                                  className="flex items-center gap-3 rounded-md px-2.5 py-2 hover:bg-cream transition-colors"
+                                  className="group/item flex items-center gap-3 rounded-md px-2.5 py-2.5 hover:bg-cream transition-colors"
                                 >
-                                  {sub.image && (
-                                    <img
-                                      src={sub.image}
-                                      alt={sub.label}
-                                      className="w-11 h-11 rounded-md object-cover object-top border border-sand bg-cream shrink-0"
-                                      loading="lazy"
-                                    />
-                                  )}
+                                  <span className="w-9 h-9 rounded-md bg-cream border border-sand text-navy group-hover/item:bg-gold-pale group-hover/item:border-gold/30 group-hover/item:text-gold flex items-center justify-center shrink-0 transition-colors">
+                                    <Icon className="w-[18px] h-[18px]" strokeWidth={1.75} />
+                                  </span>
                                   <span className="min-w-0 flex flex-col">
                                     <span className="inline-flex items-center gap-1 text-[13.5px] font-medium text-navy">
                                       {sub.label}
@@ -325,20 +403,21 @@ export function Navbar() {
                                   href={sub.href}
                                   role="menuitem"
                                   onClick={() => setOpenDropdown(null)}
-                                  className={`flex items-center gap-3 rounded-md px-2.5 py-2 transition-colors ${
-                                    pathname === sub.href
+                                  className={`group/item flex items-center gap-3 rounded-md px-2.5 py-2.5 transition-colors ${
+                                    activeSub
                                       ? "bg-cream text-navy"
                                       : "hover:bg-cream"
                                   }`}
                                 >
-                                  {sub.image && (
-                                    <img
-                                      src={sub.image}
-                                      alt={sub.label}
-                                      className="w-11 h-11 rounded-md object-cover object-top border border-sand bg-cream shrink-0"
-                                      loading="lazy"
-                                    />
-                                  )}
+                                  <span
+                                    className={`w-9 h-9 rounded-md border flex items-center justify-center shrink-0 transition-colors ${
+                                      activeSub
+                                        ? "bg-gold-pale border-gold/35 text-gold"
+                                        : "bg-cream border-sand text-navy group-hover/item:bg-gold-pale group-hover/item:border-gold/30 group-hover/item:text-gold"
+                                    }`}
+                                  >
+                                    <Icon className="w-[18px] h-[18px]" strokeWidth={1.75} />
+                                  </span>
                                   <span className="min-w-0 flex flex-col">
                                     <span className="text-[13.5px] font-medium text-navy leading-snug">
                                       {sub.label}
@@ -350,8 +429,8 @@ export function Navbar() {
                                     )}
                                   </span>
                                 </Link>
-                              )
-                            )}
+                              );
+                            })}
                           </div>
                         </div>
                       </div>
@@ -459,7 +538,7 @@ export function Navbar() {
                 onClick={() => setMobileOpen(false)}
                 className="flex items-center gap-2.5 min-w-0"
               >
-                <div className="w-9 h-9 rounded-md border border-sand bg-cream p-1 shrink-0">
+                <div className="w-10 h-10 rounded-md border border-sand/80 bg-white p-0.5 shrink-0 flex items-center justify-center">
                   <img
                     src={SITE_INFO.logo}
                     alt={SITE_INFO.name}
@@ -489,7 +568,7 @@ export function Navbar() {
             </div>
 
             <div className="flex-1 overflow-y-auto px-4 py-4 divide-y divide-sand/70 slim-scrollbar">
-              {NAV_ITEMS.map((item) => {
+              {resolvedNavItems.map((item) => {
                 if (!item.children) {
                   return (
                     <Link
@@ -531,8 +610,19 @@ export function Navbar() {
                             View all facilities →
                           </Link>
                         )}
-                        {item.children.map((sub) =>
-                          sub.external ? (
+                        {item.label === "Achievements" && (
+                          <Link
+                            href="/achievements"
+                            onClick={() => setMobileOpen(false)}
+                            className="block py-2 px-2 text-xs font-semibold text-gold"
+                          >
+                            Manage / Add category →
+                          </Link>
+                        )}
+                        {item.children.map((sub) => {
+                          const Icon = getSubmenuIcon(sub.href);
+                          const activeSub = pathname === sub.href;
+                          return sub.external ? (
                             <a
                               key={sub.label}
                               href={sub.href}
@@ -540,7 +630,12 @@ export function Navbar() {
                               rel="noopener noreferrer"
                               className="flex items-center justify-between py-2 px-2 text-sm text-ink hover:text-navy"
                             >
-                              <span>{sub.label}</span>
+                              <span className="flex items-center gap-2.5">
+                                <span className="w-7 h-7 rounded-md bg-cream border border-sand text-navy flex items-center justify-center shrink-0">
+                                  <Icon className="w-4 h-4" strokeWidth={1.75} />
+                                </span>
+                                <span>{sub.label}</span>
+                              </span>
                               <ArrowUpRight className="w-3.5 h-3.5 text-muted" />
                             </a>
                           ) : (
@@ -549,23 +644,24 @@ export function Navbar() {
                               href={sub.href}
                               onClick={() => setMobileOpen(false)}
                               className={`flex items-center gap-2.5 py-2 px-2 rounded-md text-sm transition-colors ${
-                                pathname === sub.href
+                                activeSub
                                   ? "bg-cream text-navy font-semibold"
                                   : "text-muted hover:text-navy"
                               }`}
                             >
-                              {sub.image && (
-                                <img
-                                  src={sub.image}
-                                  alt={sub.label}
-                                  className="w-8 h-8 rounded object-cover object-top border border-sand bg-cream shrink-0"
-                                  loading="lazy"
-                                />
-                              )}
+                              <span
+                                className={`w-7 h-7 rounded-md border flex items-center justify-center shrink-0 ${
+                                  activeSub
+                                    ? "bg-gold-pale border-gold/35 text-gold"
+                                    : "bg-cream border-sand text-navy"
+                                }`}
+                              >
+                                <Icon className="w-4 h-4" strokeWidth={1.75} />
+                              </span>
                               <span>{sub.label}</span>
                             </Link>
-                          )
-                        )}
+                          );
+                        })}
                       </div>
                     )}
                   </div>
@@ -603,7 +699,7 @@ export function Navbar() {
                   href={SITE_INFO.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-1.5 rounded-md bg-gold text-navy-deep hover:bg-gold-light px-3 py-2 text-xs font-semibold transition-colors"
+                  className="flex items-center justify-center gap-1.5 rounded-md bg-gold text-white hover:bg-gold-dark px-3 py-2 text-xs font-semibold transition-colors"
                 >
                   <MessageCircle className="w-3.5 h-3.5" />
                   <span>WhatsApp</span>

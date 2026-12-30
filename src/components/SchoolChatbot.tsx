@@ -12,6 +12,7 @@ import {
   MessageCircle,
 } from "lucide-react";
 import { SITE_INFO, LEADERSHIP, ACADEMICS_CONTENT } from "@/data/site";
+import { usePdfViewer } from "@/components/PdfViewerProvider";
 import { FACILITIES } from "@/data/facilities";
 import { TEACHERS, EVENTS_AND_NEWS } from "@/data/liveContent";
 import { ALUMNI } from "@/data/alumni";
@@ -86,10 +87,10 @@ function getBotReply(rawQuery: string): Omit<ChatMessage, "id" | "sender"> {
   // Fees
   if (/(fee|fees|tuition|cost|price|charge|payment|installment)/.test(q)) {
     return {
-      text: `You can view and download the official updated Fee Structure PDF published under CBSE Mandatory Disclosure on our Fee Structure page.`,
+      text: `You can view the official updated Fee Structure PDF published under CBSE Mandatory Disclosure in the same window or on our Fee Structure page.`,
       actions: [
         { label: "Fee Structure Page", href: "/academics/fee-structure" },
-        { label: "Download Fee PDF", href: SITE_INFO.feeStructurePdf, external: true },
+        { label: "View Fee PDF", href: SITE_INFO.feeStructurePdf, external: true },
       ],
     };
   }
@@ -97,10 +98,10 @@ function getBotReply(rawQuery: string): Omit<ChatMessage, "id" | "sender"> {
   // Calendar / Holidays / Exams
   if (/(calendar|holiday|schedule|session|exam|vacation|date\s*sheet)/.test(q)) {
     return {
-      text: `The official Academic Calendar for session 2025–26 is available for download as a PDF, including holidays and major academic dates.`,
+      text: `The official Academic Calendar for session 2025–26 is available to view directly in this window, including holidays and major academic dates.`,
       actions: [
         { label: "School Calendar Page", href: "/academics/calendar" },
-        { label: "Download Calendar PDF", href: SITE_INFO.academicCalendarPdf, external: true },
+        { label: "View Calendar PDF", href: SITE_INFO.academicCalendarPdf, external: true },
       ],
     };
   }
@@ -149,9 +150,9 @@ function getBotReply(rawQuery: string): Omit<ChatMessage, "id" | "sender"> {
   }
 
   // Co-Director
-  if (/(co-?director)/.test(q)) {
+  if (/(co-?director|abhidev)/.test(q)) {
     return {
-      text: `Read the message from the core of Co-Director Sir on nurturing individuality, values, holistic growth, and CBA's CBSE Senior Secondary affiliation for 2026–27.`,
+      text: `Our Co-Director is ${LEADERSHIP.coDirector.name}. Read the message from the core of Co-Director Sir on nurturing individuality, values, holistic growth, and CBA's CBSE Senior Secondary affiliation for 2026–27.`,
       actions: [{ label: "From the Core of Co-Director Sir", href: "/about/co-director-message" }],
     };
   }
@@ -289,6 +290,7 @@ function getBotReply(rawQuery: string): Omit<ChatMessage, "id" | "sender"> {
 }
 
 export function SchoolChatbot() {
+  const { openPdf } = usePdfViewer();
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState<ChatMessage[]>([WELCOME_MESSAGE]);
@@ -430,7 +432,17 @@ export function SchoolChatbot() {
                 {msg.actions && msg.actions.length > 0 && (
                   <div className="mt-2 flex flex-wrap gap-1.5 max-w-[92%]">
                     {msg.actions.map((action) =>
-                      action.external ? (
+                      /\.pdf(\?|$)/i.test(action.href) ? (
+                        <button
+                          key={action.label}
+                          type="button"
+                          onClick={() => openPdf(action.label, action.href)}
+                          className="inline-flex items-center gap-1 rounded-md border border-sand bg-white hover:border-navy hover:text-navy px-2.5 py-1 text-xs font-medium text-navy transition-colors"
+                        >
+                          <span>{action.label}</span>
+                          <ArrowRight className="w-3 h-3 text-muted" />
+                        </button>
+                      ) : action.external ? (
                         <a
                           key={action.label}
                           href={action.href}

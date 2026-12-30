@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FileText, Download, ArrowRight } from "lucide-react";
+import { FileText, Eye, ArrowRight } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
+import { PdfTrigger } from "@/components/PdfViewerProvider";
 import { SITE_INFO } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -14,7 +15,7 @@ export default function FeeStructurePage() {
       <PageHero
         eyebrow="Academics"
         title="Fee Structure"
-        description="View or download the official fee structure PDF documents for The Creative Brain Academy."
+        description="View the official fee structure PDF documents for The Creative Brain Academy."
         breadcrumbs={[{ label: "Academic" }, { label: "Fee Structure" }]}
       />
 
@@ -35,15 +36,14 @@ export default function FeeStructurePage() {
                 </p>
               </div>
             </div>
-            <a
-              href={SITE_INFO.feeStructurePdf}
-              target="_blank"
-              rel="noopener noreferrer"
+            <PdfTrigger
+              title="Updated Fee Structure PDF"
+              url={SITE_INFO.feeStructurePdf}
               className="inline-flex items-center justify-center gap-2 rounded-md bg-navy text-white hover:bg-navy-soft px-5 py-2.5 text-sm font-semibold transition-colors shrink-0"
             >
-              <Download className="w-4 h-4" />
-              <span>Download PDF</span>
-            </a>
+              <Eye className="w-4 h-4" />
+              <span>View PDF</span>
+            </PdfTrigger>
           </div>
 
           <div className="rounded-lg bg-white border border-sand p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
@@ -58,14 +58,14 @@ export default function FeeStructurePage() {
                 </p>
               </div>
             </div>
-            <a
-              href={SITE_INFO.legacyFeeStructurePdf}
-              target="_blank"
-              rel="noopener noreferrer"
+            <PdfTrigger
+              title="Website Reference Fee Structure"
+              url={SITE_INFO.legacyFeeStructurePdf}
               className="inline-flex items-center justify-center gap-2 rounded-md border border-sand bg-cream hover:border-navy text-navy px-5 py-2.5 text-sm font-medium transition-colors shrink-0"
             >
-              <span>Open PDF</span>
-            </a>
+              <Eye className="w-4 h-4" />
+              <span>View PDF</span>
+            </PdfTrigger>
           </div>
 
           <div className="rounded-lg bg-cream border border-sand p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">

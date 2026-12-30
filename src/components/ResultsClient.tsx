@@ -138,7 +138,7 @@ export function ResultsClient() {
             onClick={() => setSelectedYear("all")}
             className={`px-3 py-1 rounded-md text-xs font-medium transition-colors ${
               selectedYear === "all"
-                ? "bg-gold text-navy-deep font-semibold"
+                ? "bg-gold text-white font-semibold"
                 : "border border-sand text-navy hover:border-navy/40"
             }`}
           >
@@ -151,7 +151,7 @@ export function ResultsClient() {
               onClick={() => setSelectedYear(yr)}
               className={`px-3 py-1 rounded-md text-xs font-medium transition-colors ${
                 selectedYear === yr
-                  ? "bg-gold text-navy-deep font-semibold"
+                  ? "bg-gold text-white font-semibold"
                   : "border border-sand text-navy hover:border-navy/40"
               }`}
             >

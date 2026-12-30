@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { MapPin, Phone, Mail, ArrowUpRight, MessageCircle } from "lucide-react";
 import { SITE_INFO } from "@/data/site";
+import { PdfTrigger } from "@/components/PdfViewerProvider";
 
 function FacebookIcon({ className }: { className?: string }) {
   return (
@@ -54,7 +55,7 @@ export function Footer() {
           <div className="flex flex-wrap gap-3 shrink-0">
             <Link
               href="/admissions"
-              className="inline-flex items-center gap-2 rounded-md bg-gold text-navy-deep px-6 py-3 text-sm font-semibold hover:bg-gold-light transition-colors"
+              className="inline-flex items-center gap-2 rounded-md bg-gold text-white px-6 py-3 text-sm font-semibold hover:bg-gold-dark transition-colors"
             >
               <span>Register Now</span>
               <ArrowUpRight className="w-4 h-4" />
@@ -153,7 +154,7 @@ export function Footer() {
             <ul className="space-y-2.5 text-sm text-white/70">
               <li><Link href="/academics/courses" className="hover:text-white transition-colors">Academic Programmes</Link></li>
               <li><Link href="/academics/curriculum" className="hover:text-white transition-colors">Our Curriculum</Link></li>
-              <li><Link href="/academics/achievements" className="hover:text-white transition-colors">Academic Achievements</Link></li>
+              <li><Link href="/academics/achievements" className="hover:text-white transition-colors">Academic Results</Link></li>
               <li><Link href="/academics/assessment-examination" className="hover:text-white transition-colors">Assessment &amp; Examination</Link></li>
               <li><Link href="/academics/calendar" className="hover:text-white transition-colors">Academic Calendar</Link></li>
               <li><Link href="/about/faculty" className="hover:text-white transition-colors">Faculty</Link></li>
@@ -164,14 +165,13 @@ export function Footer() {
               <li><Link href="/mandatory-disclosure" className="hover:text-white transition-colors">Mandatory Disclosure</Link></li>
               <li><Link href="/gallery/photos" className="hover:text-white transition-colors">Photo Gallery</Link></li>
               <li>
-                <a
-                  href={SITE_INFO.feeStructurePdf}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <PdfTrigger
+                  title="Fee Structure PDF"
+                  url={SITE_INFO.feeStructurePdf}
                   className="inline-flex items-center gap-1 hover:text-white transition-colors"
                 >
-                  Fee Structure PDF <ArrowUpRight className="w-3.5 h-3.5" />
-                </a>
+                  Fee Structure PDF
+                </PdfTrigger>
               </li>
             </ul>
           </div>

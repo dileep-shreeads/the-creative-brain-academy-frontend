@@ -31,6 +31,7 @@ export default function CoDirectorMessagePage() {
                   <SmartAvatar
                     src={image || undefined}
                     name={name}
+                    className="w-full h-full object-cover object-[68%_28%]"
                     fallbackClassName="w-full h-full text-6xl font-serif font-semibold"
                   />
                 </div>

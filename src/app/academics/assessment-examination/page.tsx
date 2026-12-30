@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Calendar, FileCheck2 } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
+import { PdfTrigger } from "@/components/PdfViewerProvider";
 import { SITE_INFO } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -73,19 +74,18 @@ export default function AssessmentExaminationPage() {
                   Academic Calendar &amp; Board Results
                 </h3>
                 <p className="text-sm text-muted mt-1">
-                  Download the annual session calendar or review 10th &amp; 12th Board results.
+                  View the annual session calendar or review 10th &amp; 12th Board results.
                 </p>
               </div>
             </div>
             <div className="flex flex-wrap gap-3 shrink-0">
-              <a
-                href={SITE_INFO.academicCalendarPdf}
-                target="_blank"
-                rel="noopener noreferrer"
+              <PdfTrigger
+                title="Academic Calendar"
+                url={SITE_INFO.academicCalendarPdf}
                 className="inline-flex items-center gap-1.5 rounded-md border border-sand bg-cream hover:border-navy text-navy px-4 py-2.5 text-sm font-medium transition-colors"
               >
                 <span>Calendar PDF</span>
-              </a>
+              </PdfTrigger>
               <Link
                 href="/results"
                 className="inline-flex items-center gap-1.5 rounded-md bg-navy text-white hover:bg-navy-soft px-5 py-2.5 text-sm font-semibold transition-colors"

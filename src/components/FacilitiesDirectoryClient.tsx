@@ -56,12 +56,21 @@ export function FacilitiesDirectoryClient() {
             className="group rounded-lg overflow-hidden bg-white border border-sand hover:border-navy/40 transition-colors flex flex-col"
           >
             <div className="aspect-[16/10] overflow-hidden bg-cream">
-              <img
-                src={item.heroImage}
-                alt={item.title}
-                className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
-                loading="lazy"
-              />
+              {item.heroImage ? (
+                <img
+                  src={item.heroImage}
+                  alt={item.title}
+                  className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                  loading="lazy"
+                />
+              ) : (
+                <div className="w-full h-full flex flex-col items-center justify-center px-6 text-center bg-gradient-to-b from-cream to-white border-b border-sand">
+                  <p className="font-serif text-lg font-semibold text-navy">
+                    {item.shortTitle}
+                  </p>
+                  <p className="text-xs text-muted mt-1">Photos updating soon</p>
+                </div>
+              )}
             </div>
             <div className="p-5 flex-1 flex flex-col justify-between">
               <div>

@@ -83,13 +83,8 @@ export const FACILITIES: FacilityItem[] = [
       },
     ],
     highlights: ["Physics Lab", "Chemistry Lab", "Biology Lab", "Computer Lab", "Smart Boards & Safety"],
-    heroImage: "/images/gallery/52707617_-19_07-56-16-564.jpg",
-    images: [
-      "/images/gallery/52707617_-19_07-56-16-564.jpg",
-      "/images/gallery/42388852_0_at_5.48.04_PM.jpeg",
-      "/images/gallery/92877792__8.56.17_AM__3_.jpeg",
-      "/images/gallery/15186748_2_at_9.20.52_AM.jpeg",
-    ],
+    heroImage: "",
+    images: [],
   },
   {
     slug: "sports",
@@ -133,51 +128,24 @@ export const FACILITIES: FacilityItem[] = [
     ],
     sections: [
       {
-        heading: "Kids Classroom",
-        body: "Thoughtfully designed learning spaces for young learners to explore joyfully.",
+        heading: "Modern Classrooms & Learning Spaces",
+        body: "Our thoughtfully designed learning environment combines colourful kids' classrooms, technology-enabled smart classrooms and spacious, well-ventilated study spaces to ensure comfort, engagement and effective learning. Equipped with modern teaching aids and student-friendly facilities, our classrooms encourage interactive, activity-based and concept-oriented education. Complementing the academic spaces is our expansive playgrounds, offering excellent opportunities for sports, physical fitness and extracurricular activities.",
         bullets: [
-          "Decorative Classroom for kids",
-          "Smart Boards",
-          "Interactive Content",
-          "DLP HD Projectors",
-          "Fun-way Learning Method",
+          "Colourful & Activity-Based Kids' Classrooms",
+          "Smart Boards, HD Projectors & Digital Learning Tools",
+          "Audio-Visual Systems & Interactive Content",
+          "Spacious, Well-Lit & Ventilated Classrooms",
+          "Student-Friendly Furniture & Positive Learning Environment",
+          "Expansive Sports & Playground Facilities",
         ],
-      },
-      {
-        heading: "Smart Classroom",
-        body: "Technology-enabled classrooms supporting audio-visual and adaptive instruction.",
-        bullets: [
-          "Digital Sound Systems",
-          "Audio-Visual Tools",
-          "Adaptive & Computing Learning",
-          "Student Friendly Furniture",
-          "Positive Study Environment",
-        ],
-      },
-      {
-        heading: "Classrooms",
-        body: "Bright, well-ventilated spaces crafted around student comfort and focus.",
-        bullets: [
-          "Well-lit and Spacious Classrooms",
-          "Good Channel System of Air Flow",
-          "With Proper Windows & Curtains",
-          "Cupboard",
-          "Student Centric Classrooms",
-        ],
-      },
-      {
-        heading: "Playgrounds & Sports Facilities",
-        body: "The campus offers Multiple Outdoor & Indoor Games Facilities including Horse Riding, Swimming Pool, Lawn Tennis, Basket Ball, Cricket, Table Tennis, Volley Ball, Soft Ball, Skating, Yoga, Carrom, Chess, Billiards, and Dart game. Emphasis on regular exercise and physical fitness is built into the programme and all games are supervised by trained coaches. P.T. or yoga under qualified instructors is compulsory in the early morning.",
       },
     ],
     heroImage: "/images/gallery/25432821_07__1_.jpg",
     images: [
       "/images/gallery/25432821_07__1_.jpg",
-      "/images/notices/55220508__at_10.07.22_AM.jpeg",
-      "/images/gallery/66360190_-20230712-WA0002.jpg",
-      "/images/gallery/15977727_10.53.06_AM__1_.jpeg",
-      "/images/gallery/99231511_11.31.27_PM__5_.jpeg",
+      "/images/gallery/83409696__8.46.41_AM__1_.jpeg",
       "/images/gallery/43418827_16-0203.jpg",
+      "/images/gallery/70735596_-19_at_07.44.21.jpeg",
     ],
   },
   {
@@ -196,12 +164,10 @@ export const FACILITIES: FacilityItem[] = [
       "Spot lights, LED Par Lights & Moving heads",
       "JBL & Yamaha Digital Sound Technology",
     ],
-    heroImage: "/images/gallery/41159614_at_13.46.08__1_.jpeg",
+    heroImage: "/images/gallery/83409696__8.46.41_AM__1_.jpeg",
     images: [
-      "/images/gallery/41159614_at_13.46.08__1_.jpeg",
-      "/images/gallery/72039011_-20250214-WA0007.jpg",
-      "/images/gallery/12139479_9_at_8.00.18_AM.jpeg",
-      "/images/gallery/29019557__at_10.10.56_AM.jpeg",
+      "/images/gallery/83409696__8.46.41_AM__1_.jpeg",
+      "/images/gallery/70735596_-19_at_07.44.21.jpeg",
     ],
   },
   {
@@ -222,12 +188,8 @@ export const FACILITIES: FacilityItem[] = [
       "A library explains democracy in its truest sense where children, irrespective of their constraints and backgrounds are able to free dive into the depths of knowledge.",
       "A library also has a disciplinary function. It helps in developing a sense of discipline among the students as they are required to sit in quietude while carrying out their study or research.",
     ],
-    heroImage: "/images/gallery/71289800_-17_09-55-31-181.jpg",
-    images: [
-      "/images/gallery/71289800_-17_09-55-31-181.jpg",
-      "/images/gallery/42388852_0_at_5.48.04_PM.jpeg",
-      "/images/gallery/96549344_act_18.jpeg",
-    ],
+    heroImage: "",
+    images: [],
   },
   {
     slug: "computer-lab",
@@ -245,11 +207,8 @@ export const FACILITIES: FacilityItem[] = [
       "Software available: Paintbrush, Microsoft Word, Power Point, Microsoft Excel, Visual Basic, C++, Java, My SQL, MS-Access.",
       "CDs on different subjects are used to make the learning process more effective and enjoyable.",
     ],
-    heroImage: "/images/gallery/35290504_7834747_1.jpeg",
-    images: [
-      "/images/gallery/35290504_7834747_1.jpeg",
-      "/images/gallery/52707617_-19_07-56-16-564.jpg",
-    ],
+    heroImage: "",
+    images: [],
   },
   {
     slug: "creative-corner",
@@ -358,7 +317,7 @@ export const FACILITIES: FacilityItem[] = [
       "Networked academic & administrative blocks",
     ],
     heroImage: "/images/gallery/25432821_07__1_.jpg",
-    images: ["/images/gallery/25432821_07__1_.jpg", "/images/notices/55220508__at_10.07.22_AM.jpeg"],
+    images: ["/images/gallery/25432821_07__1_.jpg"],
   },
   {
     slug: "cctv-surveillance",
@@ -395,7 +354,7 @@ export const FACILITIES: FacilityItem[] = [
       "24x7 Accidental Insurance",
     ],
     heroImage: "/images/gallery/76688338__at_12.34.31_PM.jpeg",
-    images: ["/images/gallery/76688338__at_12.34.31_PM.jpeg", "/images/notices/55220508__at_10.07.22_AM.jpeg"],
+    images: ["/images/gallery/76688338__at_12.34.31_PM.jpeg"],
   },
 ];
 

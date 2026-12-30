@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { Calendar, Download } from "lucide-react";
+import { Calendar, Eye } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
+import { PdfTrigger } from "@/components/PdfViewerProvider";
 import { SITE_INFO } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -27,29 +28,20 @@ export default function SchoolCalendarPage() {
                   Academic Calendar 2025–26
                 </h2>
                 <p className="text-sm text-muted mt-2 max-w-lg leading-relaxed">
-                  View or download the official annual calendar covering examination schedules, holidays, and school events.
+                  View the official annual calendar covering examination schedules, holidays, and school events.
                 </p>
               </div>
             </div>
 
             <div className="flex flex-col gap-2.5 shrink-0">
-              <a
-                href={SITE_INFO.academicCalendarPdf}
-                target="_blank"
-                rel="noopener noreferrer"
+              <PdfTrigger
+                title="Academic Calendar 2025–26"
+                url={SITE_INFO.academicCalendarPdf}
                 className="inline-flex items-center justify-center gap-2 rounded-md bg-navy text-white px-6 py-2.5 text-sm font-semibold hover:bg-navy-soft transition-colors"
               >
-                <Download className="w-4 h-4" />
-                <span>Download PDF</span>
-              </a>
-              <a
-                href={SITE_INFO.feeStructurePdf}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center rounded-md border border-sand bg-white text-navy px-6 py-2.5 text-sm font-medium hover:border-navy/40 transition-colors"
-              >
-                View Fee Structure
-              </a>
+                <Eye className="w-4 h-4" />
+                <span>View PDF</span>
+              </PdfTrigger>
             </div>
           </div>
         </div>

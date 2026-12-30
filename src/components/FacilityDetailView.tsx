@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Check, ArrowLeft, ArrowRight, Phone } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { PhotoGrid } from "@/components/PhotoGrid";
+import { EnquireDropdownButton } from "@/components/EnquireDropdownButton";
 import { FACILITIES, type FacilityItem } from "@/data/facilities";
 import { SITE_INFO } from "@/data/site";
 
@@ -24,16 +25,18 @@ export function FacilityDetailView({ facility }: { facility: FacilityItem }) {
         <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
             <div className="lg:col-span-8 space-y-7">
-              <div className="rounded-lg overflow-hidden bg-cream border border-sand">
-                <div className="aspect-[16/9] w-full overflow-hidden">
-                  <img
-                    src={facility.heroImage}
-                    alt={facility.title}
-                    className="w-full h-full object-cover"
-                    referrerPolicy="no-referrer"
-                  />
+              {facility.heroImage && (
+                <div className="rounded-lg overflow-hidden bg-cream border border-sand">
+                  <div className="aspect-[16/9] w-full overflow-hidden">
+                    <img
+                      src={facility.heroImage}
+                      alt={facility.title}
+                      className="w-full h-full object-cover"
+                      referrerPolicy="no-referrer"
+                    />
+                  </div>
                 </div>
-              </div>
+              )}
 
               {facility.paragraphs.length > 0 && (
                 <div className="space-y-4">
@@ -108,12 +111,7 @@ export function FacilityDetailView({ facility }: { facility: FacilityItem }) {
                 <p className="font-serif text-lg font-semibold">
                   Schedule a Campus Visit
                 </p>
-                <Link
-                  href="/admissions"
-                  className="w-full inline-flex items-center justify-center rounded-md bg-gold text-navy-deep hover:bg-gold-light px-4 py-2.5 text-sm font-semibold transition-colors"
-                >
-                  Register Now
-                </Link>
+                <EnquireDropdownButton />
                 <a
                   href={`tel:+91${SITE_INFO.primaryPhone}`}
                   className="w-full inline-flex items-center justify-center gap-1.5 rounded-md border border-white/25 hover:bg-white/10 px-4 py-2.5 text-sm font-medium transition-colors"
@@ -151,7 +149,7 @@ export function FacilityDetailView({ facility }: { facility: FacilityItem }) {
             </aside>
           </div>
 
-          {facility.images.length > 0 && (
+          {facility.images.length > 0 ? (
             <div className="pt-10 border-t border-sand">
               <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-navy mb-6">
                 {facility.shortTitle} Photos
@@ -164,6 +162,20 @@ export function FacilityDetailView({ facility }: { facility: FacilityItem }) {
                   caption: `${facility.title} — Photo ${i + 1}`,
                 }))}
               />
+            </div>
+          ) : (
+            <div className="pt-10 border-t border-sand">
+              <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-navy mb-4">
+                {facility.shortTitle} Photos
+              </h2>
+              <div className="rounded-lg bg-cream border border-sand p-8 text-center">
+                <p className="font-serif text-lg font-semibold text-navy">
+                  Actual {facility.shortTitle.toLowerCase()} photos updating soon
+                </p>
+                <p className="text-sm text-muted mt-1">
+                  Fresh photos of {facility.title} will be added here shortly.
+                </p>
+              </div>
             </div>
           )}
         </div>

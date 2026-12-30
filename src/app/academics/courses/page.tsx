@@ -71,7 +71,7 @@ export default function AcademicCoursesPage() {
           <div className="rounded-lg bg-navy-deep text-white p-7 sm:p-8 flex items-center justify-center">
             <Link
               href="/admissions"
-              className="inline-flex items-center gap-2 rounded-md bg-gold text-navy-deep hover:bg-gold-light px-7 py-3 text-sm font-semibold transition-colors"
+              className="inline-flex items-center gap-2 rounded-md bg-gold text-white hover:bg-gold-dark px-7 py-3 text-sm font-semibold transition-colors"
             >
               <span>Enquire Now</span>
               <ArrowRight className="w-4 h-4" />

@@ -34,7 +34,7 @@ export function AlumniShowcase() {
           </div>
           <Link
             href="/about/alumni"
-            className="inline-flex items-center gap-2 self-start lg:self-auto rounded-md bg-gold text-navy-deep px-5 py-2.5 text-sm font-semibold hover:bg-gold-light transition-colors shrink-0"
+            className="inline-flex items-center gap-2 self-start lg:self-auto rounded-md bg-gold text-white px-5 py-2.5 text-sm font-semibold hover:bg-gold-dark transition-colors shrink-0"
           >
             <span>Explore all {ALUMNI.length} alumni</span>
             <ArrowRight className="w-4 h-4" />

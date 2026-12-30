@@ -174,7 +174,7 @@ export const EVENTS_AND_NEWS: string[] = [
   "At CBA, success isn't just a goal, it's a reality. With dedicated educators, supportive community, and empowering resources, we make success happen every day. Join us and be part of a legacy of achievement and excellence! 🌟🎓",
   "Welcome to the homeland of creativity, skills, and knowledge! CBA is where imaginations soar, talents flourish, and minds are enriched. Join us on a journey of exploration, innovation, and endless possibilities. Together, let's shape a brighter future! 🌟📚",
   "Discover a world of endless possibilities at our school! From state-of-the-art laboratories to vibrant libraries, we provide the facilities you need to thrive academically and creatively. Join us and unlock your full potential! 📚✨",
-  "Unleash Your Creativity! Arts Stream with Various Subjects",
+  "Unleash Your Creativity! Humanities with Various Subjects",
   "7 CAs and 50+ Selections in CA Foundation till now \"From dream to reality: Witness the journey of success unfold.",
   "Exciting opportunity at CBA! We're seeking passionate educators to join our team. If you're dedicated for fostering student growth and innovation, Enquire Now!",
   "Take your first step as your right step. CBA ( A Brand of Quality Education)",

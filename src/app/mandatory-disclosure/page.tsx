@@ -1,18 +1,14 @@
 "use client";
 
-import { useState, useMemo, useEffect } from "react";
-import { FileText, Eye, Search, X, Loader2 } from "lucide-react";
+import { useState, useMemo } from "react";
+import { FileText, Eye, Search } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
+import { usePdfViewer } from "@/components/PdfViewerProvider";
 import { DISCLOSURE_DOCUMENTS, type DisclosureDocument } from "@/data/media";
-
-function getEmbeddedViewerUrl(url: string) {
-  return `https://docs.google.com/gview?url=${encodeURIComponent(url)}&embedded=true`;
-}
 
 export default function MandatoryDisclosurePage() {
   const [query, setQuery] = useState("");
-  const [activeDoc, setActiveDoc] = useState<DisclosureDocument | null>(null);
-  const [loading, setLoading] = useState(false);
+  const { openPdf } = usePdfViewer();
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -24,22 +20,8 @@ export default function MandatoryDisclosurePage() {
     );
   }, [query]);
 
-  useEffect(() => {
-    if (!activeDoc) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setActiveDoc(null);
-    };
-    window.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
-    };
-  }, [activeDoc]);
-
   const openDocument = (doc: DisclosureDocument) => {
-    setLoading(true);
-    setActiveDoc(doc);
+    openPdf(doc.title, doc.url);
   };
 
   return (
@@ -126,55 +108,6 @@ export default function MandatoryDisclosurePage() {
         </div>
       </section>
 
-      {/* Same-Window View-Only Modal (works on mobile & desktop, blocks pop-outs/new tabs) */}
-      {activeDoc && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={activeDoc.title}
-          onContextMenu={(e) => e.preventDefault()}
-          className="fixed inset-0 z-50 bg-navy-deep/85 flex items-center justify-center p-2 sm:p-6"
-          onClick={() => setActiveDoc(null)}
-        >
-          <div
-            className="w-full max-w-5xl h-[90svh] rounded-lg bg-white border border-sand shadow-2xl flex flex-col overflow-hidden"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="px-4 sm:px-5 py-3.5 bg-navy-deep text-white flex items-center justify-between gap-4 shrink-0">
-              <div className="min-w-0">
-                <h2 className="font-serif text-base sm:text-lg font-semibold truncate">
-                  {activeDoc.title}
-                </h2>
-              </div>
-              <button
-                type="button"
-                onClick={() => setActiveDoc(null)}
-                aria-label="Close document viewer"
-                className="w-9 h-9 rounded-md hover:bg-white/15 text-white flex items-center justify-center transition-colors shrink-0"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            <div className="flex-1 bg-cream overflow-hidden relative select-none">
-              {loading && (
-                <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-cream z-10 text-navy">
-                  <Loader2 className="w-6 h-6 animate-spin text-gold" />
-                  <p className="text-xs font-medium text-muted">Loading document...</p>
-                </div>
-              )}
-              <iframe
-                key={activeDoc.url}
-                src={getEmbeddedViewerUrl(activeDoc.url)}
-                title={activeDoc.title}
-                sandbox="allow-scripts allow-same-origin"
-                onLoad={() => setLoading(false)}
-                className="w-full h-full border-0 bg-white"
-              />
-            </div>
-          </div>
-        </div>
-      )}
     </>
   );
 }
