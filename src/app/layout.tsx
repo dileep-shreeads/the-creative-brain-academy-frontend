@@ -38,9 +38,6 @@ export const metadata: Metadata = {
   },
   description:
     "The Creative Brain Academy — An ISO 9001:2015 certified digitally advanced senior secondary school in Maja, Rajsamand. A Brand of quality education since 2007.",
-  icons: {
-    icon: SITE_INFO.logo,
-  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
